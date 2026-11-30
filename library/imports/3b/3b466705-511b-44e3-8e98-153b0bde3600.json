@@ -1,7 +1,7 @@
 {
   "__type__": "cc.SpriteFrame",
   "content": {
-    "name": "Play",
+    "name": "play",
     "texture": "3835bc34-10f4-4db3-a2bb-bc20c98c344d",
     "atlas": "",
     "rect": [

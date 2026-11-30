@@ -12,7 +12,7 @@
   "height": 251,
   "platformSettings": {},
   "subMetas": {
-    "Play": {
+    "play": {
       "ver": "1.0.6",
       "uuid": "3b466705-511b-44e3-8e98-153b0bde3600",
       "importer": "sprite-frame",
