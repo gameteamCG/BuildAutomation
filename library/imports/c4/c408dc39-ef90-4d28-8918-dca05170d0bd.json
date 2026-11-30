@@ -84,7 +84,7 @@
         "correctAnswerNum": "1"
       },
       {
-        "questionText": "Independence day",
+        "questionText": "Independence Day",
         "questionAudioName": "Q5.mp3",
         "shouldPlayQuestionAudio": true,
         "commonOptionImageName": "QuestionCard5.png",
@@ -101,7 +101,7 @@
         "correctAnswerNum": "2"
       },
       {
-        "questionText": "Gandhi jayanti",
+        "questionText": "Gandhi Jayanti",
         "questionAudioName": "Q6.mp3",
         "shouldPlayQuestionAudio": true,
         "commonOptionImageName": "QuestionCard5.png",
@@ -118,7 +118,7 @@
         "correctAnswerNum": "1"
       },
       {
-        "questionText": "Hornbill festival",
+        "questionText": "Hornbill Festival",
         "questionAudioName": "Q7.mp3",
         "shouldPlayQuestionAudio": true,
         "commonOptionImageName": "QuestionCard5.png",
@@ -135,7 +135,7 @@
         "correctAnswerNum": "2"
       },
       {
-        "questionText": "Hemis festival",
+        "questionText": "Hemis Festival",
         "questionAudioName": "Q8.mp3",
         "shouldPlayQuestionAudio": true,
         "commonOptionImageName": "QuestionCard5.png",
