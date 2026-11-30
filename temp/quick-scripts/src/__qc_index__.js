@@ -13,4 +13,8 @@ require('./assets/Framework/WebView/Scripts/WebView');
 require('./assets/Games/DragDrop_PairCards/Scripts/endScreen');
 require('./assets/Games/DragDrop_PairCards/Scripts/gameplay');
 require('./assets/Games/DragDrop_PairCards/Scripts/globalVariables');
+require('./assets/resources/1_Jaipuria (1)/1_Jaipuria (1)/1_Jaipuria/Script');
+require('./assets/resources/1_Jaipuria (1)/1_Jaipuria (1)/1_Jaipuria/scripts/graphics');
+require('./assets/resources/1_Jaipuria (1)/1_Jaipuria (1)/1_Jaipuria/scripts/introduction');
+require('./assets/resources/1_Jaipuria (1)/1_Jaipuria (1)/1_Jaipuria/scripts/roughArea');
 require('./assets/resources/empty');

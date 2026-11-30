@@ -23,10 +23,15 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
     return c > 3 && r && Object.defineProperty(target, key, r), r;
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-var ProgressBar_1 = require("../../../Framework/Prefabs/ProgressBar/Scripts/ProgressBar");
+var ProgressBar_1 = require("../../../Framework/Prefabs/Progressbar/Scripts/ProgressBar");
 var StartGame_1 = require("../../../Framework/Scripts/StartGame");
 var globalVariables_1 = require("./globalVariables");
 var _a = cc._decorator, ccclass = _a.ccclass, property = _a.property;
+// ---------------- DROP AREA WORD CARDS ("first", "girl") ----------------
+// The word card is made exactly as big as the empty answer panel next to it, and the small
+// dark back panel behind it is removed. It is done again after these seconds, because
+// pictures can finish loading after the screen opened.
+var DROP_CARD_CHECK_TIMES = [0.1, 0.6, 1.5, 3];
 var NewClass = /** @class */ (function (_super) {
     __extends(NewClass, _super);
     function NewClass() {
@@ -83,6 +88,7 @@ var NewClass = /** @class */ (function (_super) {
     // LIFE-CYCLE CALLBACKS:
     NewClass.prototype.onLoad = function () {
         var _this = this;
+        // console.log("[DropCard] script loaded (word cards are fitted to the answer panel)");
         if (StartGame_1.default.Instance.jockeyName == "Podar") {
             this.node.getChildByName("template").getChildByName("img").getChildByName("text").getComponent(cc.Label).font = this.podar_font;
             this.node.getChildByName("questionPanel").getChildByName("text").getComponent(cc.Label).font = this.podar_font;
@@ -272,11 +278,19 @@ var NewClass = /** @class */ (function (_super) {
         //this.currentJcokey.active = true;
     };
     NewClass.prototype.start = function () {
+        var _this = this;
         ProgressBar_1.default.Instance.ProgressFill(globalVariables_1.default.Instance.currentLevel - 1);
         StartGame_1.default.Instance.node.getChildByName("progress").opacity = 255;
         // this.setAnswerArray();
         // this.OptionsLayout();
         this.totalAnswers = this.dropNode.children.length;
+        // fit the word cards to the answer panel (checked again once everything is loaded)
+        for (var _i = 0, DROP_CARD_CHECK_TIMES_1 = DROP_CARD_CHECK_TIMES; _i < DROP_CARD_CHECK_TIMES_1.length; _i++) {
+            var t = DROP_CARD_CHECK_TIMES_1[_i];
+            this.scheduleOnce(function () {
+                _this.fitDropAreaCards();
+            }, t);
+        }
         this.OptionsLayoutHorizontal(this.node.getChildByName("Option"));
         this.callThirdObjectIn();
         if (StartGame_1.default.Instance.jockeyName == "bag") {
@@ -362,29 +376,103 @@ var NewClass = /** @class */ (function (_super) {
         //     }, this.currentJcokey.getComponent(sp.Skeleton).findAnimation(intoAnim).duration);
         // }
     };
-    NewClass.prototype.GenerateOptions = function () {
+    // all enabled nodes (this one + children) that really show a picture
+    NewClass.prototype.collectSpriteNodes = function (root, out) {
+        var sprite = root.getComponent(cc.Sprite);
+        if (sprite && sprite.enabled && sprite.spriteFrame && root.activeInHierarchy)
+            out.push(root);
+        for (var i = 0; i < root.children.length; i++)
+            this.collectSpriteNodes(root.children[i], out);
+    };
+    // Makes the word card ("first", "girl") exactly as big as the empty answer panel next to it
+    // and removes the small dark back panel behind the card.
+    // It does not depend on node names: in every drop area the biggest picture on screen is the
+    // back panel, the next smaller one is the word card, and the node called "answer" is the empty
+    // panel that gives the target size.
+    NewClass.prototype.fitDropAreaCards = function () {
+        var dropArea = this.node.getChildByName("dropArea");
+        if (!dropArea)
+            return;
         var _loop_5 = function (i) {
-            var option = cc.instantiate(this_5.node.getChildByName("template"));
+            var drop = dropArea.children[i];
+            var answer = drop.getChildByName("answer");
+            // pictures of this drop area without the answer panel
+            var sprites = [];
+            this_5.collectSpriteNodes(drop, sprites);
+            sprites = sprites.filter(function (n) {
+                var p = n;
+                while (p) {
+                    if (p === answer)
+                        return false;
+                    p = p.parent;
+                }
+                return true;
+            });
+            // biggest on screen first
+            sprites.sort(function (a, b) { return b.getBoundingBoxToWorld().width - a.getBoundingBoxToWorld().width; });
+            var hidden = drop.__backPanelHidden === true;
+            // console.log("[DropCard] drop area " + drop.name + " pictures: " +
+            //     sprites.map((n) => n.name + " " + Math.round(n.getBoundingBoxToWorld().width)).join(" | "));
+            // 1) remove the back panel (the biggest picture) once the card is there too
+            if (!hidden) {
+                if (sprites.length < 2)
+                    return "continue"; // card not loaded yet, try again later
+                var panel = sprites[0];
+                panel.getComponent(cc.Sprite).enabled = false;
+                drop.__backPanelHidden = true;
+                sprites.shift();
+                // console.log("[DropCard] drop area " + drop.name + ": back panel '" + panel.name + "' removed");
+            }
+            if (sprites.length == 0)
+                return "continue";
+            // 2) scale the card up to the size of the empty answer panel
+            var card = sprites[0];
+            var cardBox = card.getBoundingBoxToWorld();
+            var targetW = 0;
+            var targetH = 0;
+            if (answer) {
+                var answerBox = answer.getBoundingBoxToWorld();
+                targetW = answerBox.width;
+                targetH = answerBox.height;
+            }
+            if (targetW <= 0 || targetH <= 0 || cardBox.width <= 0 || cardBox.height <= 0) {
+                return "continue";
+            }
+            // already as big as the answer panel -> nothing to do (re-checking is harmless)
+            if (cardBox.width >= targetW * 0.995 && cardBox.height >= targetH * 0.995)
+                return "continue";
+            var factor = Math.max(targetW / cardBox.width, targetH / cardBox.height);
+            card.scaleX = card.scaleX * factor;
+            card.scaleY = card.scaleY * factor;
+        };
+        var this_5 = this;
+        for (var i = 0; i < dropArea.children.length; i++) {
+            _loop_5(i);
+        }
+    };
+    NewClass.prototype.GenerateOptions = function () {
+        var _loop_6 = function (i) {
+            var option = cc.instantiate(this_6.node.getChildByName("template"));
             option.name = (i + 1).toString();
-            option.setParent(this_5.node.getChildByName("Option"));
+            option.setParent(this_6.node.getChildByName("Option"));
             option.setPosition(cc.v2(0, 0));
             option.opacity = 0;
             option.on('touchstart', function (event) {
                 this.TouchStart(option.getChildByName("img"));
-            }, this_5);
+            }, this_6);
             option.on('touchmove', function (event) {
                 this.TouchMove(option.getChildByName("img"), event);
-            }, this_5);
+            }, this_6);
             option.on('touchend', function (event) {
                 this.TouchEnd(option.getChildByName("img"));
-            }, this_5);
+            }, this_6);
             option.on('touchcancel', function (event) {
                 this.TouchEnd(option.getChildByName("img"));
-            }, this_5);
+            }, this_6);
         };
-        var this_5 = this;
+        var this_6 = this;
         for (var i = 0; i < StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1].numberOfOptions; i++) {
-            _loop_5(i);
+            _loop_6(i);
         }
         this.node.getChildByName("template").destroy();
     };
@@ -420,12 +508,12 @@ var NewClass = /** @class */ (function (_super) {
         var ObjScale = 1;
         //ObjScale = 0.7;
         cc.audioEngine.playEffect(this.popSound[0], false);
-        var _loop_6 = function (i) {
-            this_6.node.getChildByName("Option").children[i - 1].scale = 0;
-            this_6.node.getChildByName("Option").children[i - 1].opacity = 255;
-            this_6.scheduleOnce(function () {
+        var _loop_7 = function (i) {
+            this_7.node.getChildByName("Option").children[i - 1].scale = 0;
+            this_7.node.getChildByName("Option").children[i - 1].opacity = 255;
+            this_7.scheduleOnce(function () {
                 cc.tween(_this.node.getChildByName("Option").getChildByName(i.toString()))
-                    .to(0.5, { scale: ObjScale }, { easing: "sineInOut" }).start();
+                    .to(0.5, { scale: 1.4 }, { easing: "sineInOut" }).start();
                 if (i == _this.node.getChildByName("Option").children.length) {
                     _this.scheduleOnce(function () {
                         // if (globalVariables.Instance.currentLevel == 1) {
@@ -475,9 +563,9 @@ var NewClass = /** @class */ (function (_super) {
                 }
             }, 0);
         };
-        var this_6 = this;
+        var this_7 = this;
         for (var i = 1; i <= this.node.getChildByName("Option").children.length; i++) {
-            _loop_6(i);
+            _loop_7(i);
         }
     };
     NewClass.prototype.OnButtonClick = function (_event) {
@@ -617,7 +705,7 @@ var NewClass = /** @class */ (function (_super) {
             anim = ["possitive", "possitive2", "possitive3", "possitive4", "possitive5", "possitive6"];
         }
         else if (StartGame_1.default.Instance.jockeyName == "Puzzle") {
-            anim = ["positive_1", "positive_2", "positive_3", "positive_4", "positive_5", "positive_6", "positive_7", "positive_8", "positive_9", "positive_10"];
+            anim = ["positive_1", "positive_2", "positive_3", "positive_4", "positive_5", "positive_1", "positive_2", "positive_3", "positive_4", "positive_5"];
         }
         else if (StartGame_1.default.Instance.jockeyName == "tlc") {
             anim = ["positive_1", "positive_2", "positive_3", "positive_4", "positive_5", "positive_6"];
@@ -712,7 +800,7 @@ var NewClass = /** @class */ (function (_super) {
                 anim = ["negetive", "negetive2", "negetive3", "negetive4", "negetive5", "negetive6"];
             }
             else if (StartGame_1.default.Instance.jockeyName == "Puzzle") {
-                anim = ["negative_1", "negative_2", "negative_3", "negative_4", "negative_5", "negative_6", "negative_7"];
+                anim = ["negative_1", "negative_2", "negative_1", "negative_2", "negative_1", "negative_2", "negative_1"];
             }
             else if (StartGame_1.default.Instance.jockeyName == "tlc") {
                 anim = ["negative_1", "negative_2", "negative_3"];

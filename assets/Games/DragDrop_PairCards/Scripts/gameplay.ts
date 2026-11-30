@@ -1,10 +1,15 @@
-
 import Jockey from "../../../Framework/Jockeys/Scripts/Jockey";
-import ProgressBar from "../../../Framework/Prefabs/ProgressBar/Scripts/ProgressBar";
+import ProgressBar from "../../../Framework/Prefabs/Progressbar/Scripts/ProgressBar";
 import startGame from "../../../Framework/Scripts/StartGame";
 import globalVariables from "./globalVariables";
 
 const { ccclass, property } = cc._decorator;
+
+// ---------------- DROP AREA WORD CARDS ("first", "girl") ----------------
+// The word card is made exactly as big as the empty answer panel next to it, and the small
+// dark back panel behind it is removed. It is done again after these seconds, because
+// pictures can finish loading after the screen opened.
+const DROP_CARD_CHECK_TIMES = [0.1, 0.6, 1.5, 3];
 
 @ccclass
 export default class NewClass extends cc.Component {
@@ -123,6 +128,7 @@ export default class NewClass extends cc.Component {
     // LIFE-CYCLE CALLBACKS:
 
     onLoad() {
+        // console.log("[DropCard] script loaded (word cards are fitted to the answer panel)");
         if (startGame.Instance.jockeyName == "Podar") {
             this.node.getChildByName("template").getChildByName("img").getChildByName("text").getComponent(cc.Label).font = this.podar_font;
             this.node.getChildByName("questionPanel").getChildByName("text").getComponent(cc.Label).font = this.podar_font;
@@ -317,6 +323,13 @@ export default class NewClass extends cc.Component {
         // this.OptionsLayout();
         this.totalAnswers = this.dropNode.children.length;
 
+        // fit the word cards to the answer panel (checked again once everything is loaded)
+        for (let t of DROP_CARD_CHECK_TIMES) {
+            this.scheduleOnce(() => {
+                this.fitDropAreaCards();
+            }, t);
+        }
+
         this.OptionsLayoutHorizontal(this.node.getChildByName("Option"));
         this.callThirdObjectIn();
 
@@ -408,6 +421,86 @@ export default class NewClass extends cc.Component {
         // }
     }
 
+    // all enabled nodes (this one + children) that really show a picture
+    private collectSpriteNodes(root: cc.Node, out: cc.Node[]) {
+        let sprite = root.getComponent(cc.Sprite);
+        if (sprite && sprite.enabled && sprite.spriteFrame && root.activeInHierarchy)
+            out.push(root);
+        for (let i = 0; i < root.children.length; i++)
+            this.collectSpriteNodes(root.children[i], out);
+    }
+
+    // Makes the word card ("first", "girl") exactly as big as the empty answer panel next to it
+    // and removes the small dark back panel behind the card.
+    // It does not depend on node names: in every drop area the biggest picture on screen is the
+    // back panel, the next smaller one is the word card, and the node called "answer" is the empty
+    // panel that gives the target size.
+    fitDropAreaCards() {
+        let dropArea = this.node.getChildByName("dropArea");
+        if (!dropArea) return;
+
+        for (let i = 0; i < dropArea.children.length; i++) {
+            let drop = dropArea.children[i];
+            let answer = drop.getChildByName("answer");
+
+            // pictures of this drop area without the answer panel
+            let sprites: cc.Node[] = [];
+            this.collectSpriteNodes(drop, sprites);
+            sprites = sprites.filter((n) => {
+                let p: cc.Node = n;
+                while (p) {
+                    if (p === answer) return false;
+                    p = p.parent;
+                }
+                return true;
+            });
+            // biggest on screen first
+            sprites.sort((a, b) => b.getBoundingBoxToWorld().width - a.getBoundingBoxToWorld().width);
+
+            let hidden = (drop as any).__backPanelHidden === true;
+            // console.log("[DropCard] drop area " + drop.name + " pictures: " +
+            //     sprites.map((n) => n.name + " " + Math.round(n.getBoundingBoxToWorld().width)).join(" | "));
+
+            // 1) remove the back panel (the biggest picture) once the card is there too
+            if (!hidden) {
+                if (sprites.length < 2) continue; // card not loaded yet, try again later
+                let panel = sprites[0];
+                panel.getComponent(cc.Sprite).enabled = false;
+                (drop as any).__backPanelHidden = true;
+                sprites.shift();
+                // console.log("[DropCard] drop area " + drop.name + ": back panel '" + panel.name + "' removed");
+            }
+            if (sprites.length == 0) continue;
+
+            // 2) scale the card up to the size of the empty answer panel
+            let card = sprites[0];
+            let cardBox = card.getBoundingBoxToWorld();
+
+            let targetW = 0;
+            let targetH = 0;
+            if (answer) {
+                let answerBox = answer.getBoundingBoxToWorld();
+                targetW = answerBox.width;
+                targetH = answerBox.height;
+            }
+            if (targetW <= 0 || targetH <= 0 || cardBox.width <= 0 || cardBox.height <= 0) {
+                // console.warn("[DropCard] drop area " + drop.name + ": no size to copy (answer panel " +
+                //     Math.round(targetW) + "x" + Math.round(targetH) + ")");
+                continue;
+            }
+
+            // already as big as the answer panel -> nothing to do (re-checking is harmless)
+            if (cardBox.width >= targetW * 0.995 && cardBox.height >= targetH * 0.995) continue;
+
+            let factor = Math.max(targetW / cardBox.width, targetH / cardBox.height);
+            card.scaleX = card.scaleX * factor;
+            card.scaleY = card.scaleY * factor;
+            // console.log("[DropCard] drop area " + drop.name + ": card '" + card.name + "' " +
+            //     Math.round(cardBox.width) + " -> " + Math.round(targetW) + " (x" + factor.toFixed(2) + ")");
+
+        }
+    }
+
     GenerateOptions() {
         for (let i = 0; i < startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].numberOfOptions; i++) {
             let option = cc.instantiate(this.node.getChildByName("template"));
@@ -475,7 +568,7 @@ export default class NewClass extends cc.Component {
             this.node.getChildByName("Option").children[i - 1].opacity = 255;
             this.scheduleOnce(() => {
                 cc.tween(this.node.getChildByName("Option").getChildByName(i.toString()))
-                    .to(0.5, { scale: ObjScale }, { easing: "sineInOut" }).start();
+                    .to(0.5, { scale: 1.4 }, { easing: "sineInOut" }).start();
                 if (i == this.node.getChildByName("Option").children.length) {
                     this.scheduleOnce(() => {
                         // if (globalVariables.Instance.currentLevel == 1) {
@@ -672,7 +765,7 @@ export default class NewClass extends cc.Component {
             anim = ["possitive", "possitive2", "possitive3", "possitive4", "possitive5", "possitive6"];
         }
         else if (startGame.Instance.jockeyName == "Puzzle") {
-            anim = ["positive_1", "positive_2", "positive_3", "positive_4", "positive_5", "positive_6", "positive_7", "positive_8", "positive_9", "positive_10"];
+            anim = ["positive_1", "positive_2", "positive_3", "positive_4", "positive_5", "positive_1", "positive_2", "positive_3", "positive_4", "positive_5"];
         }
         else if (startGame.Instance.jockeyName == "tlc") {
             anim = ["positive_1", "positive_2", "positive_3", "positive_4", "positive_5", "positive_6"];
@@ -773,7 +866,7 @@ export default class NewClass extends cc.Component {
                 anim = ["negetive", "negetive2", "negetive3", "negetive4", "negetive5", "negetive6"];
             }
             else if (startGame.Instance.jockeyName == "Puzzle") {
-                anim = ["negative_1", "negative_2", "negative_3", "negative_4", "negative_5", "negative_6", "negative_7"];
+                anim = ["negative_1", "negative_2", "negative_1", "negative_2", "negative_1", "negative_2", "negative_1"];
             }
             else if (startGame.Instance.jockeyName == "tlc") {
                 anim = ["negative_1", "negative_2", "negative_3"];
