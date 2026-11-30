@@ -19,7 +19,7 @@
             "isOptionBG": true,
             "numberOfOptions": 2,
             "options": [
-                "Manipuri.png",
+                "bihu(manipuri).png",
                 "kathak.png"
             ],
             "correctAudios": [
@@ -37,7 +37,7 @@
             "numberOfOptions": 2,
             "options": [
                 "Rouf.png",
-                "bihu.png"
+                "bihu(manipuri).png"
             ],
             "correctAudios": [
                 "2.mp3"
@@ -70,7 +70,7 @@
             "isOptionBG": true,
             "numberOfOptions": 2,
             "options": [
-                "Manipuri.png",
+                "bihu(manipuri).png",
                 "bhangra.png"
             ],
             "correctAudios": [
@@ -88,7 +88,7 @@
             "numberOfOptions": 2,
             "options": [
                 "Rouf.png",
-                "bihu.png"
+                "Manipuri(bihu).png"
             ],
             "correctAudios": [
                 "5.mp3"
@@ -121,7 +121,7 @@
             "isOptionBG": true,
             "numberOfOptions": 2,
             "options": [
-                "Manipuri.png",
+                "bihu(manipuri).png",
                 "kalbelia.png"
             ],
             "correctAudios": [
