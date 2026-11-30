@@ -58,13 +58,13 @@ var NewClass = /** @class */ (function (_super) {
         _this.jockeyCorrect2 = null;
         _this.wrongAnswer = null;
         _this.questions = [
-            "spinach",
-            "mint",
-            "coriander",
-            "lettuce",
-            "chives",
-            "curry\nleaves",
-            "fenugreek\nleaves",
+            "strong",
+            "stripes",
+            "string",
+            "street",
+            "stretch",
+            "stream",
+            "straw",
             "spring\nonion",
             "cabbage",
             "basil",

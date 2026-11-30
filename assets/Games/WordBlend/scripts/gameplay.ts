@@ -47,13 +47,13 @@ export default class NewClass extends cc.Component {
     @property(cc.AudioClip)
     wrongAnswer: cc.AudioClip = null;
     private questions: string[] = [
-        "spinach", // 21
-        "mint", // 23
-        "coriander", // 24
-        "lettuce", // 22
-        "chives", // 26
-        "curry\nleaves", // 25
-        "fenugreek\nleaves", // 28
+        "strong", // 21
+        "stripes", // 23
+        "string", // 24
+        "street", // 22
+        "stretch", // 26
+        "stream", // 25
+        "straw", // 28
         "spring\nonion", // 29
         "cabbage", // 27
         "basil", // 27

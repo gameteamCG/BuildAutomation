@@ -1,293 +1,216 @@
 {
-  "additionalData": {
-    "GameID": "LKG_SB3_Numeracy_46: Tens and Ones 21 to 30",
-    "totalLevel": "10",
-    "TitleImageName": "titletensandones.png",
-    "introBgName": "LKG.png",
-    "bgmMusicName": "bgm.mp3",
-    "mainBgName": "indoorbg.png",
-    "JockeyName": "Puzzle"
-  },
-  "questionData": [
-    {
-      "questionText": "",
-      "questionAudioName": "solve-the-picture.mp3",
-      "shouldPlayQuestionAudio": true,
-      "commonPuzzleImageName": "try.png",
-      "isHintRequired": true,
-      "numberOfPuzzles": 4,
-      "puzzles": [
-        "L1_1.png",
-        "L1_2.png",
-        "L1_3.png",
-        "L1_4.png"
-      ],
-      "correctAudioName": "empty.mp3",
-      "needReiteration": true,
-      "interactionType": "1",
-      "questionText2": "",
-      "questionAudioName2": "counttensandones.mp3",
-      "commonOptionImageName": "try.png",
-      "isOptionText": true,
-      "numberOfOptions": 2,
-      "options": [
-        "mint",
-        "spinach"
-      ],
-      "correctAnswer": "2",
-      "reiterationAudioName": "1.mp3"
+    "additionalData": {
+        "GameID": "Massmarket_UKG_Literacy_44_Rhyming_words_long_vowel",
+        "totalLevel": "7",
+        "TitleImageName": "title.png",
+        "introBgName": "bgmain.png",
+        "bgmMusicName": "bgm_2.mp3",
+        "mainBgName": "BG.png",
+        "JockeyName": "Puzzle"
     },
-    {
-      "questionText": "",
-      "questionAudioName": "solve-the-picture.mp3",
-      "shouldPlayQuestionAudio": true,
-      "commonPuzzleImageName": "try.png",
-      "isHintRequired": false,
-      "numberOfPuzzles": 4,
-      "puzzles": [
-        "L2_1.png",
-        "L2_2.png",
-        "L2_3.png",
-        "L2_4.png"
-      ],
-      "correctAudioName": "empty.mp3",
-      "needReiteration": true,
-      "interactionType": "1",
-      "questionText2": "",
-      "questionAudioName2": "counttensandones.mp3",
-      "commonOptionImageName": "try.png",
-      "isOptionText": true,
-      "numberOfOptions": 2,
-      "options": [
-        "mint",
-        "chives"
-      ],
-      "correctAnswer": "1",
-      "reiterationAudioName": "2.mp3"
-    },
-    {
-      "questionText": "",
-      "questionAudioName": "solve-the-picture.mp3",
-      "shouldPlayQuestionAudio": true,
-      "commonPuzzleImageName": "try.png",
-      "isHintRequired": false,
-      "numberOfPuzzles": 4,
-      "puzzles": [
-        "L3_1.png",
-        "L3_2.png",
-        "L3_3.png",
-        "L3_4.png"
-      ],
-      "correctAudioName": "3.mp3",
-      "needReiteration": true,
-      "interactionType": "1",
-      "questionText2": "",
-      "questionAudioName2": "counttensandones.mp3",
-      "commonOptionImageName": "try.png",
-      "isOptionText": true,
-      "numberOfOptions": 2,
-      "options": [
-        "spinach",
-        "coriander"
-      ],
-      "correctAnswer": "2",
-      "reiterationAudioName": "3.mp3"
-    },
-    {
-      "questionText": "",
-      "questionAudioName": "solve-the-picture.mp3",
-      "shouldPlayQuestionAudio": true,
-      "commonPuzzleImageName": "try.png",
-      "isHintRequired": false,
-      "numberOfPuzzles": 4,
-      "puzzles": [
-        "L4_1.png",
-        "L4_2.png",
-        "L4_3.png",
-        "L4_4.png"
-      ],
-      "correctAudioName": "empty.mp3",
-      "needReiteration": true,
-      "interactionType": "1",
-      "questionText2": "",
-      "questionAudioName2": "counttensandones.mp3",
-      "commonOptionImageName": "try.png",
-      "isOptionText": true,
-      "numberOfOptions": 2,
-      "options": [
-        "mint",
-        "lettuce"
-      ],
-      "correctAnswer": "2",
-      "reiterationAudioName": "4.mp3"
-    },
-    {
-      "questionText": "",
-      "questionAudioName": "solve-the-picture.mp3",
-      "shouldPlayQuestionAudio": true,
-      "commonPuzzleImageName": "try.png",
-      "isHintRequired": false,
-      "numberOfPuzzles": 4,
-      "puzzles": [
-        "L5_1.png",
-        "L5_2.png",
-        "L5_3.png",
-        "L5_4.png"
-      ],
-      "correctAudioName": "empty.mp3",
-      "needReiteration": true,
-      "interactionType": "1",
-      "questionText2": "",
-      "questionAudioName2": "counttensandones.mp3",
-      "commonOptionImageName": "try.png",
-      "isOptionText": true,
-      "numberOfOptions": 2,
-      "options": [
-        "spinach",
-        "chives"
-      ],
-      "correctAnswer": "2",
-      "reiterationAudioName": "5.mp3"
-    },
-    {
-      "questionText": "",
-      "questionAudioName": "solve-the-picture.mp3",
-      "shouldPlayQuestionAudio": true,
-      "commonPuzzleImageName": "try.png",
-      "isHintRequired": false,
-      "numberOfPuzzles": 4,
-      "puzzles": [
-        "L6_1.png",
-        "L6_2.png",
-        "L6_3.png",
-        "L6_4.png"
-      ],
-      "correctAudioName": "empty.mp3",
-      "needReiteration": true,
-      "interactionType": "1",
-      "questionText2": "",
-      "questionAudioName2": "counttensandones.mp3",
-      "commonOptionImageName": "try.png",
-      "isOptionText": true,
-      "numberOfOptions": 2,
-      "options": [
-        "curry\nleaves",
-        "chives"
-      ],
-      "correctAnswer": "1",
-      "reiterationAudioName": "6.mp3"
-    },
-    {
-      "questionText": "",
-      "questionAudioName": "solve-the-picture.mp3",
-      "shouldPlayQuestionAudio": true,
-      "commonPuzzleImageName": "try.png",
-      "isHintRequired": false,
-      "numberOfPuzzles": 4,
-      "puzzles": [
-        "L7_1.png",
-        "L7_2.png",
-        "L7_3.png",
-        "L7_4.png"
-      ],
-      "correctAudioName": "empty.mp3",
-      "needReiteration": true,
-      "interactionType": "1",
-      "questionText2": "",
-      "questionAudioName2": "counttensandones.mp3",
-      "commonOptionImageName": "try.png",
-      "isOptionText": true,
-      "numberOfOptions": 2,
-      "options": [
-        "fenugreek\nleaves",
-        "spinach"
-      ],
-      "correctAnswer": "1",
-      "reiterationAudioName": "7.mp3"
-    },
-    {
-      "questionText": "",
-      "questionAudioName": "solve-the-picture.mp3",
-      "shouldPlayQuestionAudio": true,
-      "commonPuzzleImageName": "try.png",
-      "isHintRequired": false,
-      "numberOfPuzzles": 4,
-      "puzzles": [
-        "L8_1.png",
-        "L8_2.png",
-        "L8_3.png",
-        "L8_4.png"
-      ],
-      "correctAudioName": "empty.mp3",
-      "needReiteration": true,
-      "interactionType": "1",
-      "questionText2": "",
-      "questionAudioName2": "counttensandones.mp3",
-      "commonOptionImageName": "try.png",
-      "isOptionText": true,
-      "numberOfOptions": 2,
-      "options": [
-        "mint",
-        "spring\nonion"
-      ],
-      "correctAnswer": "2",
-      "reiterationAudioName": "8.mp3"
-    },
-    {
-      "questionText": "",
-      "questionAudioName": "solve-the-picture.mp3",
-      "shouldPlayQuestionAudio": true,
-      "commonPuzzleImageName": "try.png",
-      "isHintRequired": false,
-      "numberOfPuzzles": 4,
-      "puzzles": [
-        "L9_1.png",
-        "L9_2.png",
-        "L9_3.png",
-        "L9_4.png"
-      ],
-      "correctAudioName": "empty.mp3",
-      "needReiteration": true,
-      "interactionType": "1",
-      "questionText2": "",
-      "questionAudioName2": "counttensandones.mp3",
-      "commonOptionImageName": "try.png",
-      "isOptionText": true,
-      "numberOfOptions": 2,
-      "options": [
-        "mint",
-        "cabbage"
-      ],
-      "correctAnswer": "2",
-      "reiterationAudioName": "9.mp3"
-    },
-    {
-      "questionText": "",
-      "questionAudioName": "solve-the-picture.mp3",
-      "shouldPlayQuestionAudio": true,
-      "commonPuzzleImageName": "try.png",
-      "isHintRequired": false,
-      "numberOfPuzzles": 4,
-      "puzzles": [
-        "L10_1.png",
-        "L10_2.png",
-        "L10_3.png",
-        "L10_4.png"
-      ],
-      "correctAudioName": "empty.mp3",
-      "needReiteration": true,
-      "interactionType": "1",
-      "questionText2": "",
-      "questionAudioName2": "counttensandones.mp3",
-      "commonOptionImageName": "try.png",
-      "isOptionText": true,
-      "numberOfOptions": 2,
-      "options": [
-        "chives",
-        "basil"
-      ],
-      "correctAnswer": "2",
-      "reiterationAudioName": "10.mp3"
-    }
-  ]
+    "questionData": [
+        {
+            "questionText": "Solve the picture puzzle",
+            "questionAudioName": "instruction1.mp3",
+            "shouldPlayQuestionAudio": true,
+            "commonPuzzleImageName": "panel.png",
+            "isHintRequired": true,
+            "numberOfPuzzles": 4,
+            "puzzles": [
+                "l1-1.png",
+                "l1-2.png",
+                "l1-3.png",
+                "l1-4.png"
+            ],
+            "correctAudioName": "empty.mp3",
+            "needReiteration": true,
+            "interactionType": "1",
+            "questionText2": "Find the rhyming word for the shown picture",
+            "questionAudioName2": "QVO2.mp3",
+            "commonOptionImageName": "panel.png",
+            "isOptionText": true,
+            "numberOfOptions": 3,
+            "options": [
+                "strong",
+                "strip",
+                "string"
+            ],
+            "correctAnswer": "1",
+            "reiterationAudioName": "1.mp3"
+        },
+        {
+            "questionText": "Solve the picture puzzle",
+            "questionAudioName": "instruction1.mp3",
+            "shouldPlayQuestionAudio": true,
+            "commonPuzzleImageName": "panel.png",
+            "isHintRequired": true,
+            "numberOfPuzzles": 4,
+            "puzzles": [
+                "l2-1.png",
+                "l2-2.png",
+                "l2-3.png",
+                "l2-4.png"
+            ],
+            "correctAudioName": "empty.mp3",
+            "needReiteration": true,
+            "interactionType": "1",
+            "questionText2": "Find the rhyming word for the shown picture",
+            "questionAudioName2": "QVO2.mp3",
+            "commonOptionImageName": "panel.png",
+            "isOptionText": true,
+            "numberOfOptions": 3,
+            "options": [
+                "street",
+                "stretch",
+                "stripes"
+            ],
+            "correctAnswer": "3",
+            "reiterationAudioName": "2.mp3"
+        },
+        {
+            "questionText": "Solve the picture puzzle",
+            "questionAudioName": "instruction1.mp3",
+            "shouldPlayQuestionAudio": true,
+            "commonPuzzleImageName": "panel.png",
+            "isHintRequired": true,
+            "numberOfPuzzles": 4,
+            "puzzles": [
+                "l3-1.png",
+                "l3-2.png",
+                "l3-3.png",
+                "l3-4.png"
+            ],
+            "correctAudioName": "empty.mp3",
+            "needReiteration": true,
+            "interactionType": "1",
+            "questionText2": "Find the rhyming word for the shown picture",
+            "questionAudioName2": "QVO2.mp3",
+            "commonOptionImageName": "panel.png",
+            "isOptionText": true,
+            "numberOfOptions": 3,
+            "options": [
+                "string",
+                "strong",
+                "straw"
+            ],
+            "correctAnswer": "1",
+            "reiterationAudioName": "3.mp3"
+        },
+        {
+            "questionText": "Solve the picture puzzle",
+            "questionAudioName": "instruction1.mp3",
+            "shouldPlayQuestionAudio": true,
+            "commonPuzzleImageName": "panel.png",
+            "isHintRequired": true,
+            "numberOfPuzzles": 4,
+            "puzzles": [
+                "l4-1.png",
+                "l4-2.png",
+                "l4-3.png",
+                "l4-4.png"
+            ],
+            "correctAudioName": "empty.mp3",
+            "needReiteration": true,
+            "interactionType": "1",
+            "questionText2": "Find the rhyming word for the shown picture",
+            "questionAudioName2": "QVO2.mp3",
+            "commonOptionImageName": "panel.png",
+            "isOptionText": true,
+            "numberOfOptions": 3,
+            "options": [
+                "strip",
+                "stream",
+                "street"
+            ],
+            "correctAnswer": "3",
+            "reiterationAudioName": "4.mp3"
+        },
+        {
+            "questionText": "Solve the picture puzzle",
+            "questionAudioName": "instruction1.mp3",
+            "shouldPlayQuestionAudio": true,
+            "commonPuzzleImageName": "panel.png",
+            "isHintRequired": true,
+            "numberOfPuzzles": 4,
+            "puzzles": [
+                "l5-1.png",
+                "l5-2.png",
+                "l5-3.png",
+                "l5-4.png"
+            ],
+            "correctAudioName": "empty.mp3",
+            "needReiteration": true,
+            "interactionType": "1",
+            "questionText2": "Find the rhyming word for the shown picture",
+            "questionAudioName2": "QVO2.mp3",
+            "commonOptionImageName": "panel.png",
+            "isOptionText": true,
+            "numberOfOptions": 3,
+            "options": [
+                "strong",
+                "stretch",
+                "straw"
+            ],
+            "correctAnswer": "2",
+            "reiterationAudioName": "5.mp3"
+        },
+        {
+            "questionText": "Solve the picture puzzle",
+            "questionAudioName": "instruction1.mp3",
+            "shouldPlayQuestionAudio": true,
+            "commonPuzzleImageName": "panel.png",
+            "isHintRequired": true,
+            "numberOfPuzzles": 4,
+            "puzzles": [
+                "l6-1.png",
+                "l6-2.png",
+                "l6-3.png",
+                "l6-4.png"
+            ],
+            "correctAudioName": "empty.mp3",
+            "needReiteration": true,
+            "interactionType": "1",
+            "questionText2": "Find the rhyming word for the shown picture",
+            "questionAudioName2": "QVO2.mp3",
+            "commonOptionImageName": "panel.png",
+            "isOptionText": true,
+            "numberOfOptions": 3,
+            "options": [
+                "strong",
+                "string",
+                "stream"
+            ],
+            "correctAnswer": "3",
+            "reiterationAudioName": "6.mp3"
+        },
+        {
+            "questionText": "Solve the picture puzzle",
+            "questionAudioName": "instruction1.mp3",
+            "shouldPlayQuestionAudio": true,
+            "commonPuzzleImageName": "panel.png",
+            "isHintRequired": true,
+            "numberOfPuzzles": 4,
+            "puzzles": [
+                "l7-1.png",
+                "l7-2.png",
+                "l7-3.png",
+                "l7-4.png"
+            ],
+            "correctAudioName": "empty.mp3",
+            "needReiteration": true,
+            "interactionType": "1",
+            "questionText2": "Find the rhyming word for the shown picture",
+            "questionAudioName2": "QVO2.mp3",
+            "commonOptionImageName": "panel.png",
+            "isOptionText": true,
+            "numberOfOptions": 3,
+            "options": [
+                "straw",
+                "street",
+                "string"
+            ],
+            "correctAnswer": "1",
+            "reiterationAudioName": "7.mp3"
+        }
+    ]
 }
