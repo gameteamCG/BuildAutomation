@@ -16,7 +16,7 @@
     },
     "questionData": [
       {
-        "questionText": "National flag of India",
+        "questionText": "National Flag",
         "questionAudioName": "identifythenationalFLAGofINDIA.mp3",
         "shouldPlayQuestionAudio": true,
         "commonOptionImageName": "",
@@ -34,7 +34,7 @@
         "correctAnswerNum": "2"
       },
       {
-        "questionText": "National emblem of India",
+        "questionText": "National Emblem",
         "questionAudioName": "identifytheNationalEmblemofIndia.mp3",
         "shouldPlayQuestionAudio": true,
         "commonOptionImageName": "",
@@ -52,7 +52,7 @@
         "correctAnswerNum": "1"
       },
       {
-        "questionText": "Nation tree of India",
+        "questionText": "National Tree",
         "questionAudioName": "treeqvo.mp3",
         "shouldPlayQuestionAudio": true,
         "commonOptionImageName": "",
@@ -70,7 +70,7 @@
         "correctAnswerNum": "1"
       },
       {
-        "questionText": "National heritage animal of India",
+        "questionText": "National Heritage Animal",
         "questionAudioName": "IdentifythenationalheritageofIndia1.mp3",
         "shouldPlayQuestionAudio": true,
         "commonOptionImageName": "",
@@ -88,7 +88,7 @@
         "correctAnswerNum": "3"
       },
       {
-        "questionText": "National snake of India",
+        "questionText": "National Snake",
         "questionAudioName": "snakeqvo.mp3",
         "shouldPlayQuestionAudio": true,
         "commonOptionImageName": "",
@@ -106,7 +106,7 @@
         "correctAnswerNum": "2"
       },
       {
-        "questionText": "National sport of India",
+        "questionText": "National Sport",
         "questionAudioName": "sportqvo.mp3",
         "shouldPlayQuestionAudio": true,
         "commonOptionImageName": "",
@@ -124,7 +124,7 @@
         "correctAnswerNum": "1"
       },
       {
-        "questionText": "National aquatic animal of India",
+        "questionText": "National Aquatic Animal",
         "questionAudioName": "aquaticqvo.mp3",
         "shouldPlayQuestionAudio": true,
         "commonOptionImageName": "",
