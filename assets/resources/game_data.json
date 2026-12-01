@@ -11,13 +11,13 @@
     "questionData": [
         {
             "questionText": "Sounds ir",
-            "questionAudioName": "25827378_1_read-the-word-and-matc.mp3",
+            "questionAudioName": "read the words and match it to the correct pictures.mp3",
             "shouldPlayQuestionAudio": true,
             "commonOptionImageName": "",
             "commonDropNodeImageName": "new_Asset 622.png",
             "isDropAreaText": false,
             "dropAreas": [
-                "new_Asset 630.png",
+                "first_new.png",
                 "new_Asset 629.png"
             ],
             "reiterationAudios": [
@@ -33,7 +33,7 @@
         },
         {
             "questionText": "Sounds ir",
-            "questionAudioName": "25827378_1_read-the-word-and-matc.mp3",
+            "questionAudioName": "read the words and match it to the correct pictures.mp3",
             "shouldPlayQuestionAudio": true,
             "commonOptionImageName": "",
             "commonDropNodeImageName": "new_Asset 622.png",
@@ -55,7 +55,7 @@
         },
         {
             "questionText": "Sounds ir",
-            "questionAudioName": "25827378_1_read-the-word-and-matc.mp3",
+            "questionAudioName": "read the words and match it to the correct pictures.mp3",
             "shouldPlayQuestionAudio": true,
             "commonOptionImageName": "",
             "commonDropNodeImageName": "new_Asset 622.png",
@@ -77,7 +77,7 @@
         },
         {
             "questionText": "Sounds ir",
-            "questionAudioName": "25827378_1_read-the-word-and-matc.mp3",
+            "questionAudioName": "read the words and match it to the correct pictures.mp3",
             "shouldPlayQuestionAudio": true,
             "commonOptionImageName": "",
             "commonDropNodeImageName": "new_Asset 622.png",
