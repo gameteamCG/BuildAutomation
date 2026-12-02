@@ -476,8 +476,10 @@ var NewClass = /** @class */ (function (_super) {
                 .start();
         }
         this.scheduleOnce(function () {
-            _this.node.getChildByName("confetti").setPosition(0, targetY);
-            _this.node.getChildByName("confetti").getComponent(cc.Animation).play();
+            var confettiNode = _this.node.getChildByName("confetti");
+            confettiNode.setPosition(0, targetY);
+            confettiNode.setSiblingIndex(_this.node.childrenCount - 1);
+            confettiNode.getComponent(cc.Animation).play();
             cc.audioEngine.playEffect(_this.positiveSound[0], false);
             _this.scheduleOnce(function () {
                 ProgressBar_1.default.Instance.createStarTrails(6, _this.node);

@@ -424,8 +424,6 @@ export default class NewClass extends cc.Component {
             this.answerArray = ["2"];
         }
     }
-
-
     callPositiveRection(_node: cc.Node) {
         cc.audioEngine.playEffect(this.correctAudio, false);
 
@@ -461,8 +459,10 @@ export default class NewClass extends cc.Component {
         }
 
         this.scheduleOnce(() => {
-            this.node.getChildByName("confetti").setPosition(0, targetY);
-            this.node.getChildByName("confetti").getComponent(cc.Animation).play();
+            let confettiNode = this.node.getChildByName("confetti");
+            confettiNode.setPosition(0, targetY);
+            confettiNode.setSiblingIndex(this.node.childrenCount - 1);
+            confettiNode.getComponent(cc.Animation).play();
             cc.audioEngine.playEffect(this.positiveSound[0], false);
 
             this.scheduleOnce(() => {
