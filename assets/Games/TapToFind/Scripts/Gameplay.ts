@@ -272,7 +272,7 @@ export default class Gameplay extends cc.Component {
         });
         let nodes = [...optionButtons, backBtn, soundBtn, musicBtn].filter(n => !!n);
         if (startGame.Instance.currentLevel == 1) {
-            TVInputManager.Instance.init(nodes, 1);
+            TVInputManager.Instance.init(nodes, 0);
         }
         else {
             TVInputManager.Instance.init(nodes, -1);
@@ -637,33 +637,45 @@ export default class Gameplay extends cc.Component {
 
     arrangeGridChildren(centerNode: cc.Node, spacing: number, _optionCount: number) {
         let children = centerNode.children;
+        if (children.length === 0) return;
+
+        const panelMaxWidth = 880;
+        const panelMaxHeight = 380;
+
         let maxColumns = 3;
         if (_optionCount == 4) {
             maxColumns = 2;
         }
         let totalRows = Math.ceil(children.length / maxColumns);
 
-        let rowHeight = 0;
-        if (children.length > 0) {
-            rowHeight = children[0].height + spacing;
-        }
+        let baseWidth = children[0].width;
+        let baseHeight = children[0].height;
 
+        let requiredWidth = (maxColumns * baseWidth) + ((maxColumns - 1) * spacing);
+        let requiredHeight = (totalRows * baseHeight) + ((totalRows - 1) * spacing);
+
+        let scaleX = panelMaxWidth / requiredWidth;
+        let scaleY = panelMaxHeight / requiredHeight;
+        let finalScale = Math.min(1, scaleX, scaleY);
+
+        let scaledWidth = baseWidth * finalScale;
+        let scaledHeight = baseHeight * finalScale;
+        let scaledSpacing = spacing * finalScale;
+
+        let rowHeight = scaledHeight + scaledSpacing;
         let startY = (totalRows - 1) * rowHeight / 2;
 
         for (let i = 0; i < children.length; i++) {
             let column = i % maxColumns;
             let row = Math.floor(i / maxColumns);
 
-            let totalWidth = 0;
-            for (let j = 0; j < maxColumns && (row * maxColumns + j) < children.length; j++) {
-                totalWidth += children[row * maxColumns + j].width;
-            }
-            totalWidth += spacing * (Math.min(children.length - row * maxColumns, maxColumns) - 1);
-
-            let startX = -totalWidth / 2;
+            let colsInThisRow = Math.min(children.length - row * maxColumns, maxColumns);
+            let totalRowWidth = (colsInThisRow * scaledWidth) + ((colsInThisRow - 1) * scaledSpacing);
+            let startX = -totalRowWidth / 2;
 
             let child = children[i];
-            child.x = startX + column * (child.width + spacing) + child.width / 2;
+            child.setScale(finalScale); // Explicit setScale taaki saare cards exact same size ke rahein
+            child.x = startX + column * (scaledWidth + scaledSpacing) + scaledWidth / 2;
             child.y = startY - row * rowHeight;
         }
     }

@@ -315,7 +315,7 @@ var Gameplay = /** @class */ (function (_super) {
         });
         var nodes = __spreadArrays(optionButtons, [backBtn, soundBtn, musicBtn]).filter(function (n) { return !!n; });
         if (StartGame_1.default.Instance.currentLevel == 1) {
-            TVInputManager_1.default.Instance.init(nodes, 1);
+            TVInputManager_1.default.Instance.init(nodes, 0);
         }
         else {
             TVInputManager_1.default.Instance.init(nodes, -1);
@@ -672,27 +672,36 @@ var Gameplay = /** @class */ (function (_super) {
     };
     Gameplay.prototype.arrangeGridChildren = function (centerNode, spacing, _optionCount) {
         var children = centerNode.children;
+        if (children.length === 0)
+            return;
+        var panelMaxWidth = 880;
+        var panelMaxHeight = 380;
         var maxColumns = 3;
         if (_optionCount == 4) {
             maxColumns = 2;
         }
         var totalRows = Math.ceil(children.length / maxColumns);
-        var rowHeight = 0;
-        if (children.length > 0) {
-            rowHeight = children[0].height + spacing;
-        }
+        var baseWidth = children[0].width;
+        var baseHeight = children[0].height;
+        var requiredWidth = (maxColumns * baseWidth) + ((maxColumns - 1) * spacing);
+        var requiredHeight = (totalRows * baseHeight) + ((totalRows - 1) * spacing);
+        var scaleX = panelMaxWidth / requiredWidth;
+        var scaleY = panelMaxHeight / requiredHeight;
+        var finalScale = Math.min(1, scaleX, scaleY);
+        var scaledWidth = baseWidth * finalScale;
+        var scaledHeight = baseHeight * finalScale;
+        var scaledSpacing = spacing * finalScale;
+        var rowHeight = scaledHeight + scaledSpacing;
         var startY = (totalRows - 1) * rowHeight / 2;
         for (var i = 0; i < children.length; i++) {
             var column = i % maxColumns;
             var row = Math.floor(i / maxColumns);
-            var totalWidth = 0;
-            for (var j = 0; j < maxColumns && (row * maxColumns + j) < children.length; j++) {
-                totalWidth += children[row * maxColumns + j].width;
-            }
-            totalWidth += spacing * (Math.min(children.length - row * maxColumns, maxColumns) - 1);
-            var startX = -totalWidth / 2;
+            var colsInThisRow = Math.min(children.length - row * maxColumns, maxColumns);
+            var totalRowWidth = (colsInThisRow * scaledWidth) + ((colsInThisRow - 1) * scaledSpacing);
+            var startX = -totalRowWidth / 2;
             var child = children[i];
-            child.x = startX + column * (child.width + spacing) + child.width / 2;
+            child.setScale(finalScale); // Explicit setScale taaki saare cards exact same size ke rahein
+            child.x = startX + column * (scaledWidth + scaledSpacing) + scaledWidth / 2;
             child.y = startY - row * rowHeight;
         }
     };
