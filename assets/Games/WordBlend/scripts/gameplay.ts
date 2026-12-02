@@ -47,16 +47,13 @@ export default class NewClass extends cc.Component {
     @property(cc.AudioClip)
     wrongAnswer: cc.AudioClip = null;
     private questions: string[] = [
-        "strong", // 21
-        "stripes", // 23
-        "string", // 24
-        "street", // 22
-        "stretch", // 26
-        "stream", // 25
-        "straw", // 28
-        "spring\nonion", // 29
-        "cabbage", // 27
-        "basil", // 27
+        "Dog lives in a kennel.",   // Level 1
+        "Hen lives in a coop.",     // Level 2
+        "Horse lives in a stable.", // Level 3
+        "Rabbit lives in a burrow.",// Level 4
+        "Cat lives in a house.",    // Level 5
+        "Fish lives in a tank.",     // Level 6
+        "Cow lives in a shed.",     // Level 7
     ];
     // @property(cc.SpriteFrame)
     temporarySprites: cc.SpriteFrame[] = [];
@@ -315,6 +312,7 @@ export default class NewClass extends cc.Component {
                     for (let i = 0; i < startGame.Instance.questions[startGame.Instance.currentLevel - 1].numberOfOptions; i++) {
                         if (this.interactionType == "1") {
                             this.myOptions.getChildByName((i + 1).toString()).getComponent(cc.Sprite).spriteFrame = spriteFrame;
+
                         }
                         else {
                             this.currWordSeq += (i + 1).toString();
@@ -387,6 +385,7 @@ export default class NewClass extends cc.Component {
                         else {
                             this.currWordSeq += (i + 1).toString();
                             this.wordsNode.getChildByName((i + 1).toString()).getComponent(cc.Sprite).spriteFrame = spriteFrame;
+                            //this.wordsNode.getChildByName((i + 1).toString()).getComponent(cc.Sprite).name;
                         }
                         // console.log("currWordSeq--" + this.currWordSeq);
                     }
@@ -637,10 +636,10 @@ export default class NewClass extends cc.Component {
         this.node.getChildByName("hint").opacity = 100;
         this.node.getChildByName("hint").scale = 0;
         cc.tween(this.options)
-            .to(0.8, { scale: 1, opacity: 255 })
+            .to(0.8, { scale: 0.8, opacity: 255 })
             .call(() => {
                 cc.tween(this.node.getChildByName("hint"))
-                    .to(0.5, { scale: 0.3, opacity: 255 })
+                    .to(0.5, { scale: 0.2, opacity: 255 })
                     .call(() => {
                         let duration = 0;
                         if (this.puzzleQuestionVo) {
@@ -732,6 +731,7 @@ export default class NewClass extends cc.Component {
             TVInputManager.Instance.setCanSelect(this.canTouch)
             TVInputManager.Instance.init([], -1);   // Clear all focusable nodes
             TVInputManager.Instance.setCanSelect(false);
+            // console.log("==========", this.options.name)
             this.options.children.forEach((_child) => {
                 _child.scale = 1
             })
@@ -919,60 +919,96 @@ export default class NewClass extends cc.Component {
 
     OptionsAppear() {
 
-        for (
-            let i = 0;
-            i < startGame.Instance.questions[
-                startGame.Instance.currentLevel - 1
-            ].numberOfOptions;
-            i++
-        ) {
+        const question = startGame.Instance.questions[
+            startGame.Instance.currentLevel - 1
+        ];
 
-            const optionNode = this.myOptions
-                .getChildByName((i + 1).toString());
+        for (let i = 0; i < question.numberOfOptions; i++) {
 
-            if (optionNode) {
-                const textNode = optionNode.getChildByName("text");
+            const optionNode = this.myOptions.getChildByName((i + 1).toString());
 
+            if (!optionNode) continue;
+
+            const textNode = optionNode.getChildByName("text");
+            const imageNode = optionNode.getChildByName("image"); // Change if your node name differs
+
+            if (question.isOptionText === true) {
+
+                // TEXT OPTIONS
                 if (textNode) {
+                    textNode.active = true;
+
                     const label = textNode.getComponent(cc.Label);
 
-                    label.string =
-                        startGame.Instance.questions[
-                            startGame.Instance.currentLevel - 1
-                        ].options[i];
+                    if (label) {
+                        label.string = question.options[i];
 
-                    // Apply styling for Level 3 and Level 6
-                    if (
-                        startGame.Instance.currentLevel == 3 ||
-                        startGame.Instance.currentLevel == 6 ||
-                        startGame.Instance.currentLevel == 7
-                    ) {
-                        label.fontSize = 40;  // Set your desired font size
-                        label.lineHeight = 45; // Set your desired line height
+                        if (
+                            startGame.Instance.currentLevel == 3 ||
+                            startGame.Instance.currentLevel == 6 ||
+                            startGame.Instance.currentLevel == 7
+                        ) {
+                            label.fontSize = 40;
+                            label.lineHeight = 45;
+                        }
                     }
+                }
+
+                if (imageNode) {
+                    imageNode.active = false;
+                }
+
+            } else {
+
+                // IMAGE OPTIONS
+                if (textNode) {
+                    textNode.active = false;
+                }
+
+                if (imageNode) {
+                    imageNode.active = true;
                 }
             }
         }
-        cc.tween(this.options).to(0.3, { x: this.options.x - 200, y: 0, scaleX: 1, scaleY: 1 }).start();
 
-        cc.tween(this.myOptions).to(0.3, { y: 0 }).start();
+        cc.tween(this.options)
+            .to(0.3, {
+                y: 40,
+                scaleX: 0.7,
+                scaleY: 0.7
+            })
+            .start();
+
+        const optionXPositions = [-800, -500, -170, 120];
+
+        this.myOptions.children.forEach((option, index) => {
+            if (optionXPositions[index] !== undefined) {
+                cc.tween(option)
+                    .to(0.3, {
+                        x: optionXPositions[index],
+                        y: -270, scale: 1
+                    })
+                    .start();
+            }
+        });
+
         this.scheduleOnce(() => {
             this.myOptions.active = true;
-
             this.canTouch = true;
 
-            this.setupTVFocus2();               // Register the new buttons
+            this.setupTVFocus2();
             TVInputManager.Instance.setCanSelect(true);
 
         }, 0.5);
 
-
         this.wordsNode.children.forEach((_child, index) => {
             _child.scale = 0;
-            this.scheduleOnce(() => {
-                cc.tween(_child).to(0.8, { scale: 1 }).start()
-            }, 0.5 * index);
 
+            this.scheduleOnce(() => {
+                cc.tween(_child)
+                    .to(0.8, { scale: 1 })
+                    .start();
+            }, 0.5 * index);
         });
 
     }
@@ -987,7 +1023,7 @@ export default class NewClass extends cc.Component {
                 }
             });
 
-            cc.tween(_node).to(1, { y: 0 }, { easing: "sineInOut" }).start();
+            cc.tween(_node).to(1, { x: -320 }, { easing: "sineInOut" }).start();
 
             console.log("correctAnswer--" + this.currScene);
             // console.log("correctAnswer--" + this.currScene);
@@ -1004,7 +1040,7 @@ export default class NewClass extends cc.Component {
                 TVInputManager.Instance.setCanSelect(this.canTouch)
             });
             cc.audioEngine.stopAllEffects();
-            console.log("-----------hihihihi")
+            //console.log("-----------hihihihi")
             cc.audioEngine.playEffect(this.wordVoIteration, false);
             this.node.getChildByName("shortQBar").getChildByName("New Label").active = false;
             this.node.getChildByName("shortQBar").getChildByName("text").getComponent(cc.Label).string = this.questions[startGame.Instance.currentLevel - 1];

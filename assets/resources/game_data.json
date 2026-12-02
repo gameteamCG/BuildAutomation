@@ -15,144 +15,31 @@
             "shouldPlayQuestionAudio": true,
             "commonPuzzleImageName": "panel.png",
             "isHintRequired": true,
-            "numberOfPuzzles": 4,
+            "numberOfPuzzles": 6,
             "puzzles": [
-                "l1-1.png",
-                "l1-2.png",
-                "l1-3.png",
-                "l1-4.png"
+                "1.png",
+                "2.png",
+                "3.png",
+                "4.png",
+                "5.png",
+                "6.png"
             ],
             "correctAudioName": "empty.mp3",
             "needReiteration": true,
             "interactionType": "1",
             "questionText2": "Find the rhyming word for the shown picture",
             "questionAudioName2": "QVO2.mp3",
-            "commonOptionImageName": "panel.png",
-            "isOptionText": true,
-            "numberOfOptions": 3,
+            "commonOptionImageName": "Asset 239.png",
+            "isOptionText": false,
+            "numberOfOptions": 4,
             "options": [
-                "strong",
-                "strip",
-                "string"
-            ],
-            "correctAnswer": "1",
-            "reiterationAudioName": "1.mp3"
-        },
-        {
-            "questionText": "Solve the picture puzzle",
-            "questionAudioName": "instruction1.mp3",
-            "shouldPlayQuestionAudio": true,
-            "commonPuzzleImageName": "panel.png",
-            "isHintRequired": true,
-            "numberOfPuzzles": 4,
-            "puzzles": [
-                "l2-1.png",
-                "l2-2.png",
-                "l2-3.png",
-                "l2-4.png"
-            ],
-            "correctAudioName": "empty.mp3",
-            "needReiteration": true,
-            "interactionType": "1",
-            "questionText2": "Find the rhyming word for the shown picture",
-            "questionAudioName2": "QVO2.mp3",
-            "commonOptionImageName": "panel.png",
-            "isOptionText": true,
-            "numberOfOptions": 3,
-            "options": [
-                "street",
-                "stretch",
-                "stripes"
-            ],
-            "correctAnswer": "3",
-            "reiterationAudioName": "2.mp3"
-        },
-        {
-            "questionText": "Solve the picture puzzle",
-            "questionAudioName": "instruction1.mp3",
-            "shouldPlayQuestionAudio": true,
-            "commonPuzzleImageName": "panel.png",
-            "isHintRequired": true,
-            "numberOfPuzzles": 4,
-            "puzzles": [
-                "l3-1.png",
-                "l3-2.png",
-                "l3-3.png",
-                "l3-4.png"
-            ],
-            "correctAudioName": "empty.mp3",
-            "needReiteration": true,
-            "interactionType": "1",
-            "questionText2": "Find the rhyming word for the shown picture",
-            "questionAudioName2": "QVO2.mp3",
-            "commonOptionImageName": "panel.png",
-            "isOptionText": true,
-            "numberOfOptions": 3,
-            "options": [
-                "string",
-                "strong",
-                "straw"
-            ],
-            "correctAnswer": "1",
-            "reiterationAudioName": "3.mp3"
-        },
-        {
-            "questionText": "Solve the picture puzzle",
-            "questionAudioName": "instruction1.mp3",
-            "shouldPlayQuestionAudio": true,
-            "commonPuzzleImageName": "panel.png",
-            "isHintRequired": true,
-            "numberOfPuzzles": 4,
-            "puzzles": [
-                "l4-1.png",
-                "l4-2.png",
-                "l4-3.png",
-                "l4-4.png"
-            ],
-            "correctAudioName": "empty.mp3",
-            "needReiteration": true,
-            "interactionType": "1",
-            "questionText2": "Find the rhyming word for the shown picture",
-            "questionAudioName2": "QVO2.mp3",
-            "commonOptionImageName": "panel.png",
-            "isOptionText": true,
-            "numberOfOptions": 3,
-            "options": [
-                "strip",
-                "stream",
-                "street"
-            ],
-            "correctAnswer": "3",
-            "reiterationAudioName": "4.mp3"
-        },
-        {
-            "questionText": "Solve the picture puzzle",
-            "questionAudioName": "instruction1.mp3",
-            "shouldPlayQuestionAudio": true,
-            "commonPuzzleImageName": "panel.png",
-            "isHintRequired": true,
-            "numberOfPuzzles": 4,
-            "puzzles": [
-                "l5-1.png",
-                "l5-2.png",
-                "l5-3.png",
-                "l5-4.png"
-            ],
-            "correctAudioName": "empty.mp3",
-            "needReiteration": true,
-            "interactionType": "1",
-            "questionText2": "Find the rhyming word for the shown picture",
-            "questionAudioName2": "QVO2.mp3",
-            "commonOptionImageName": "panel.png",
-            "isOptionText": true,
-            "numberOfOptions": 3,
-            "options": [
-                "strong",
-                "stretch",
-                "straw"
+                "horse.png",
+                "dog.png",
+                "cat.png",
+                "hen.png"
             ],
             "correctAnswer": "2",
-            "reiterationAudioName": "5.mp3"
+            "reiterationAudioName": "dog.mp3"
         },
         {
             "questionText": "Solve the picture puzzle",
@@ -160,57 +47,191 @@
             "shouldPlayQuestionAudio": true,
             "commonPuzzleImageName": "panel.png",
             "isHintRequired": true,
-            "numberOfPuzzles": 4,
+            "numberOfPuzzles": 6,
             "puzzles": [
-                "l6-1.png",
-                "l6-2.png",
-                "l6-3.png",
-                "l6-4.png"
+                "7.png",
+                "8.png",
+                "9.png",
+                "10.png",
+                "11.png",
+                "12.png"
             ],
             "correctAudioName": "empty.mp3",
             "needReiteration": true,
             "interactionType": "1",
             "questionText2": "Find the rhyming word for the shown picture",
             "questionAudioName2": "QVO2.mp3",
-            "commonOptionImageName": "panel.png",
-            "isOptionText": true,
-            "numberOfOptions": 3,
+            "commonOptionImageName": "Asset 239.png",
+            "isOptionText": false,
+            "numberOfOptions": 4,
             "options": [
-                "strong",
-                "string",
-                "stream"
-            ],
-            "correctAnswer": "3",
-            "reiterationAudioName": "6.mp3"
-        },
-        {
-            "questionText": "Solve the picture puzzle",
-            "questionAudioName": "instruction1.mp3",
-            "shouldPlayQuestionAudio": true,
-            "commonPuzzleImageName": "panel.png",
-            "isHintRequired": true,
-            "numberOfPuzzles": 4,
-            "puzzles": [
-                "l7-1.png",
-                "l7-2.png",
-                "l7-3.png",
-                "l7-4.png"
-            ],
-            "correctAudioName": "empty.mp3",
-            "needReiteration": true,
-            "interactionType": "1",
-            "questionText2": "Find the rhyming word for the shown picture",
-            "questionAudioName2": "QVO2.mp3",
-            "commonOptionImageName": "panel.png",
-            "isOptionText": true,
-            "numberOfOptions": 3,
-            "options": [
-                "straw",
-                "street",
-                "string"
+                "hen.png",
+                "cow.png",
+                "rabbit.png",
+                "fish.png"
             ],
             "correctAnswer": "1",
-            "reiterationAudioName": "7.mp3"
+            "reiterationAudioName": "hen.mp3"
+        },
+        {
+            "questionText": "Solve the picture puzzle",
+            "questionAudioName": "instruction1.mp3",
+            "shouldPlayQuestionAudio": true,
+            "commonPuzzleImageName": "panel.png",
+            "isHintRequired": true,
+            "numberOfPuzzles": 6,
+            "puzzles": [
+                "13.png",
+                "14.png",
+                "15.png",
+                "16.png",
+                "17.png",
+                "18.png"
+            ],
+            "correctAudioName": "empty.mp3",
+            "needReiteration": true,
+            "interactionType": "1",
+            "questionText2": "Find the rhyming word for the shown picture",
+            "questionAudioName2": "QVO2.mp3",
+            "commonOptionImageName": "Asset 239.png",
+            "isOptionText": false,
+            "numberOfOptions": 4,
+            "options": [
+                "dog.png",
+                "fish.png",
+                "horse.png",
+                "rabbit.png"
+            ],
+            "correctAnswer": "3",
+            "reiterationAudioName": "horse.mp3"
+        },
+        {
+            "questionText": "Solve the picture puzzle",
+            "questionAudioName": "instruction1.mp3",
+            "shouldPlayQuestionAudio": true,
+            "commonPuzzleImageName": "panel.png",
+            "isHintRequired": true,
+            "numberOfPuzzles": 6,
+            "puzzles": [
+                "19.png",
+                "20.png",
+                "21.png",
+                "22.png",
+                "23.png",
+                "24.png"
+            ],
+            "correctAudioName": "empty.mp3",
+            "needReiteration": true,
+            "interactionType": "1",
+            "questionText2": "Find the rhyming word for the shown picture",
+            "questionAudioName2": "QVO2.mp3",
+            "commonOptionImageName": "Asset 239.png",
+            "isOptionText": false,
+            "numberOfOptions": 4,
+            "options": [
+                "cat.png",
+                "horse.png",
+                "hen.png",
+                "rabbit.png"
+            ],
+            "correctAnswer": "4",
+            "reiterationAudioName": "rabbit.mp3"
+        },
+        {
+            "questionText": "Solve the picture puzzle",
+            "questionAudioName": "instruction1.mp3",
+            "shouldPlayQuestionAudio": true,
+            "commonPuzzleImageName": "panel.png",
+            "isHintRequired": true,
+            "numberOfPuzzles": 6,
+            "puzzles": [
+                "25.png",
+                "26.png",
+                "27.png",
+                "28.png",
+                "29.png",
+                "30.png"
+            ],
+            "correctAudioName": "empty.mp3",
+            "needReiteration": true,
+            "interactionType": "1",
+            "questionText2": "Find the rhyming word for the shown picture",
+            "questionAudioName2": "QVO2.mp3",
+            "commonOptionImageName": "Asset 239.png",
+            "isOptionText": false,
+            "numberOfOptions": 4,
+            "options": [
+                "cat.png",
+                "fish.png",
+                "cow.png",
+                "dog.png"
+            ],
+            "correctAnswer": "1",
+            "reiterationAudioName": "cat.mp3"
+        },
+        {
+            "questionText": "Solve the picture puzzle",
+            "questionAudioName": "instruction1.mp3",
+            "shouldPlayQuestionAudio": true,
+            "commonPuzzleImageName": "panel.png",
+            "isHintRequired": true,
+            "numberOfPuzzles": 6,
+            "puzzles": [
+                "31.png",
+                "32.png",
+                "33.png",
+                "34.png",
+                "35.png",
+                "36.png"
+            ],
+            "correctAudioName": "empty.mp3",
+            "needReiteration": true,
+            "interactionType": "1",
+            "questionText2": "Find the rhyming word for the shown picture",
+            "questionAudioName2": "QVO2.mp3",
+            "commonOptionImageName": "Asset 239.png",
+            "isOptionText": false,
+            "numberOfOptions": 4,
+            "options": [
+                "rabbit.png",
+                "cow.png",
+                "fish.png",
+                "horse.png"
+            ],
+            "correctAnswer": "3",
+            "reiterationAudioName": "fish.mp3"
+        },
+        {
+            "questionText": "Solve the picture puzzle",
+            "questionAudioName": "instruction1.mp3",
+            "shouldPlayQuestionAudio": true,
+            "commonPuzzleImageName": "panel.png",
+            "isHintRequired": true,
+            "numberOfPuzzles": 6,
+            "puzzles": [
+                "37.png",
+                "38.png",
+                "39.png",
+                "40.png",
+                "41.png",
+                "42.png"
+            ],
+            "correctAudioName": "empty.mp3",
+            "needReiteration": true,
+            "interactionType": "1",
+            "questionText2": "Find the rhyming word for the shown picture",
+            "questionAudioName2": "QVO2.mp3",
+            "commonOptionImageName": "Asset 239.png",
+            "isOptionText": false,
+            "numberOfOptions": 4,
+            "options": [
+                "horse.png",
+                "cow.png",
+                "cat.png",
+                "hen.png"
+            ],
+            "correctAnswer": "2",
+            "reiterationAudioName": "cow.mp3"
         }
     ]
 }

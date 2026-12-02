@@ -58,16 +58,13 @@ var NewClass = /** @class */ (function (_super) {
         _this.jockeyCorrect2 = null;
         _this.wrongAnswer = null;
         _this.questions = [
-            "strong",
-            "stripes",
-            "string",
-            "street",
-            "stretch",
-            "stream",
-            "straw",
-            "spring\nonion",
-            "cabbage",
-            "basil",
+            "Dog lives in a kennel.",
+            "Hen lives in a coop.",
+            "Horse lives in a stable.",
+            "Rabbit lives in a burrow.",
+            "Cat lives in a house.",
+            "Fish lives in a tank.",
+            "Cow lives in a shed.",
         ];
         // @property(cc.SpriteFrame)
         _this.temporarySprites = [];
@@ -355,6 +352,7 @@ var NewClass = /** @class */ (function (_super) {
                         else {
                             _this.currWordSeq += (i + 1).toString();
                             _this.wordsNode.getChildByName((i + 1).toString()).getComponent(cc.Sprite).spriteFrame = spriteFrame;
+                            //this.wordsNode.getChildByName((i + 1).toString()).getComponent(cc.Sprite).name;
                         }
                         // console.log("currWordSeq--" + this.currWordSeq);
                     }
@@ -565,10 +563,10 @@ var NewClass = /** @class */ (function (_super) {
         this.node.getChildByName("hint").opacity = 100;
         this.node.getChildByName("hint").scale = 0;
         cc.tween(this.options)
-            .to(0.8, { scale: 1, opacity: 255 })
+            .to(0.8, { scale: 0.8, opacity: 255 })
             .call(function () {
             cc.tween(_this.node.getChildByName("hint"))
-                .to(0.5, { scale: 0.3, opacity: 255 })
+                .to(0.5, { scale: 0.2, opacity: 255 })
                 .call(function () {
                 var duration = 0;
                 if (_this.puzzleQuestionVo) {
@@ -660,6 +658,7 @@ var NewClass = /** @class */ (function (_super) {
             TVInputManager_1.default.Instance.setCanSelect(this.canTouch);
             TVInputManager_1.default.Instance.init([], -1); // Clear all focusable nodes
             TVInputManager_1.default.Instance.setCanSelect(false);
+            // console.log("==========", this.options.name)
             this.options.children.forEach(function (_child) {
                 _child.scale = 1;
             });
@@ -843,37 +842,72 @@ var NewClass = /** @class */ (function (_super) {
     };
     NewClass.prototype.OptionsAppear = function () {
         var _this = this;
-        for (var i = 0; i < StartGame_1.default.Instance.questions[StartGame_1.default.Instance.currentLevel - 1].numberOfOptions; i++) {
-            var optionNode = this.myOptions
-                .getChildByName((i + 1).toString());
-            if (optionNode) {
-                var textNode = optionNode.getChildByName("text");
+        var question = StartGame_1.default.Instance.questions[StartGame_1.default.Instance.currentLevel - 1];
+        for (var i = 0; i < question.numberOfOptions; i++) {
+            var optionNode = this.myOptions.getChildByName((i + 1).toString());
+            if (!optionNode)
+                continue;
+            var textNode = optionNode.getChildByName("text");
+            var imageNode = optionNode.getChildByName("image"); // Change if your node name differs
+            if (question.isOptionText === true) {
+                // TEXT OPTIONS
                 if (textNode) {
+                    textNode.active = true;
                     var label = textNode.getComponent(cc.Label);
-                    label.string =
-                        StartGame_1.default.Instance.questions[StartGame_1.default.Instance.currentLevel - 1].options[i];
-                    // Apply styling for Level 3 and Level 6
-                    if (StartGame_1.default.Instance.currentLevel == 3 ||
-                        StartGame_1.default.Instance.currentLevel == 6 ||
-                        StartGame_1.default.Instance.currentLevel == 7) {
-                        label.fontSize = 40; // Set your desired font size
-                        label.lineHeight = 45; // Set your desired line height
+                    if (label) {
+                        label.string = question.options[i];
+                        if (StartGame_1.default.Instance.currentLevel == 3 ||
+                            StartGame_1.default.Instance.currentLevel == 6 ||
+                            StartGame_1.default.Instance.currentLevel == 7) {
+                            label.fontSize = 40;
+                            label.lineHeight = 45;
+                        }
                     }
+                }
+                if (imageNode) {
+                    imageNode.active = false;
+                }
+            }
+            else {
+                // IMAGE OPTIONS
+                if (textNode) {
+                    textNode.active = false;
+                }
+                if (imageNode) {
+                    imageNode.active = true;
                 }
             }
         }
-        cc.tween(this.options).to(0.3, { x: this.options.x - 200, y: 0, scaleX: 1, scaleY: 1 }).start();
-        cc.tween(this.myOptions).to(0.3, { y: 0 }).start();
+        cc.tween(this.options)
+            .to(0.3, {
+            y: 40,
+            scaleX: 0.7,
+            scaleY: 0.7
+        })
+            .start();
+        var optionXPositions = [-800, -500, -170, 120];
+        this.myOptions.children.forEach(function (option, index) {
+            if (optionXPositions[index] !== undefined) {
+                cc.tween(option)
+                    .to(0.3, {
+                    x: optionXPositions[index],
+                    y: -270, scale: 1
+                })
+                    .start();
+            }
+        });
         this.scheduleOnce(function () {
             _this.myOptions.active = true;
             _this.canTouch = true;
-            _this.setupTVFocus2(); // Register the new buttons
+            _this.setupTVFocus2();
             TVInputManager_1.default.Instance.setCanSelect(true);
         }, 0.5);
         this.wordsNode.children.forEach(function (_child, index) {
             _child.scale = 0;
             _this.scheduleOnce(function () {
-                cc.tween(_child).to(0.8, { scale: 1 }).start();
+                cc.tween(_child)
+                    .to(0.8, { scale: 1 })
+                    .start();
             }, 0.5 * index);
         });
     };
@@ -886,7 +920,7 @@ var NewClass = /** @class */ (function (_super) {
                     element.active = false;
                 }
             });
-            cc.tween(_node).to(1, { y: 0 }, { easing: "sineInOut" }).start();
+            cc.tween(_node).to(1, { x: -320 }, { easing: "sineInOut" }).start();
             console.log("correctAnswer--" + this.currScene);
             // console.log("correctAnswer--" + this.currScene);
             // cc.audioEngine.playEffect(this.correctButton, false);
@@ -899,7 +933,7 @@ var NewClass = /** @class */ (function (_super) {
                 TVInputManager_1.default.Instance.setCanSelect(_this.canTouch);
             });
             cc.audioEngine.stopAllEffects();
-            console.log("-----------hihihihi");
+            //console.log("-----------hihihihi")
             cc.audioEngine.playEffect(this.wordVoIteration, false);
             this.node.getChildByName("shortQBar").getChildByName("New Label").active = false;
             this.node.getChildByName("shortQBar").getChildByName("text").getComponent(cc.Label).string = this.questions[StartGame_1.default.Instance.currentLevel - 1];

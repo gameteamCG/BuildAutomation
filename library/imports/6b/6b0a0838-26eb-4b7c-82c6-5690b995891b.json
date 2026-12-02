@@ -1,0 +1,28 @@
+{
+  "__type__": "cc.SpriteFrame",
+  "content": {
+    "name": "hen",
+    "texture": "b42d1582-9f7e-4138-aba7-6c762d20a097",
+    "atlas": "",
+    "rect": [
+      37,
+      34,
+      164,
+      185
+    ],
+    "offset": [
+      -6.5,
+      -1
+    ],
+    "originalSize": [
+      251,
+      251
+    ],
+    "capInsets": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

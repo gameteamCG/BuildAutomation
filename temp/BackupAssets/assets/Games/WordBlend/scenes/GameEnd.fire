@@ -544,7 +544,9 @@
     ],
     "_srcBlendFactor": 770,
     "_dstBlendFactor": 771,
-    "_spriteFrame": null,
+    "_spriteFrame": {
+      "__uuid__": "9a2fc3f1-ef07-4cf6-96e1-87c4f0500172"
+    },
     "_type": 0,
     "_sizeMode": 0,
     "_fillType": 0,
@@ -636,7 +638,9 @@
     ],
     "_srcBlendFactor": 770,
     "_dstBlendFactor": 771,
-    "_spriteFrame": null,
+    "_spriteFrame": {
+      "__uuid__": "9a2fc3f1-ef07-4cf6-96e1-87c4f0500172"
+    },
     "_type": 0,
     "_sizeMode": 0,
     "_fillType": 0,
@@ -728,7 +732,9 @@
     ],
     "_srcBlendFactor": 770,
     "_dstBlendFactor": 771,
-    "_spriteFrame": null,
+    "_spriteFrame": {
+      "__uuid__": "9a2fc3f1-ef07-4cf6-96e1-87c4f0500172"
+    },
     "_type": 0,
     "_sizeMode": 0,
     "_fillType": 0,

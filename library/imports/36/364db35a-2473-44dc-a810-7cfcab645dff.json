@@ -1,0 +1,28 @@
+{
+  "__type__": "cc.SpriteFrame",
+  "content": {
+    "name": "cow",
+    "texture": "731954ec-2346-4e48-b332-cfca4bee476c",
+    "atlas": "",
+    "rect": [
+      32,
+      36,
+      202,
+      178
+    ],
+    "offset": [
+      7.5,
+      0.5
+    ],
+    "originalSize": [
+      251,
+      251
+    ],
+    "capInsets": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}
