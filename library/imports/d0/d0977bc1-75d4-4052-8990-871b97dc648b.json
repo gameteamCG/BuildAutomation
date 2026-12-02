@@ -5,18 +5,18 @@
     "texture": "dcf595fe-f02d-4790-8eb3-c5d39c76ae45",
     "atlas": "",
     "rect": [
-      4,
-      8,
-      695,
-      192
+      3,
+      7,
+      346,
+      191
     ],
     "offset": [
-      0.5,
+      0,
       1
     ],
     "originalSize": [
-      702,
-      210
+      352,
+      207
     ],
     "capInsets": [
       0,

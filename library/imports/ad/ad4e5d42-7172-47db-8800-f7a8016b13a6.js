@@ -30,7 +30,7 @@ var __spreadArrays = (this && this.__spreadArrays) || function () {
     return r;
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-var ProgressBar_1 = require("../../../Framework/Prefabs/Progressbar/Scripts/ProgressBar");
+var ProgressBar_1 = require("../../../Framework/Prefabs/ProgressBar/Scripts/ProgressBar");
 var StartGame_1 = require("../../../Framework/Scripts/StartGame");
 var globalVariables_1 = require("./globalVariables");
 var TVInputManager_1 = require("./TVInputManager");
@@ -43,7 +43,6 @@ var NewClass = /** @class */ (function (_super) {
         _this.VerticalOptionNode = null;
         _this.extraImg = null;
         _this.popSound = [];
-        _this.popSound2 = [];
         _this.questionSound = [];
         _this.positiveSound = [];
         _this.negativeSound = [];
@@ -90,10 +89,22 @@ var NewClass = /** @class */ (function (_super) {
         _this.positionArray = [];
         _this.isDone = [];
         _this.isLastTween = false;
+        _this.textArray = [];
         return _this;
     }
     NewClass.prototype.onLoad = function () {
         var _this = this;
+        this.textArray = [
+            ["Feeding a pet", "Leaving a pet hungry"],
+            ["Leaving the water bowl empty", "Giving a pet fresh water"],
+            ["Taking a dog for a walk", "Keeping a dog tied up all day"],
+            ["Brushing a pet's fur", "Pulling a pet's fur"],
+            ["Giving a pet a comfortable bed", "Making a pet sleep on a wet floor"],
+            ["Playing gently with a pet", "Teasing a pet"],
+            ["Ignoring a sick pet", "Taking a sick pet to the vet"],
+            ["Cleaning a pet's living space", "Leaving a pet's living space dirty"],
+            ["Allowing a pet to rest", "Disturbing a sleeping pet"]
+        ];
         if (StartGame_1.default.Instance.jockeyName == "Podar") {
             this.node.getChildByName("template").getChildByName("text").getComponent(cc.Label).font = this.podar_font;
             this.node.getChildByName("questionPanel").getChildByName("text").getComponent(cc.Label).font = this.podar_font;
@@ -111,21 +122,7 @@ var NewClass = /** @class */ (function (_super) {
             this.node.getChildByName("questionPanel").getChildByName("text").getComponent(cc.Label).font = this.jaipuria_font;
         }
         this.TotalOptions = StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1].numberOfOptions;
-        //if (startGame.Instance.optionLayout == "horizontal") {
-        //let optionsLayoutNode = cc.instantiate(this.HorizntalOptionNode);
-        // optionsLayoutNode.setParent(this.node);
-        // optionsLayoutNode.name = "Option"
-        // optionsLayoutNode.setSiblingIndex(5);
-        // optionsLayoutNode.setPosition(cc.v2(0, 0));
-        //}
-        // else if (startGame.Instance.optionLayout == "vertical") {
-        //     let optionsLayoutNode = cc.instantiate(this.VerticalOptionNode);
-        //     optionsLayoutNode.setParent(this.node);
-        //     optionsLayoutNode.name = "Option"
-        //     optionsLayoutNode.setSiblingIndex(5);
-        // }
         this.optionsNode = this.node.getChildByName("Option");
-        //console.log("optionsNode--" + this.optionsNode);
         this.node.getChildByName("QuestionBox").zIndex = 1;
         if (StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1].isOptionBG) {
             this.isOptionBG = true;
@@ -158,18 +155,6 @@ var NewClass = /** @class */ (function (_super) {
                     _this.node.getChildByName("QuestionBox").getChildByName("ThirdObject").getComponent(cc.Sprite).spriteFrame = spriteFrame;
                 });
             }
-            // for (let i = 0; i < this.TotalOptions; i++) {
-            //     if (!startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].isOptionText) {
-            //         cc.loader.load(startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].options[i], (err, texture) => {
-            //             if (err) {
-            //                 console.error("Failed to load image:", err);
-            //                 return;
-            //             }
-            //             const spriteFrame = new cc.SpriteFrame(texture);
-            //             this.node.getChildByName("Option").getChildByName((i + 1).toString()).getChildByName("img").getComponent(cc.Sprite).spriteFrame = spriteFrame;
-            //         });
-            //     }
-            // }
             if (StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1].commonOptionImageName != "") {
                 cc.loader.load(StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1].commonOptionImageName, function (err, texture) {
                     if (err) {
@@ -177,7 +162,6 @@ var NewClass = /** @class */ (function (_super) {
                         return;
                     }
                     var spriteFrame = new cc.SpriteFrame(texture);
-                    //this.node.getChildByName("QuestionBox").getComponent(cc.Sprite).spriteFrame = spriteFrame;
                     for (var i = 0; i < StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1].numberOfOptions; i++) {
                         _this.node.getChildByName("Option").getChildByName((i + 1).toString()).getChildByName("bg").getComponent(cc.Sprite).spriteFrame = spriteFrame;
                     }
@@ -185,7 +169,6 @@ var NewClass = /** @class */ (function (_super) {
             }
             var _loop_1 = function (i) {
                 if (!StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1].isOptionText) {
-                    // console.log("option img = ", startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].options[i]);
                     cc.loader.load(StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1].options[i], function (err, texture) {
                         if (err) {
                             console.error("Failed to load image:", err);
@@ -226,16 +209,8 @@ var NewClass = /** @class */ (function (_super) {
                     _this.node.getChildByName("QuestionBox").getChildByName("ThirdObject").getComponent(cc.Sprite).spriteFrame = spriteFrame;
                 });
             }
-            // for (let i = 0; i < startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].numberOfOptions; i++) {
-            //     if (!startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].isOptionText) {
-            //         this.loadSpriteFrame(startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].options[i], (spriteFrame) => {
-            //             this.node.getChildByName("Option").getChildByName((i + 1).toString()).getChildByName("img").getComponent(cc.Sprite).spriteFrame = spriteFrame;
-            //         });
-            //     }
-            // }
             if (StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1].commonOptionImageName != "") {
                 this.loadSpriteFrame(StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1].commonOptionImageName, function (spriteFrame) {
-                    //this.node.getChildByName("QuestionBox").getComponent(cc.Sprite).spriteFrame = spriteFrame;
                     for (var i = 0; i < StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1].numberOfOptions; i++) {
                         _this.node.getChildByName("Option").getChildByName((i + 1).toString()).getChildByName("bg").getComponent(cc.Sprite).spriteFrame = spriteFrame;
                     }
@@ -315,14 +290,13 @@ var NewClass = /** @class */ (function (_super) {
         return _number;
     };
     NewClass.prototype.GenerateOptions = function () {
-        //console.log("Total Options : ", this.TotalOptions)
         for (var i = 0; i < this.TotalOptions; i++) {
             var option = cc.instantiate(this.node.getChildByName("template"));
             option.name = (i + 1).toString();
             option.setParent(this.node.getChildByName("Option"));
             option.setPosition(cc.v2(0, 0));
             option.opacity = 0;
-            //console.log("isOptionBG--" + this.isOptionBG);
+            option.getChildByName("text").getComponent(cc.Label).string = this.textArray[globalVariables_1.default.Instance.currentLevel - 1][i];
             if (this.isOptionBG) {
                 option.getChildByName("bg").active = true;
             }
@@ -332,7 +306,6 @@ var NewClass = /** @class */ (function (_super) {
             this.isDone[i] = false;
         }
         this.node.getChildByName("template").destroy();
-        //console.log("isDone : ", this.isDone);
     };
     NewClass.prototype.callQuestionBar = function () {
         this.questionBoxPosY = this.node.getChildByName("questionPanel").y;
@@ -355,7 +328,6 @@ var NewClass = /** @class */ (function (_super) {
     };
     NewClass.prototype.callThirdObjectIn = function () {
         var _this = this;
-        //console.log("thirdObjectAppear--" + startGame.Instance.thirdObjectType);
         if (StartGame_1.default.Instance.templateType == "TapToCollect") {
             this.node.getChildByName("QuestionBox").setPosition(cc.v2(-300, -200));
             this.node.getChildByName("QuestionBox1").setPosition(cc.v2(-300, -200));
@@ -430,34 +402,16 @@ var NewClass = /** @class */ (function (_super) {
                 }
             }, delay);
             delay += 0.5;
-            var optionNodes = this_4.node.getChildByName("Option").children;
-            optionNodes.forEach(function (element, idx) {
-                var t = cc.tween(element).to(0.5, { scale: 1 }, { easing: "sineInOut" });
-                if (idx === optionNodes.length - 1) {
-                    t = t.call(function () {
-                        _this.setupTVFocus("Option");
-                    });
-                }
-                t.start();
-            });
         };
         var this_4 = this;
         for (var i = 1; i <= this.optionsNode.children.length; i++) {
             _loop_5(i);
         }
-        // this.scheduleOnce(() => {
-        //     console.log("ABCD.............", this.node.getChildByName("Option").children[0].scale, this.node.getChildByName("Option").children[0].getChildByName("bg").scale, this.node.getChildByName("Option").children[0].getChildByName("img").scale)
-        // }, 3);
     };
     NewClass.prototype.callOptionOutFromObject = function () {
         var _this = this;
-        // console.log("callOptionOutFromObject--", this.positionArray);
-        // for (let i = 0; i < this.node.getChildByName("Option").children.length; i++) {
-        //     console.log("name of: " + i + " th children is: " + this.node.getChildByName("Option").children[i].name);
-        // }
         var delay = 0.5;
         var _loop_6 = function (i) {
-            // console.log("New i", i, this.positionArray.length);
             this_5.node.getChildByName("Option").children[i - 1].scale = 0;
             this_5.node.getChildByName("Option").children[i - 1].opacity = 255;
             this_5.node.getChildByName("Option").children[i - 1].setPosition(0 - 100, this_5.node.getChildByName("QuestionBox").getPosition().y - 100);
@@ -476,6 +430,7 @@ var NewClass = /** @class */ (function (_super) {
                 cc.tween(_this.node.getChildByName("Option").getChildByName(i.toString())).bezierTo(1, cc.v2(pos.x, pos.y + 200), cc.v2(_this.positionArray[i - 1].x / 1.5, pos.y + 400), cc.v2(_this.positionArray[i - 1].x, _this.positionArray[i - 1].y)).start();
                 if (i == _this.node.getChildByName("Option").children.length) {
                     _this.scheduleOnce(function () {
+                        _this.setupTVFocus("Option");
                         _this.PlayQuestionAudio();
                     }, 0.5);
                 }
@@ -583,11 +538,11 @@ var NewClass = /** @class */ (function (_super) {
             }
         }
         if (iscorrect) {
+            this.setupTVFocus2();
             this.canTouch = false;
             TVInputManager_1.default.Instance.setCanSelect(this.canTouch);
             cc.audioEngine.stopAllEffects();
             console.log("correctAnswer--" + globalVariables_1.default.Instance.currentLevel);
-            //this.destroyOption();
             cc.audioEngine.playEffect(this.popSound[0], false);
             this.callPositiveFeedback(_node);
         }
@@ -614,6 +569,16 @@ var NewClass = /** @class */ (function (_super) {
         else {
             TVInputManager_1.default.Instance.init(nodes, -1);
         }
+        TVInputManager_1.default.Instance.setCanSelect(this.canTouch);
+    };
+    NewClass.prototype.setupTVFocus2 = function () {
+        TVInputManager_1.default.Instance.callEnd();
+        var backBtn = StartGame_1.default.Instance.node.getChildByName("back");
+        var musicBtn = StartGame_1.default.Instance.node.getChildByName("music");
+        backBtn.scale = 1;
+        musicBtn.scale = 1;
+        var nodes = [backBtn, musicBtn].filter(function (n) { return !!n; });
+        TVInputManager_1.default.Instance.init(nodes, -1);
         TVInputManager_1.default.Instance.setCanSelect(this.canTouch);
     };
     NewClass.prototype.callNextLevel = function () {
@@ -678,7 +643,6 @@ var NewClass = /** @class */ (function (_super) {
         switch (StartGame_1.default.Instance.templateType) {
             case "SimpleTap":
                 cc.audioEngine.playEffect(this.correctAudio[voIndex], false);
-                this.node.getChildByName("questionPanel").getChildByName("text").getComponent(cc.Label).string = this.ans[globalVariables_1.default.Instance.currentLevel - 1];
                 _node.getChildByName("img").color = cc.Color.GRAY;
                 _node.getChildByName("tick").active = true;
                 this.scheduleOnce(function () {
@@ -1325,9 +1289,6 @@ var NewClass = /** @class */ (function (_super) {
     __decorate([
         property(cc.AudioClip)
     ], NewClass.prototype, "popSound", void 0);
-    __decorate([
-        property(cc.AudioClip)
-    ], NewClass.prototype, "popSound2", void 0);
     __decorate([
         property(cc.AudioClip)
     ], NewClass.prototype, "questionSound", void 0);

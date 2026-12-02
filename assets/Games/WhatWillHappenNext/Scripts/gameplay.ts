@@ -1,5 +1,4 @@
-import Jockey from "../../../Framework/Jockeys/Scripts/Jockey";
-import ProgressBar from "../../../Framework/Prefabs/Progressbar/Scripts/ProgressBar";
+import ProgressBar from "../../../Framework/Prefabs/ProgressBar/Scripts/ProgressBar";
 import startGame from "../../../Framework/Scripts/StartGame";
 import globalVariables from "./globalVariables";
 import TVInputManager from "./TVInputManager";
@@ -20,9 +19,6 @@ export default class NewClass extends cc.Component {
 
     @property(cc.AudioClip)
     private popSound: cc.AudioClip[] = [];
-
-    @property(cc.AudioClip)
-    private popSound2: cc.AudioClip[] = [];
 
     @property(cc.AudioClip)
     private questionSound: cc.AudioClip[] = [];
@@ -118,9 +114,20 @@ export default class NewClass extends cc.Component {
     positionArray: cc.Vec2[] = [];
     isDone: boolean[] = [];
     isLastTween: boolean = false;
+    textArray: string[][] = [];
 
     onLoad() {
-
+        this.textArray = [
+            ["Feeding a pet", "Leaving a pet hungry"],
+            ["Leaving the water bowl empty", "Giving a pet fresh water"],
+            ["Taking a dog for a walk", "Keeping a dog tied up all day"],
+            ["Brushing a pet's fur", "Pulling a pet's fur"],
+            ["Giving a pet a comfortable bed", "Making a pet sleep on a wet floor"],
+            ["Playing gently with a pet", "Teasing a pet"],
+            ["Ignoring a sick pet", "Taking a sick pet to the vet"],
+            ["Cleaning a pet's living space", "Leaving a pet's living space dirty"],
+            ["Allowing a pet to rest", "Disturbing a sleeping pet"]
+        ];
         if (startGame.Instance.jockeyName == "Podar") {
             this.node.getChildByName("template").getChildByName("text").getComponent(cc.Label).font = this.podar_font;
             this.node.getChildByName("questionPanel").getChildByName("text").getComponent(cc.Label).font = this.podar_font;
@@ -137,26 +144,8 @@ export default class NewClass extends cc.Component {
             this.node.getChildByName("template").getChildByName("text").getComponent(cc.Label).font = this.jaipuria_font;
             this.node.getChildByName("questionPanel").getChildByName("text").getComponent(cc.Label).font = this.jaipuria_font;
         }
-
-
         this.TotalOptions = startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].numberOfOptions;
-
-
-        //if (startGame.Instance.optionLayout == "horizontal") {
-        //let optionsLayoutNode = cc.instantiate(this.HorizntalOptionNode);
-        // optionsLayoutNode.setParent(this.node);
-        // optionsLayoutNode.name = "Option"
-        // optionsLayoutNode.setSiblingIndex(5);
-        // optionsLayoutNode.setPosition(cc.v2(0, 0));
-        //}
-        // else if (startGame.Instance.optionLayout == "vertical") {
-        //     let optionsLayoutNode = cc.instantiate(this.VerticalOptionNode);
-        //     optionsLayoutNode.setParent(this.node);
-        //     optionsLayoutNode.name = "Option"
-        //     optionsLayoutNode.setSiblingIndex(5);
-        // }
         this.optionsNode = this.node.getChildByName("Option");
-        //console.log("optionsNode--" + this.optionsNode);
         this.node.getChildByName("QuestionBox").zIndex = 1;
         if (startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].isOptionBG) {
             this.isOptionBG = true;
@@ -193,18 +182,6 @@ export default class NewClass extends cc.Component {
                     this.node.getChildByName("QuestionBox").getChildByName("ThirdObject").getComponent(cc.Sprite).spriteFrame = spriteFrame;
                 });
             }
-            // for (let i = 0; i < this.TotalOptions; i++) {
-            //     if (!startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].isOptionText) {
-            //         cc.loader.load(startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].options[i], (err, texture) => {
-            //             if (err) {
-            //                 console.error("Failed to load image:", err);
-            //                 return;
-            //             }
-            //             const spriteFrame = new cc.SpriteFrame(texture);
-            //             this.node.getChildByName("Option").getChildByName((i + 1).toString()).getChildByName("img").getComponent(cc.Sprite).spriteFrame = spriteFrame;
-            //         });
-            //     }
-            // }
             if (startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].commonOptionImageName != "") {
                 cc.loader.load(startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].commonOptionImageName, (err, texture) => {
                     if (err) {
@@ -212,7 +189,6 @@ export default class NewClass extends cc.Component {
                         return;
                     }
                     const spriteFrame = new cc.SpriteFrame(texture);
-                    //this.node.getChildByName("QuestionBox").getComponent(cc.Sprite).spriteFrame = spriteFrame;
                     for (let i = 0; i < startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].numberOfOptions; i++) {
                         this.node.getChildByName("Option").getChildByName((i + 1).toString()).getChildByName("bg").getComponent(cc.Sprite).spriteFrame = spriteFrame;
                     }
@@ -221,7 +197,6 @@ export default class NewClass extends cc.Component {
 
             for (let i = 0; i < startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].numberOfOptions; i++) {
                 if (!startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].isOptionText) {
-                    // console.log("option img = ", startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].options[i]);
                     cc.loader.load(startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].options[i], (err, texture) => {
                         if (err) {
                             console.error("Failed to load image:", err);
@@ -259,17 +234,8 @@ export default class NewClass extends cc.Component {
                     this.node.getChildByName("QuestionBox").getChildByName("ThirdObject").getComponent(cc.Sprite).spriteFrame = spriteFrame;
                 });
             }
-            // for (let i = 0; i < startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].numberOfOptions; i++) {
-            //     if (!startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].isOptionText) {
-            //         this.loadSpriteFrame(startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].options[i], (spriteFrame) => {
-            //             this.node.getChildByName("Option").getChildByName((i + 1).toString()).getChildByName("img").getComponent(cc.Sprite).spriteFrame = spriteFrame;
-            //         });
-            //     }
-            // }
-
             if (startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].commonOptionImageName != "") {
                 this.loadSpriteFrame(startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].commonOptionImageName, (spriteFrame) => {
-                    //this.node.getChildByName("QuestionBox").getComponent(cc.Sprite).spriteFrame = spriteFrame;
                     for (let i = 0; i < startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].numberOfOptions; i++) {
                         this.node.getChildByName("Option").getChildByName((i + 1).toString()).getChildByName("bg").getComponent(cc.Sprite).spriteFrame = spriteFrame;
                     }
@@ -302,7 +268,6 @@ export default class NewClass extends cc.Component {
     }
 
     start() {
-
         ProgressBar.Instance.ProgressFill(globalVariables.Instance.currentLevel - 1);
         startGame.Instance.node.getChildByName("progress").opacity = 255;
 
@@ -354,14 +319,13 @@ export default class NewClass extends cc.Component {
     }
 
     GenerateOptions() {
-        //console.log("Total Options : ", this.TotalOptions)
         for (let i = 0; i < this.TotalOptions; i++) {
             let option = cc.instantiate(this.node.getChildByName("template"));
             option.name = (i + 1).toString();
             option.setParent(this.node.getChildByName("Option"));
             option.setPosition(cc.v2(0, 0));
             option.opacity = 0;
-            //console.log("isOptionBG--" + this.isOptionBG);
+            option.getChildByName("text").getComponent(cc.Label).string = this.textArray[globalVariables.Instance.currentLevel - 1][i];
             if (this.isOptionBG) {
                 option.getChildByName("bg").active = true;
             }
@@ -371,7 +335,6 @@ export default class NewClass extends cc.Component {
             this.isDone[i] = false;
         }
         this.node.getChildByName("template").destroy();
-        //console.log("isDone : ", this.isDone);
     }
 
     callQuestionBar() {
@@ -398,7 +361,6 @@ export default class NewClass extends cc.Component {
 
 
     callThirdObjectIn() {
-        //console.log("thirdObjectAppear--" + startGame.Instance.thirdObjectType);
         if (startGame.Instance.templateType == "TapToCollect") {
             this.node.getChildByName("QuestionBox").setPosition(cc.v2(-300, -200));
             this.node.getChildByName("QuestionBox1").setPosition(cc.v2(-300, -200));
@@ -473,38 +435,19 @@ export default class NewClass extends cc.Component {
                 }
             }, delay);
             delay += 0.5;
-            let optionNodes = this.node.getChildByName("Option").children;
-            optionNodes.forEach((element, idx) => {
-                let t = cc.tween(element).to(0.5, { scale: 1 }, { easing: "sineInOut" });
-                if (idx === optionNodes.length - 1) {
-                    t = t.call(() => {
-                        this.setupTVFocus("Option");
-                    });
-                }
-                t.start();
-            });
         }
-
-        // this.scheduleOnce(() => {
-        //     console.log("ABCD.............", this.node.getChildByName("Option").children[0].scale, this.node.getChildByName("Option").children[0].getChildByName("bg").scale, this.node.getChildByName("Option").children[0].getChildByName("img").scale)
-        // }, 3);
-
     }
 
     callOptionOutFromObject() {
-        // console.log("callOptionOutFromObject--", this.positionArray);
-        // for (let i = 0; i < this.node.getChildByName("Option").children.length; i++) {
-        //     console.log("name of: " + i + " th children is: " + this.node.getChildByName("Option").children[i].name);
-        // }
         let delay: number = 0.5;
         for (let i = 1; i <= this.node.getChildByName("Option").children.length; i++) {
-            // console.log("New i", i, this.positionArray.length);
             this.node.getChildByName("Option").children[i - 1].scale = 0;
             this.node.getChildByName("Option").children[i - 1].opacity = 255;
             this.node.getChildByName("Option").children[i - 1].setPosition(0 - 100, this.node.getChildByName("QuestionBox").getPosition().y - 100);
             this.scheduleOnce(() => {
                 let objScale: number = 0;
                 cc.audioEngine.playEffect(this.popSound[0], false);
+
                 objScale = 0.7;
                 if (!this.isOptionBG) {
                     this.node.getChildByName("Option").children.forEach((element) => {
@@ -519,6 +462,7 @@ export default class NewClass extends cc.Component {
 
                 if (i == this.node.getChildByName("Option").children.length) {
                     this.scheduleOnce(() => {
+                        this.setupTVFocus("Option");
                         this.PlayQuestionAudio();
                     }, 0.5);
                 }
@@ -625,11 +569,11 @@ export default class NewClass extends cc.Component {
             }
         }
         if (iscorrect) {
+            this.setupTVFocus2();
             this.canTouch = false;
             TVInputManager.Instance.setCanSelect(this.canTouch)
             cc.audioEngine.stopAllEffects();
             console.log("correctAnswer--" + globalVariables.Instance.currentLevel);
-            //this.destroyOption();
             cc.audioEngine.playEffect(this.popSound[0], false);
             this.callPositiveFeedback(_node);
         }
@@ -658,6 +602,19 @@ export default class NewClass extends cc.Component {
         }
         TVInputManager.Instance.setCanSelect(this.canTouch);
     }
+
+    private setupTVFocus2() {
+        TVInputManager.Instance.callEnd();
+        let backBtn = startGame.Instance.node.getChildByName("back");
+        let musicBtn = startGame.Instance.node.getChildByName("music");
+        backBtn.scale = 1;
+        musicBtn.scale = 1;
+        let nodes = [backBtn, musicBtn].filter(n => !!n);
+        TVInputManager.Instance.init(nodes, -1);
+        TVInputManager.Instance.setCanSelect(this.canTouch);
+    }
+
+
     callNextLevel() {
         console.log("levelComplete--" + globalVariables.Instance.currentLevel);
         this.callStarsEared();
@@ -722,7 +679,6 @@ export default class NewClass extends cc.Component {
         switch (startGame.Instance.templateType) {
             case "SimpleTap":
                 cc.audioEngine.playEffect(this.correctAudio[voIndex], false);
-                this.node.getChildByName("questionPanel").getChildByName("text").getComponent(cc.Label).string = this.ans[globalVariables.Instance.currentLevel - 1]
                 _node.getChildByName("img").color = cc.Color.GRAY;
                 _node.getChildByName("tick").active = true;
                 this.scheduleOnce(() => {

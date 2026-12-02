@@ -438,8 +438,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 536,
-      "height": 112
+      "width": 496,
+      "height": 113
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
