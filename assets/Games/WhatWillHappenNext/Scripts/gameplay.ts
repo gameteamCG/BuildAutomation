@@ -212,7 +212,7 @@ export default class NewClass extends cc.Component {
             return;
           }
           this.questionSound[0] = audioClip;
-        },
+        }
       );
 
       if (startGame.Instance.templateType != "SimpleTap") {
@@ -230,7 +230,7 @@ export default class NewClass extends cc.Component {
               .getChildByName("QuestionBox")
               .getChildByName("ThirdObject")
               .getComponent(cc.Sprite).spriteFrame = spriteFrame;
-          },
+          }
         );
       }
       if (
@@ -262,7 +262,7 @@ export default class NewClass extends cc.Component {
                 .getChildByName("bg")
                 .getComponent(cc.Sprite).spriteFrame = spriteFrame;
             }
-          },
+          }
         );
       }
 
@@ -294,7 +294,7 @@ export default class NewClass extends cc.Component {
                 .getChildByName((i + 1).toString())
                 .getChildByName("img")
                 .getComponent(cc.Sprite).spriteFrame = spriteFrame;
-            },
+            }
           );
         } else {
           // console.log("option text = ", startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].options[i]);
@@ -326,7 +326,7 @@ export default class NewClass extends cc.Component {
               return;
             }
             this.correctAudio[i] = audioClip;
-          },
+          }
         );
       }
     } else {
@@ -335,7 +335,7 @@ export default class NewClass extends cc.Component {
           .questionAudioName,
         (AudioClip) => {
           this.questionSound[0] = AudioClip;
-        },
+        }
       );
 
       if (startGame.Instance.templateType != "SimpleTap") {
@@ -348,7 +348,7 @@ export default class NewClass extends cc.Component {
               .getChildByName("QuestionBox")
               .getChildByName("ThirdObject")
               .getComponent(cc.Sprite).spriteFrame = spriteFrame;
-          },
+          }
         );
       }
       if (
@@ -375,7 +375,7 @@ export default class NewClass extends cc.Component {
                 .getChildByName("bg")
                 .getComponent(cc.Sprite).spriteFrame = spriteFrame;
             }
-          },
+          }
         );
       }
 
@@ -401,7 +401,7 @@ export default class NewClass extends cc.Component {
                 .getChildByName((i + 1).toString())
                 .getChildByName("img")
                 .getComponent(cc.Sprite).spriteFrame = spriteFrame;
-            },
+            }
           );
         } else {
           this.node
@@ -428,12 +428,12 @@ export default class NewClass extends cc.Component {
           ].correctAudios[i],
           (AudioClip) => {
             this.correctAudio[i] = AudioClip;
-          },
+          }
         );
       }
     }
     this.currentJcokey = startGame.Instance.jockey.getChildByName(
-      startGame.Instance.jockeyName,
+      startGame.Instance.jockeyName
     );
     // this.currentJcokey.active = true;
   }
@@ -456,18 +456,18 @@ export default class NewClass extends cc.Component {
         );
       });
     let nodes = [...optionButtons, backBtn, soundBtn, musicBtn].filter(
-      (n) => !!n,
+      (n) => !!n
     );
 
     TVInputManager.Instance.init(
       nodes,
-      globalVariables.Instance.currentLevel == 1 ? 1 : -1,
+      globalVariables.Instance.currentLevel == 1 ? 1 : -1
     );
     TVInputManager.Instance.setCanSelect(this.canTouch);
   }
   start() {
     ProgressBar.Instance.ProgressFill(
-      globalVariables.Instance.currentLevel - 1,
+      globalVariables.Instance.currentLevel - 1
     );
     startGame.Instance.node.getChildByName("progress").opacity = 255;
 
@@ -614,7 +614,7 @@ export default class NewClass extends cc.Component {
         .getChildByName("Option")
         .setPosition(
           this.node.getChildByName("Option").x - 80,
-          this.node.getChildByName("Option").y,
+          this.node.getChildByName("Option").y
         );
     }
     for (let i = 1; i <= this.optionsNode.children.length; i++) {
@@ -637,7 +637,7 @@ export default class NewClass extends cc.Component {
           });
         }
         cc.tween(
-          this.node.getChildByName("Option").getChildByName(i.toString()),
+          this.node.getChildByName("Option").getChildByName(i.toString())
         )
           .to(0.5, { scale: objScale }, { easing: "sineInOut" })
           .start();
@@ -671,9 +671,10 @@ export default class NewClass extends cc.Component {
       this.node.getChildByName("Option").children[i - 1].opacity = 255;
       this.node
         .getChildByName("Option")
-        .children[
-          i - 1
-        ].setPosition(0 - 100, this.node.getChildByName("QuestionBox").getPosition().y - 100);
+        .children[i - 1].setPosition(
+          0 - 100,
+          this.node.getChildByName("QuestionBox").getPosition().y - 100
+        );
       this.scheduleOnce(() => {
         let objScale: number = 0;
         cc.audioEngine.playEffect(this.popSound[0], false);
@@ -684,7 +685,7 @@ export default class NewClass extends cc.Component {
           });
         }
         cc.tween(
-          this.node.getChildByName("Option").getChildByName(i.toString()),
+          this.node.getChildByName("Option").getChildByName(i.toString())
         )
           .to(0.5, { scale: objScale }, { easing: "sineInOut" })
           .start();
@@ -694,13 +695,13 @@ export default class NewClass extends cc.Component {
           .getChildByName(i.toString())
           .getPosition();
         cc.tween(
-          this.node.getChildByName("Option").getChildByName(i.toString()),
+          this.node.getChildByName("Option").getChildByName(i.toString())
         )
           .bezierTo(
             1,
             cc.v2(pos.x, pos.y + 200),
             cc.v2(this.positionArray[i - 1].x / 1.5, pos.y + 400),
-            cc.v2(this.positionArray[i - 1].x, this.positionArray[i - 1].y),
+            cc.v2(this.positionArray[i - 1].x, this.positionArray[i - 1].y)
           )
           .start();
 
@@ -729,9 +730,7 @@ export default class NewClass extends cc.Component {
       if (globalVariables.Instance.currentLevel == 1) {
         let hand = this.node.getChildByName("hand");
         hand.setParent(
-          this.node
-            .getChildByName("Option")
-            .getChildByName(this.answerArray[0]),
+          this.node.getChildByName("Option").getChildByName(this.answerArray[0])
         );
         hand.setPosition(0, -70);
         hand.setParentWithSamePos(this.node);
@@ -827,7 +826,7 @@ export default class NewClass extends cc.Component {
       this.answerString[globalVariables.Instance.currentLevel - 1];
     cc.audioEngine.playEffect(
       this.correctAudio[parseInt(_node.name) - 1],
-      false,
+      false
     );
     // cc.tween(_node).to(0.5, { scale: 1.5, x: 0, y: 0 }, { easing: "sineInOut" }).start();
     cc.tween(_node)
@@ -841,14 +840,12 @@ export default class NewClass extends cc.Component {
       .start();
     cc.tween(_node).to(0.5, { y: 0 }, { easing: "sineInOut" }).start();
     this.scheduleOnce(() => {
-      this.node.getChildByName("confetti").setPosition(_node.x, _node.y);
-      this.node.getChildByName("confetti").getComponent(cc.Animation).play();
       cc.audioEngine.playEffect(this.positiveSound[0], false);
       this.scheduleOnce(() => {
         ProgressBar.Instance.createStarTrails(6, this.node);
         this.scheduleOnce(() => {
           ProgressBar.Instance.ProgressFill(
-            globalVariables.Instance.currentLevel,
+            globalVariables.Instance.currentLevel
           );
           this.scheduleOnce(() => {
             this.callJockey();
@@ -875,11 +872,6 @@ export default class NewClass extends cc.Component {
         _node.getChildByName("img").color = cc.Color.GRAY;
         _node.getChildByName("tick").active = true;
         this.scheduleOnce(() => {
-          this.node.getChildByName("confetti").setPosition(_node.x, _node.y);
-          this.node
-            .getChildByName("confetti")
-            .getComponent(cc.Animation)
-            .play();
           cc.audioEngine.playEffect(this.positiveSound[0], false);
           this.scheduleOnce(() => {
             this.correctAnswerCount++;
@@ -902,7 +894,7 @@ export default class NewClass extends cc.Component {
                 ProgressBar.Instance.createStarTrails(6, this.node);
                 this.scheduleOnce(() => {
                   ProgressBar.Instance.ProgressFill(
-                    globalVariables.Instance.currentLevel,
+                    globalVariables.Instance.currentLevel
                   );
                   this.scheduleOnce(() => {
                     cc.tween(this.node.getChildByName("questionPanel"))
@@ -931,11 +923,7 @@ export default class NewClass extends cc.Component {
         this.scheduleOnce(() => {
           this.node.getChildByName("QuestionBox1").zIndex = 1;
           this.node.getChildByName("QuestionBox").zIndex = 1;
-          this.node.getChildByName("confetti").setPosition(_node.x, _node.y);
-          this.node
-            .getChildByName("confetti")
-            .getComponent(cc.Animation)
-            .play();
+
           cc.audioEngine.playEffect(this.positiveSound[0], false);
           this.scheduleOnce(() => {
             let imgScale: number = _node.getChildByName("img").scale / 2;
@@ -955,7 +943,7 @@ export default class NewClass extends cc.Component {
               .getChildByName("ThirdObject");
             let xRandom: number = this.getRandomNumber(
               -thirdBox.width / 4,
-              thirdBox.width / 4,
+              thirdBox.width / 4
             );
             this.node
               .getChildByName("QuestionBox1")
@@ -963,17 +951,17 @@ export default class NewClass extends cc.Component {
             //cc.tween(this.node.getChildByName("QuestionBox1").getChildByName(imgName)).bezierTo(1, cc.v2(pos.x / 2, pos.y + 200), cc.v2(pos.x / 4, pos.y), cc.v2(xRandom, thirdBox.height / 2 - 50)).start();
             //cc.tween(this.node.getChildByName("QuestionBox1").getChildByName(imgName)).delay(0.5).to(0.7, { scale: 0 }, { easing: "sineInOut" }).start();
             cc.tween(
-              this.node.getChildByName("QuestionBox1").getChildByName(imgName),
+              this.node.getChildByName("QuestionBox1").getChildByName(imgName)
             )
               .bezierTo(
                 1,
                 cc.v2(pos.x / 2, pos.y + 200),
                 cc.v2(xRandom / 2, pos.y + 200),
-                cc.v2(xRandom, thirdBox.height / 2 - 50),
+                cc.v2(xRandom, thirdBox.height / 2 - 50)
               )
               .start();
             cc.tween(
-              this.node.getChildByName("QuestionBox1").getChildByName(imgName),
+              this.node.getChildByName("QuestionBox1").getChildByName(imgName)
             )
               .delay(0.5)
               .to(0.7, { scale: imgScale * 0.5 }, { easing: "sineInOut" })
@@ -986,7 +974,7 @@ export default class NewClass extends cc.Component {
                 ProgressBar.Instance.createStarTrails(6, this.node);
                 this.scheduleOnce(() => {
                   ProgressBar.Instance.ProgressFill(
-                    globalVariables.Instance.currentLevel,
+                    globalVariables.Instance.currentLevel
                   );
                   this.scheduleOnce(() => {
                     cc.tween(this.node.getChildByName("questionPanel"))
@@ -1016,13 +1004,6 @@ export default class NewClass extends cc.Component {
         _node.getChildByName("img").color = cc.Color.GRAY;
         _node.getChildByName("tick").active = true;
         this.scheduleOnce(() => {
-          this.node
-            .getChildByName("confetti")
-            .setPosition(_node.x, _node.y + 100);
-          this.node
-            .getChildByName("confetti")
-            .getComponent(cc.Animation)
-            .play();
           cc.audioEngine.playEffect(this.positiveSound[0], false);
           this.scheduleOnce(() => {
             this.correctAnswerCount++;
@@ -1045,7 +1026,7 @@ export default class NewClass extends cc.Component {
                 ProgressBar.Instance.createStarTrails(6, this.node);
                 this.scheduleOnce(() => {
                   ProgressBar.Instance.ProgressFill(
-                    globalVariables.Instance.currentLevel,
+                    globalVariables.Instance.currentLevel
                   );
                   this.scheduleOnce(() => {
                     cc.tween(this.node.getChildByName("questionPanel"))
@@ -1165,13 +1146,13 @@ export default class NewClass extends cc.Component {
     ) {
       this.currentJcokey.setPosition(
         pos[globalVariables.Instance.currentLevel % 2],
-        -350,
+        -350
       );
       cc.tween(this.currentJcokey)
         .to(
           0.5,
           { x: jockeytween[globalVariables.Instance.currentLevel % 2] },
-          { easing: "quartInOut" },
+          { easing: "quartInOut" }
         )
         .start();
       this.scheduleOnce(() => {
@@ -1184,7 +1165,7 @@ export default class NewClass extends cc.Component {
             .to(
               0.5,
               { x: pos[globalVariables.Instance.currentLevel % 2] },
-              { easing: "quartInOut" },
+              { easing: "quartInOut" }
             )
             .start();
           if (startGame.Instance.jockeyName != "stallion") {
@@ -1226,43 +1207,30 @@ export default class NewClass extends cc.Component {
         this.currentJcokey
           .getComponent(sp.Skeleton)
           .setAnimation(0, anim[currentClipNum] + "_start", false);
-        this.scheduleOnce(
-          () => {
-            this.currentJcokey
-              .getComponent(sp.Skeleton)
-              .setAnimation(0, anim[currentClipNum] + "_loop", true);
-            cc.audioEngine.playEffect(
-              this.positiveAudio[currentClipNum],
-              false,
-            );
-            this.scheduleOnce(() => {
-              if (anim[currentClipNum] == "positive_1") {
-                cc.audioEngine.playEffect(this.supercub_Pos1, false);
-              } else if (anim[currentClipNum] == "positive_2") {
-                cc.audioEngine.playEffect(this.supercub_Pos2, false);
-              }
-              this.currentJcokey
-                .getComponent(sp.Skeleton)
-                .setAnimation(0, anim[currentClipNum] + "_end", false);
-              this.scheduleOnce(
-                () => {
-                  this.currentJcokey
-                    .getComponent(sp.Skeleton)
-                    .setAnimation(0, "run", false);
-                  cc.tween(this.currentJcokey).to(2, { x: -1000 }).start();
-                  //console.log("characterDisappear--Podar_Jumbo");
-                  this.callNextLevel();
-                },
-                this.currentJcokey
-                  .getComponent(sp.Skeleton)
-                  .findAnimation(anim[currentClipNum] + "_end").duration,
-              );
-            }, this.positiveAudio[currentClipNum].duration);
-          },
+        this.scheduleOnce(() => {
           this.currentJcokey
             .getComponent(sp.Skeleton)
-            .findAnimation(anim[currentClipNum] + "_start").duration,
-        );
+            .setAnimation(0, anim[currentClipNum] + "_loop", true);
+          cc.audioEngine.playEffect(this.positiveAudio[currentClipNum], false);
+          this.scheduleOnce(() => {
+            if (anim[currentClipNum] == "positive_1") {
+              cc.audioEngine.playEffect(this.supercub_Pos1, false);
+            } else if (anim[currentClipNum] == "positive_2") {
+              cc.audioEngine.playEffect(this.supercub_Pos2, false);
+            }
+            this.currentJcokey
+              .getComponent(sp.Skeleton)
+              .setAnimation(0, anim[currentClipNum] + "_end", false);
+            this.scheduleOnce(() => {
+              this.currentJcokey
+                .getComponent(sp.Skeleton)
+                .setAnimation(0, "run", false);
+              cc.tween(this.currentJcokey).to(2, { x: -1000 }).start();
+              //console.log("characterDisappear--Podar_Jumbo");
+              this.callNextLevel();
+            }, this.currentJcokey.getComponent(sp.Skeleton).findAnimation(anim[currentClipNum] + "_end").duration);
+          }, this.positiveAudio[currentClipNum].duration);
+        }, this.currentJcokey.getComponent(sp.Skeleton).findAnimation(anim[currentClipNum] + "_start").duration);
       } else {
         this.currentJcokey
           .getComponent(sp.Skeleton)
@@ -1405,7 +1373,7 @@ export default class NewClass extends cc.Component {
 
   loadSpriteFrame(
     imageName: string,
-    callback: (spriteFrame: cc.SpriteFrame) => void,
+    callback: (spriteFrame: cc.SpriteFrame) => void
   ) {
     cc.loader.loadRes(
       "images/" + imageName,
@@ -1416,12 +1384,12 @@ export default class NewClass extends cc.Component {
           return;
         }
         callback(spriteFrame);
-      },
+      }
     );
   }
   loadAudioClip(
     audioName: string,
-    callback: (spriteFrame: cc.AudioClip) => void,
+    callback: (spriteFrame: cc.AudioClip) => void
   ) {
     cc.loader.loadRes(
       "audios/" + audioName,
@@ -1432,7 +1400,7 @@ export default class NewClass extends cc.Component {
           return;
         }
         callback(spriteFrame);
-      },
+      }
     );
   }
 

@@ -582,9 +582,7 @@ var NewClass = /** @class */ (function (_super) {
             }
             if (globalVariables_1.default.Instance.currentLevel == 1) {
                 var hand = this.node.getChildByName("hand");
-                hand.setParent(this.node
-                    .getChildByName("Option")
-                    .getChildByName(this.answerArray[0]));
+                hand.setParent(this.node.getChildByName("Option").getChildByName(this.answerArray[0]));
                 hand.setPosition(0, -70);
                 hand.setParentWithSamePos(this.node);
                 hand.getComponent(cc.Animation).play();
@@ -687,8 +685,6 @@ var NewClass = /** @class */ (function (_super) {
             .start();
         cc.tween(_node).to(0.5, { y: 0 }, { easing: "sineInOut" }).start();
         this.scheduleOnce(function () {
-            _this.node.getChildByName("confetti").setPosition(_node.x, _node.y);
-            _this.node.getChildByName("confetti").getComponent(cc.Animation).play();
             cc.audioEngine.playEffect(_this.positiveSound[0], false);
             _this.scheduleOnce(function () {
                 ProgressBar_1.default.Instance.createStarTrails(6, _this.node);
@@ -719,11 +715,6 @@ var NewClass = /** @class */ (function (_super) {
                 _node.getChildByName("img").color = cc.Color.GRAY;
                 _node.getChildByName("tick").active = true;
                 this.scheduleOnce(function () {
-                    _this.node.getChildByName("confetti").setPosition(_node.x, _node.y);
-                    _this.node
-                        .getChildByName("confetti")
-                        .getComponent(cc.Animation)
-                        .play();
                     cc.audioEngine.playEffect(_this.positiveSound[0], false);
                     _this.scheduleOnce(function () {
                         _this.correctAnswerCount++;
@@ -769,11 +760,6 @@ var NewClass = /** @class */ (function (_super) {
                 this.scheduleOnce(function () {
                     _this.node.getChildByName("QuestionBox1").zIndex = 1;
                     _this.node.getChildByName("QuestionBox").zIndex = 1;
-                    _this.node.getChildByName("confetti").setPosition(_node.x, _node.y);
-                    _this.node
-                        .getChildByName("confetti")
-                        .getComponent(cc.Animation)
-                        .play();
                     cc.audioEngine.playEffect(_this.positiveSound[0], false);
                     _this.scheduleOnce(function () {
                         var imgScale = _node.getChildByName("img").scale / 2;
@@ -838,13 +824,6 @@ var NewClass = /** @class */ (function (_super) {
                 _node.getChildByName("img").color = cc.Color.GRAY;
                 _node.getChildByName("tick").active = true;
                 this.scheduleOnce(function () {
-                    _this.node
-                        .getChildByName("confetti")
-                        .setPosition(_node.x, _node.y + 100);
-                    _this.node
-                        .getChildByName("confetti")
-                        .getComponent(cc.Animation)
-                        .play();
                     cc.audioEngine.playEffect(_this.positiveSound[0], false);
                     _this.scheduleOnce(function () {
                         _this.correctAnswerCount++;
@@ -1059,13 +1038,9 @@ var NewClass = /** @class */ (function (_super) {
                             cc.tween(_this.currentJcokey).to(2, { x: -1000 }).start();
                             //console.log("characterDisappear--Podar_Jumbo");
                             _this.callNextLevel();
-                        }, _this.currentJcokey
-                            .getComponent(sp.Skeleton)
-                            .findAnimation(anim[currentClipNum] + "_end").duration);
+                        }, _this.currentJcokey.getComponent(sp.Skeleton).findAnimation(anim[currentClipNum] + "_end").duration);
                     }, _this.positiveAudio[currentClipNum].duration);
-                }, this.currentJcokey
-                    .getComponent(sp.Skeleton)
-                    .findAnimation(anim[currentClipNum] + "_start").duration);
+                }, this.currentJcokey.getComponent(sp.Skeleton).findAnimation(anim[currentClipNum] + "_start").duration);
             }
             else {
                 this.currentJcokey
