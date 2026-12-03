@@ -1,0 +1,145 @@
+{
+  "__type__": "cc.JsonAsset",
+  "_name": "game_data",
+  "_objFlags": 0,
+  "_native": "",
+  "json": {
+    "additionalData": {
+      "GameID": "Use of 'the' UKG practice book",
+      "totalLevel": "6",
+      "TitleImageName": "useofthetitle.png",
+      "introBgName": "titlebg.png",
+      "bgmMusicName": "BBgmwhatsnext.mp3",
+      "mainBgName": "outdoorbg.png",
+      "JockeyName": "bag"
+    },
+    "questionData": [
+      {
+        "questionText": "Sound  th'",
+        "questionAudioName": "QVo.mp3",
+        "shouldPlayQuestionAudio": true,
+        "commonLeftOptionImageName": "L1.png",
+        "isLeftOptionText": false,
+        "numberOfLeftOptions": 1,
+        "leftoptions": [
+          "1.png"
+        ],
+        "reiterations": [
+          "L1.mp3"
+        ],
+        "commonRightOptionImageName": "option-panel.png",
+        "isRightOptionText": true,
+        "numberOfRightOptions": 2,
+        "rightoptions": [
+          "thorn",
+          "sloth"
+        ]
+      },
+      {
+        "questionText": "Sound  th'",
+        "questionAudioName": "QVo.mp3",
+        "shouldPlayQuestionAudio": true,
+        "commonLeftOptionImageName": "L1.png",
+        "isLeftOptionText": false,
+        "numberOfLeftOptions": 1,
+        "leftoptions": [
+          "2.png"
+        ],
+        "reiterations": [
+          "L2.mp3"
+        ],
+        "commonRightOptionImageName": "r1.png",
+        "isRightOptionText": true,
+        "numberOfRightOptions": 2,
+        "rightoptions": [
+          "sloth",
+          "thread"
+        ]
+      },
+      {
+        "questionText": "Sound  th'",
+        "questionAudioName": "QVo.mp3",
+        "shouldPlayQuestionAudio": true,
+        "commonLeftOptionImageName": "L1.png",
+        "isLeftOptionText": false,
+        "numberOfLeftOptions": 1,
+        "leftoptions": [
+          "3.png"
+        ],
+        "reiterations": [
+          "L3.mp3"
+        ],
+        "commonRightOptionImageName": "option-panel.png",
+        "isRightOptionText": true,
+        "numberOfRightOptions": 2,
+        "rightoptions": [
+          "thief",
+          "thorn"
+        ]
+      },
+      {
+        "questionText": "Sound  th'",
+        "questionAudioName": "QVo.mp3",
+        "shouldPlayQuestionAudio": true,
+        "commonLeftOptionImageName": "L1.png",
+        "isLeftOptionText": false,
+        "numberOfLeftOptions": 1,
+        "leftoptions": [
+          "4.png"
+        ],
+        "reiterations": [
+          "L4.mp3"
+        ],
+        "commonRightOptionImageName": "r1.png",
+        "isRightOptionText": true,
+        "numberOfRightOptions": 2,
+        "rightoptions": [
+          "bath",
+          "thread"
+        ]
+      },
+      {
+        "questionText": "Sound  th'",
+        "questionAudioName": "QVo.mp3",
+        "shouldPlayQuestionAudio": true,
+        "commonLeftOptionImageName": "L1.png",
+        "isLeftOptionText": false,
+        "numberOfLeftOptions": 1,
+        "leftoptions": [
+          "5.png"
+        ],
+        "reiterations": [
+          "L5.mp3"
+        ],
+        "commonRightOptionImageName": "option-panel.png",
+        "isRightOptionText": true,
+        "numberOfRightOptions": 2,
+        "rightoptions": [
+          "mouth",
+          "sloth"
+        ]
+      },
+      {
+        "questionText": "Sound  th'",
+        "questionAudioName": "QVo.mp3",
+        "shouldPlayQuestionAudio": true,
+        "commonLeftOptionImageName": "L1.png",
+        "isLeftOptionText": false,
+        "numberOfLeftOptions": 1,
+        "leftoptions": [
+          "6.png"
+        ],
+        "reiterations": [
+          "L6.mp3"
+        ],
+        "commonRightOptionImageName": "r1.png",
+        "isRightOptionText": true,
+        "numberOfRightOptions": 2,
+        "rightoptions": [
+          "thread",
+          "thief"
+        ]
+      }
+    ]
+  }
+}

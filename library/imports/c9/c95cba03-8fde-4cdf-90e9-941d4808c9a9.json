@@ -1,0 +1,28 @@
+{
+  "__type__": "cc.SpriteFrame",
+  "content": {
+    "name": "outdoorbg",
+    "texture": "43a8024f-20dc-4d3f-89e7-e6f855f72b42",
+    "atlas": "",
+    "rect": [
+      31,
+      31,
+      1930,
+      1090
+    ],
+    "offset": [
+      -0.5,
+      0.5
+    ],
+    "originalSize": [
+      1993,
+      1153
+    ],
+    "capInsets": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}
