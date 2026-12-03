@@ -243,24 +243,23 @@ var Gameplay = /** @class */ (function (_super) {
         }
         this.needReiteration = questionData.needReiteration;
         this.LoadAssetsAudios(questionData);
-        if (this.needReiteration) {
-            this.node.getChildByName("reiteration").getChildByName("text").getComponent(cc.Label).string = questionData.correctAnswer;
-            if (questionData.reiterationImageName != null && questionData.reiterationImageName != "") {
-                if (StartGame_1.default.Instance.isDemoGame) {
-                    cc.loader.load(questionData.reiterationImageName, function (err, texture) {
-                        if (err) {
-                            console.error("Failed to load image:", err);
-                            return;
-                        }
-                        var spriteFrame = new cc.SpriteFrame(texture);
-                        _this.node.getChildByName("reiteration").getComponent(cc.Sprite).spriteFrame = spriteFrame;
-                    });
-                }
-                else {
-                    this.loadSpriteFrame(questionData.reiterationImageName, function (spriteFrame) {
-                        _this.node.getChildByName("reiteration").getComponent(cc.Sprite).spriteFrame = spriteFrame;
-                    });
-                }
+        // if (this.needReiteration) {
+        this.node.getChildByName("reiteration").getChildByName("text").getComponent(cc.Label).string = questionData.correctAnswer;
+        if (questionData.reiterationImageName != null && questionData.reiterationImageName != "") {
+            if (StartGame_1.default.Instance.isDemoGame) {
+                cc.loader.load(questionData.reiterationImageName, function (err, texture) {
+                    if (err) {
+                        console.error("Failed to load image:", err);
+                        return;
+                    }
+                    var spriteFrame = new cc.SpriteFrame(texture);
+                    _this.node.getChildByName("reiteration").getComponent(cc.Sprite).spriteFrame = spriteFrame;
+                });
+            }
+            else {
+                this.loadSpriteFrame(questionData.reiterationImageName, function (spriteFrame) {
+                    _this.node.getChildByName("reiteration").getComponent(cc.Sprite).spriteFrame = spriteFrame;
+                });
             }
         }
         var _loop_2 = function (i) {
@@ -321,6 +320,7 @@ var Gameplay = /** @class */ (function (_super) {
             this_1.optionsNode.children[i].opacity = 0;
         };
         var this_1 = this;
+        // }
         for (var i = 0; i < numberOfOptions; i++) {
             _loop_2(i);
         }
@@ -440,50 +440,51 @@ var Gameplay = /** @class */ (function (_super) {
         // console.log("current word =", currentWord);
         var targetWord = this.correctAnswer; // Define your target word here
         if (currentWord === targetWord) {
+            console.log(currentWord, targetWord);
             console.log("correctAnswer--" + StartGame_1.default.Instance.currentLevel);
             this.isAnswered = true;
             this.node.getChildByName("questionPanel").getChildByName("sound").active = false;
             // Additional logic for when the order is correct
             // console.log("need iteration--" + this.needReiteration);
             cc.audioEngine.playEffect(this.correctSound, false);
-            if (this.needReiteration) {
-                // this.optionsNode.active = false;
-                this.node.getChildByName("reiteration").active = true;
-                this.node.getChildByName("reiteration").scale = 0;
-                cc.tween(this.optionsNode).to(0.25, { scaleX: 0 }, { easing: 'backInOut' }).start();
-                cc.tween(this.node.getChildByName("reiteration")).to(0.5, { scale: 1 }, { easing: 'sineInOut' }).start();
-                this.scheduleOnce(function () {
-                    _this.optionsNode.active = false;
-                    _this.node.getChildByName("confetti").active = true;
-                    _this.node.getChildByName("confetti").getComponent(cc.Animation).play();
-                    var VOduration = 0;
-                    if (_this.correctVO) {
-                        VOduration = _this.correctVO.duration;
-                    }
-                    _this.scheduleOnce(function () {
-                        cc.audioEngine.playEffect(_this.correctVO, false);
-                        _this.scheduleOnce(function () {
-                            _this.callJockey();
-                        }, VOduration);
-                    }, 0.25);
-                }, 0.5);
-            }
-            else {
-                this.node.getChildByName("confetti").active = true;
-                this.node.getChildByName("confetti").getComponent(cc.Animation).play();
-                var VOduration_1 = 0;
-                if (this.correctVO) {
-                    VOduration_1 = this.correctVO.duration;
+            // if (this.needReiteration) {
+            // this.optionsNode.active = false;
+            this.node.getChildByName("reiteration").active = true;
+            this.node.getChildByName("reiteration").scale = 0;
+            cc.tween(this.optionsNode).to(0.25, { scaleX: 0 }, { easing: 'backInOut' }).start();
+            cc.tween(this.node.getChildByName("reiteration")).to(0.5, { scale: 1.5 }, { easing: 'sineInOut' }).start();
+            this.scheduleOnce(function () {
+                _this.optionsNode.active = false;
+                _this.node.getChildByName("confetti").active = true;
+                _this.node.getChildByName("confetti").getComponent(cc.Animation).play();
+                var VOduration = 0;
+                if (_this.correctVO) {
+                    VOduration = _this.correctVO.duration;
                 }
-                this.scheduleOnce(function () {
+                _this.scheduleOnce(function () {
                     cc.audioEngine.playEffect(_this.correctVO, false);
-                    // this.callJockey();
                     _this.scheduleOnce(function () {
-                        // this.LoadNextQuestion();
                         _this.callJockey();
-                    }, VOduration_1);
-                }, 0.75);
-            }
+                    }, VOduration);
+                }, 0.25);
+            }, 0.5);
+            // }
+            // else {
+            //     this.node.getChildByName("confetti").active = true;
+            //     this.node.getChildByName("confetti").getComponent(cc.Animation).play();
+            //     let VOduration = 0;
+            //     if (this.correctVO) {
+            //         VOduration = this.correctVO.duration;
+            //     }
+            //     this.scheduleOnce(() => {
+            //         cc.audioEngine.playEffect(this.correctVO, false);
+            //         // this.callJockey();
+            //         this.scheduleOnce(() => {
+            //             // this.LoadNextQuestion();
+            //             this.callJockey();
+            //         }, VOduration);
+            //     }, 0.75);
+            // }
         }
         else {
             // console.log("Incorrect order.");
@@ -592,7 +593,7 @@ var Gameplay = /** @class */ (function (_super) {
             anim = ["possitive", "possitive2", "possitive3", "possitive4", "possitive5", "possitive6"];
         }
         else if (StartGame_1.default.Instance.jockeyName == "Puzzle") {
-            anim = ["positive_1", "positive_2", "positive_3", "positive_4", "positive_5", "positive_6", "positive_7", "positive_8", "positive_9", "positive_10"];
+            anim = ["positive_1", "positive_2", "positive_3", "positive_4", "positive_5", "positive_1", "positive_2", "positive_3", "positive_4", "positive_5"];
         }
         else if (StartGame_1.default.Instance.jockeyName == "tlc") {
             anim = ["positive_1", "positive_2", "positive_3", "positive_4", "positive_5", "positive_6"];
