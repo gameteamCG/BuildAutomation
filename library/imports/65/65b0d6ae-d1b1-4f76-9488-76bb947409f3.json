@@ -1,0 +1,115 @@
+{
+  "__type__": "cc.JsonAsset",
+  "_name": "game_data",
+  "_objFlags": 0,
+  "_native": "",
+  "json": {
+    "additionalData": {
+      "GameID": "Vowel digraphs_UKG Practice Book 2_29",
+      "totalLevel": "6",
+      "TitleImageName": "Asset_498.png",
+      "introBgName": "books_Bg.png",
+      "bgmMusicName": "BGM.mp3",
+      "mainBgName": "bg.png",
+      "JockeyName": "bag"
+    },
+    "questionData": [
+      {
+        "questionText": "Vowel digraphs",
+        "questionImageName": "Asset 4.png",
+        "questionAudioName": "1.mp3",
+        "shouldPlayQuestionAudio": true,
+        "commonOptionImageName": "ui box.png",
+        "isOptionText": true,
+        "numberOfOptions": 3,
+        "options": [
+          "ie",
+          "ai",
+          "ue"
+        ],
+        "correctAudioName": "tie.mp3",
+        "correctAnswerNum": "1"
+      },
+      {
+        "questionText": "Vowel digraphs",
+        "questionImageName": "goat.png",
+        "questionAudioName": "1.mp3",
+        "shouldPlayQuestionAudio": true,
+        "commonOptionImageName": "ui box.png",
+        "isOptionText": true,
+        "numberOfOptions": 3,
+        "options": [
+          "ue",
+          "ai",
+          "oa"
+        ],
+        "correctAudioName": "goat.mp3",
+        "correctAnswerNum": "3"
+      },
+      {
+        "questionText": "Vowel digraphs",
+        "questionImageName": "rain.png",
+        "questionAudioName": "1.mp3",
+        "shouldPlayQuestionAudio": true,
+        "commonOptionImageName": "ui box.png",
+        "isOptionText": true,
+        "numberOfOptions": 3,
+        "options": [
+          "oa",
+          "ai",
+          "ea"
+        ],
+        "correctAudioName": "rain.mp3",
+        "correctAnswerNum": "2"
+      },
+      {
+        "questionText": "Vowel digraphs",
+        "questionImageName": "Asset 3.png",
+        "questionAudioName": "1.mp3",
+        "shouldPlayQuestionAudio": true,
+        "commonOptionImageName": "ui box.png",
+        "isOptionText": true,
+        "numberOfOptions": 3,
+        "options": [
+          "ea",
+          "oi",
+          "ie"
+        ],
+        "correctAudioName": "pie.mp3",
+        "correctAnswerNum": "3"
+      },
+      {
+        "questionText": "Vowel digraphs",
+        "questionImageName": "paint.png",
+        "questionAudioName": "1.mp3",
+        "shouldPlayQuestionAudio": true,
+        "commonOptionImageName": "ui box.png",
+        "isOptionText": true,
+        "numberOfOptions": 3,
+        "options": [
+          "ai",
+          "ue",
+          "ea"
+        ],
+        "correctAudioName": "paint.mp3",
+        "correctAnswerNum": "1"
+      },
+      {
+        "questionText": "Vowel digraphs",
+        "questionImageName": "coat.png",
+        "questionAudioName": "1.mp3",
+        "shouldPlayQuestionAudio": true,
+        "commonOptionImageName": "ui box.png",
+        "isOptionText": true,
+        "numberOfOptions": 3,
+        "options": [
+          "ea",
+          "oa",
+          "ee"
+        ],
+        "correctAudioName": "coat.mp3",
+        "correctAnswerNum": "2"
+      }
+    ]
+  }
+}

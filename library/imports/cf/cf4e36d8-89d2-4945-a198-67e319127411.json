@@ -1436,9 +1436,9 @@
     "_opacity": 255,
     "_color": {
       "__type__": "cc.Color",
-      "r": 31,
-      "g": 0,
-      "b": 255,
+      "r": 66,
+      "g": 34,
+      "b": 16,
       "a": 255
     },
     "_contentSize": {
@@ -1497,11 +1497,11 @@
     "_dstBlendFactor": 771,
     "_string": "",
     "_N$string": "",
-    "_fontSize": 60,
-    "_lineHeight": 80,
+    "_fontSize": 80,
+    "_lineHeight": 90,
     "_enableWrapText": true,
     "_N$file": {
-      "__uuid__": "cff63584-90db-4244-9aa3-ba7bb8db0a73"
+      "__uuid__": "cacb2c50-3d51-46f1-b72c-d9833b56f3ea"
     },
     "_isSystemFontUsed": false,
     "_spacingX": 0,
@@ -1779,9 +1779,9 @@
     "_opacity": 255,
     "_color": {
       "__type__": "cc.Color",
-      "r": 124,
-      "g": 60,
-      "b": 0,
+      "r": 66,
+      "g": 34,
+      "b": 16,
       "a": 255
     },
     "_contentSize": {
@@ -1844,7 +1844,7 @@
     "_lineHeight": 130,
     "_enableWrapText": true,
     "_N$file": {
-      "__uuid__": "cff63584-90db-4244-9aa3-ba7bb8db0a73"
+      "__uuid__": "cacb2c50-3d51-46f1-b72c-d9833b56f3ea"
     },
     "_isSystemFontUsed": false,
     "_spacingX": 0,
@@ -1898,8 +1898,8 @@
       "__type__": "TypedArray",
       "ctor": "Float64Array",
       "array": [
-        247.76,
-        -146.64,
+        259.777,
+        -146.872,
         0,
         0,
         0,
@@ -1974,8 +1974,8 @@
     ],
     "_N$interactable": true,
     "_N$enableAutoGrayEffect": false,
-    "_N$transition": 3,
-    "transition": 3,
+    "_N$transition": 1,
+    "transition": 1,
     "_N$normalColor": {
       "__type__": "cc.Color",
       "r": 255,

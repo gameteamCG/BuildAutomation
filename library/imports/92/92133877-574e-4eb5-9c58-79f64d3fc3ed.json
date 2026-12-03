@@ -456,8 +456,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 250,
-      "height": 250
+      "width": 200,
+      "height": 200
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -469,7 +469,7 @@
       "ctor": "Float64Array",
       "array": [
         0,
-        209.01,
+        180.01,
         0,
         0,
         0,
@@ -563,7 +563,7 @@
       "ctor": "Float64Array",
       "array": [
         -180.26,
-        145.426,
+        116.42599999999999,
         0,
         0,
         0,
@@ -657,7 +657,7 @@
       "ctor": "Float64Array",
       "array": [
         177.935,
-        145.426,
+        116.42599999999999,
         0,
         0,
         0,
