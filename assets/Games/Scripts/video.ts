@@ -87,6 +87,7 @@ export default class video extends cc.Component {
   private questionAppeared: boolean[] = [];
   private currentQuestion: number = 0;
   private answeredQuestion: boolean[] = [];
+  private isPlayingQues: boolean = false;
 
   private isPause: boolean = false;
   private isPlay: boolean = true;
@@ -866,18 +867,23 @@ export default class video extends cc.Component {
   }
 
   OnSoundButton(_event: cc.Event) {
+    if (this.isPlayingQues) return;
+    this.isPlayingQues = true;
+
+    const clip = this.questions[this.currentQuestion - 1].questionAudio;
+    const btn = _event.target.getComponent(cc.Button);
+
     cc.audioEngine.stopAllEffects();
-    cc.audioEngine.playEffect(
-      this.questions[this.currentQuestion - 1].questionAudio,
-      false
-    );
-    _event.target.getComponent(cc.Button).interactable = false;
+    cc.audioEngine.playEffect(clip, false);
+    btn.interactable = false;
+
     this.scheduleOnce(() => {
-      _event.target.getComponent(cc.Button).interactable = true;
+      btn.interactable = true;
       _event.target.scale = 1;
-      this.setupTVFocus3();
-    }, this.questions[this.currentQuestion - 1].questionAudio.duration);
+      this.isPlayingQues = false;
+    }, clip.duration);
   }
+
   private setupTVFocus3() {
     let backBtn = startGame.Instance.node.getChildByName("back");
     let musicBtn = startGame.Instance.node.getChildByName("music");
@@ -1021,6 +1027,7 @@ export default class video extends cc.Component {
     TVInputManager.Instance.setCanSelect(true);
   }
   questionSetup() {
+    this.isPlayingQues = false;
     let current = this.currentQuestion;
     this.starUpdate(this.currentQuestion);
     // this.character.getComponent(cc.Animation).play("tweenIn");

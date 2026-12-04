@@ -102,6 +102,7 @@ var video = /** @class */ (function (_super) {
         _this.questionAppeared = [];
         _this.currentQuestion = 0;
         _this.answeredQuestion = [];
+        _this.isPlayingQues = false;
         _this.isPause = false;
         _this.isPlay = true;
         _this.isOnSlider = false;
@@ -762,14 +763,19 @@ var video = /** @class */ (function (_super) {
     };
     video.prototype.OnSoundButton = function (_event) {
         var _this = this;
+        if (this.isPlayingQues)
+            return;
+        this.isPlayingQues = true;
+        var clip = this.questions[this.currentQuestion - 1].questionAudio;
+        var btn = _event.target.getComponent(cc.Button);
         cc.audioEngine.stopAllEffects();
-        cc.audioEngine.playEffect(this.questions[this.currentQuestion - 1].questionAudio, false);
-        _event.target.getComponent(cc.Button).interactable = false;
+        cc.audioEngine.playEffect(clip, false);
+        btn.interactable = false;
         this.scheduleOnce(function () {
-            _event.target.getComponent(cc.Button).interactable = true;
+            btn.interactable = true;
             _event.target.scale = 1;
-            _this.setupTVFocus3();
-        }, this.questions[this.currentQuestion - 1].questionAudio.duration);
+            _this.isPlayingQues = false;
+        }, clip.duration);
     };
     video.prototype.setupTVFocus3 = function () {
         var backBtn = StartGame_1.default.Instance.node.getChildByName("back");
@@ -912,6 +918,7 @@ var video = /** @class */ (function (_super) {
     };
     video.prototype.questionSetup = function () {
         var _this = this;
+        this.isPlayingQues = false;
         var current = this.currentQuestion;
         this.starUpdate(this.currentQuestion);
         // this.character.getComponent(cc.Animation).play("tweenIn");
