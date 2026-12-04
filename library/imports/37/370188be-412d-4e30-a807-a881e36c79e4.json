@@ -5,13 +5,13 @@
     "texture": "8261d14f-d012-4dd3-85f5-f171578fdb68",
     "atlas": "",
     "rect": [
-      14,
+      9,
       8,
-      237,
+      242,
       243
     ],
     "offset": [
-      7,
+      4.5,
       -4
     ],
     "originalSize": [

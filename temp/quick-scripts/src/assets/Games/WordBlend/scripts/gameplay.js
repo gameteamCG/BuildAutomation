@@ -61,9 +61,9 @@ var NewClass = /** @class */ (function (_super) {
             "Dog lives in a kennel.",
             "Hen lives in a coop.",
             "Horse lives in a stable.",
-            "Rabbit lives in a burrow.",
-            "Cat lives in a house.",
-            "Fish lives in a tank.",
+            "Rabbit lives in a hutch.",
+            "Cat lives in a basket.",
+            "Fish lives in a water.",
             "Cow lives in a shed.",
         ];
         // @property(cc.SpriteFrame)

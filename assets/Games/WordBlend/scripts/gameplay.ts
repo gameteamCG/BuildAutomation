@@ -50,9 +50,9 @@ export default class NewClass extends cc.Component {
         "Dog lives in a kennel.",   // Level 1
         "Hen lives in a coop.",     // Level 2
         "Horse lives in a stable.", // Level 3
-        "Rabbit lives in a burrow.",// Level 4
-        "Cat lives in a house.",    // Level 5
-        "Fish lives in a tank.",     // Level 6
+        "Rabbit lives in a hutch.",// Level 4
+        "Cat lives in a basket.",    // Level 5
+        "Fish lives in a water.",     // Level 6
         "Cow lives in a shed.",     // Level 7
     ];
     // @property(cc.SpriteFrame)
