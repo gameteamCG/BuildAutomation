@@ -1,4 +1,5 @@
-import ProgressBar from "../../../Framework/Prefabs/ProgressBar/Scripts/ProgressBar";
+
+import ProgressBar from "../../../Framework/Prefabs/Progressbar/Scripts/ProgressBar";
 import startGame from "../../../Framework/Scripts/StartGame";
 import globalVariables from "./globalVariables";
 import TVInputManager from "./TVInputManager";
@@ -121,7 +122,7 @@ export default class NewClass extends cc.Component {
             ["Feeding a pet", "Leaving a pet hungry"],
             ["Leaving the water bowl empty", "Giving a pet fresh water"],
             ["Taking a dog for a walk", "Keeping a dog tied up all day"],
-            ["Brushing a pet's fur", "Pulling a pet's fur"],
+            ["Pulling a pet's fur", "Brushing a pet's fur"],
             ["Giving a pet a comfortable bed", "Making a pet sleep on a wet floor"],
             ["Playing gently with a pet", "Teasing a pet"],
             ["Ignoring a sick pet", "Taking a sick pet to the vet"],
@@ -436,6 +437,10 @@ export default class NewClass extends cc.Component {
             }, delay);
             delay += 0.5;
         }
+        this.scheduleOnce(() => {
+            this.setupTVFocus("Option");
+
+        }, 2)
     }
 
     callOptionOutFromObject() {
@@ -462,7 +467,6 @@ export default class NewClass extends cc.Component {
 
                 if (i == this.node.getChildByName("Option").children.length) {
                     this.scheduleOnce(() => {
-                        this.setupTVFocus("Option");
                         this.PlayQuestionAudio();
                     }, 0.5);
                 }
@@ -583,6 +587,7 @@ export default class NewClass extends cc.Component {
             this.callNegativeRection(_node, _event);
         }
     }
+    isVisied: boolean = false;
     private setupTVFocus(activeContainerName: string) {
         let backBtn = startGame.Instance.node.getChildByName("back");
         let musicBtn = startGame.Instance.node.getChildByName("music");
@@ -594,7 +599,8 @@ export default class NewClass extends cc.Component {
             return node.active && node.opacity > 0 && (!btn || btn.interactable !== false);
         });
         let nodes = [...optionButtons, backBtn, soundBtn, musicBtn].filter(n => !!n);
-        if (cc.director.getScene().name == "1") {
+        if (globalVariables.Instance.currentLevel == 1 && !this.isVisied) {
+            this.isVisied = true;
             TVInputManager.Instance.init(nodes, 0);
         }
         else {

@@ -1,0 +1,13 @@
+{
+  "ver": "1.1.3",
+  "uuid": "fc864ff9-955a-4566-b898-e009956bca8b",
+  "importer": "folder",
+  "isBundle": false,
+  "bundleName": "",
+  "priority": 1,
+  "compressionType": {},
+  "optimizeHotUpdate": {},
+  "inlineSpriteFrames": {},
+  "isRemoteBundle": {},
+  "subMetas": {}
+}

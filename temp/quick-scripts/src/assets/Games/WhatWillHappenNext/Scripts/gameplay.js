@@ -30,7 +30,7 @@ var __spreadArrays = (this && this.__spreadArrays) || function () {
     return r;
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-var ProgressBar_1 = require("../../../Framework/Prefabs/ProgressBar/Scripts/ProgressBar");
+var ProgressBar_1 = require("../../../Framework/Prefabs/Progressbar/Scripts/ProgressBar");
 var StartGame_1 = require("../../../Framework/Scripts/StartGame");
 var globalVariables_1 = require("./globalVariables");
 var TVInputManager_1 = require("./TVInputManager");
@@ -90,6 +90,7 @@ var NewClass = /** @class */ (function (_super) {
         _this.isDone = [];
         _this.isLastTween = false;
         _this.textArray = [];
+        _this.isVisied = false;
         return _this;
     }
     NewClass.prototype.onLoad = function () {
@@ -98,7 +99,7 @@ var NewClass = /** @class */ (function (_super) {
             ["Feeding a pet", "Leaving a pet hungry"],
             ["Leaving the water bowl empty", "Giving a pet fresh water"],
             ["Taking a dog for a walk", "Keeping a dog tied up all day"],
-            ["Brushing a pet's fur", "Pulling a pet's fur"],
+            ["Pulling a pet's fur", "Brushing a pet's fur"],
             ["Giving a pet a comfortable bed", "Making a pet sleep on a wet floor"],
             ["Playing gently with a pet", "Teasing a pet"],
             ["Ignoring a sick pet", "Taking a sick pet to the vet"],
@@ -407,6 +408,9 @@ var NewClass = /** @class */ (function (_super) {
         for (var i = 1; i <= this.optionsNode.children.length; i++) {
             _loop_5(i);
         }
+        this.scheduleOnce(function () {
+            _this.setupTVFocus("Option");
+        }, 2);
     };
     NewClass.prototype.callOptionOutFromObject = function () {
         var _this = this;
@@ -430,7 +434,6 @@ var NewClass = /** @class */ (function (_super) {
                 cc.tween(_this.node.getChildByName("Option").getChildByName(i.toString())).bezierTo(1, cc.v2(pos.x, pos.y + 200), cc.v2(_this.positionArray[i - 1].x / 1.5, pos.y + 400), cc.v2(_this.positionArray[i - 1].x, _this.positionArray[i - 1].y)).start();
                 if (i == _this.node.getChildByName("Option").children.length) {
                     _this.scheduleOnce(function () {
-                        _this.setupTVFocus("Option");
                         _this.PlayQuestionAudio();
                     }, 0.5);
                 }
@@ -563,7 +566,8 @@ var NewClass = /** @class */ (function (_super) {
             return node.active && node.opacity > 0 && (!btn || btn.interactable !== false);
         });
         var nodes = __spreadArrays(optionButtons, [backBtn, soundBtn, musicBtn]).filter(function (n) { return !!n; });
-        if (cc.director.getScene().name == "1") {
+        if (globalVariables_1.default.Instance.currentLevel == 1 && !this.isVisied) {
+            this.isVisied = true;
             TVInputManager_1.default.Instance.init(nodes, 0);
         }
         else {
