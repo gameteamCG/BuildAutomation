@@ -8,16 +8,18 @@
       "GameID": "Digraph - 'ch'_ukg_sb4_9",
       "totalLevel": "6",
       "TitleImageName": "Asset116.png",
+      "EndImageName": "a1.png",
       "introBgName": "BGTITLE.png",
       "bgmMusicName": "BGMPLK.mp3",
-      "mainBgName": "BG.png",
-      "JockeyName": "Puzzle",
+      "mainBgName": "bg.png",
+      "JockeyName": "cryon",
       "templateType": "ObjectsTweenIn"
     },
     "questionData": [
       {
         "questionText": "Sound ch",
         "questionImageName": "commonstone.png",
+        "questionImageText": "ch",
         "questionAudioName": "question1.mp3",
         "shouldPlayQuestionAudio": true,
         "commonOptionImageName": "card.png",
@@ -38,6 +40,7 @@
       {
         "questionText": "Sound ch",
         "questionImageName": "commonstone.png",
+        "questionImageText": "ch",
         "questionAudioName": "question1.mp3",
         "shouldPlayQuestionAudio": true,
         "commonOptionImageName": "card.png",
@@ -58,6 +61,7 @@
       {
         "questionText": "Sound ch",
         "questionImageName": "commonstone.png",
+        "questionImageText": "ch",
         "questionAudioName": "question1.mp3",
         "shouldPlayQuestionAudio": true,
         "commonOptionImageName": "card.png",
@@ -78,6 +82,7 @@
       {
         "questionText": "Sound ch",
         "questionImageName": "commonstone.png",
+        "questionImageText": "ch",
         "questionAudioName": "question1.mp3",
         "shouldPlayQuestionAudio": true,
         "commonOptionImageName": "card.png",
@@ -98,6 +103,7 @@
       {
         "questionText": "Sound ch",
         "questionImageName": "commonstone.png",
+        "questionImageText": "ch",
         "questionAudioName": "question1.mp3",
         "shouldPlayQuestionAudio": true,
         "commonOptionImageName": "card.png",
@@ -118,6 +124,7 @@
       {
         "questionText": "Sound ch",
         "questionImageName": "commonstone.png",
+        "questionImageText": "ch",
         "questionAudioName": "question1.mp3",
         "shouldPlayQuestionAudio": true,
         "commonOptionImageName": "card.png",

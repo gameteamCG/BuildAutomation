@@ -24,7 +24,6 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 var StartGame_1 = require("../../../Framework/Scripts/StartGame");
-var TVInputManager_1 = require("./TVInputManager");
 var _a = cc._decorator, ccclass = _a.ccclass, property = _a.property;
 var NewClass = /** @class */ (function (_super) {
     __extends(NewClass, _super);
@@ -42,27 +41,26 @@ var NewClass = /** @class */ (function (_super) {
     // LIFE-CYCLE CALLBACKS:
     NewClass.prototype.onLoad = function () {
         var _this = this;
-        var backBtn = StartGame_1.default.Instance.node.getChildByName("back");
-        var musicBtn = StartGame_1.default.Instance.node.getChildByName("music");
-        backBtn.scale = 1;
-        musicBtn.scale = 1;
-        var nodes = [backBtn, musicBtn,];
-        TVInputManager_1.default.Instance.setCanSelect(true);
-        TVInputManager_1.default.Instance.init(nodes);
-        if (StartGame_1.default.Instance.jockeyName == "Podar") {
+        var jName = StartGame_1.default.Instance.jockeyName;
+        if (jName == "Podar") {
             this.node.getChildByName("awesome").getComponent(cc.Sprite).spriteFrame = this.podarEnd;
         }
-        else if (StartGame_1.default.Instance.jockeyName == "tlc") {
+        else if (jName == "tlc") {
             this.node.getChildByName("awesome").getComponent(cc.Sprite).spriteFrame = this.tlcEnd;
         }
-        else if (StartGame_1.default.Instance.jockeyName == "supercub") {
+        else if (jName == "supercub") {
             this.node.getChildByName("awesome").getComponent(cc.Sprite).spriteFrame = this.supercubEnd;
         }
-        else if (StartGame_1.default.Instance.jockeyName == "bag" || StartGame_1.default.Instance.jockeyName == "cryon") {
+        else if (jName == "bag" || jName == "cryon" || jName == "Crayon" || jName == "crayon") {
             this.node.getChildByName("awesome").getComponent(cc.Sprite).spriteFrame = this.jaipuriaEnd;
             this.scheduleOnce(function () {
-                _this.node.getChildByName("end").active = true;
+                var endBtn = _this.node.getChildByName("end");
+                if (endBtn)
+                    endBtn.active = true;
             }, 2);
+        }
+        if (StartGame_1.default.Instance.endImage) {
+            this.node.getChildByName("awesome").getComponent(cc.Sprite).spriteFrame = StartGame_1.default.Instance.endImage;
         }
         this.node.getComponent(cc.Sprite).spriteFrame = StartGame_1.default.Instance.introBG;
     };
@@ -97,8 +95,10 @@ var NewClass = /** @class */ (function (_super) {
             console.log("gameEnded--true");
         }, 2.3);
     };
-    NewClass.prototype.OnEndBtn = function (_event) {
-        window.close();
+    NewClass.prototype.EndButton = function () {
+        cc.audioEngine.playEffect(StartGame_1.default.Instance.play_audio, false);
+        console.log("gameEnded--" + true);
+        closeWindow();
     };
     __decorate([
         property(cc.AudioClip)
@@ -124,5 +124,9 @@ var NewClass = /** @class */ (function (_super) {
     return NewClass;
 }(cc.Component));
 exports.default = NewClass;
+var closeWindow = function () {
+    window.open(location.href, "_self", "");
+    window.close();
+};
 
 cc._RF.pop();

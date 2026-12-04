@@ -1,7 +1,6 @@
 import Jockey from "../../../Framework/Jockeys/Scripts/Jockey";
 import startGame from "../../../Framework/Scripts/StartGame";
 import globalVariables from "./globalVariables";
-import TVInputManager from "./TVInputManager";
 
 const { ccclass, property } = cc._decorator;
 
@@ -26,27 +25,27 @@ export default class NewClass extends cc.Component {
     // LIFE-CYCLE CALLBACKS:
 
     onLoad() {
-        let backBtn = startGame.Instance.node.getChildByName("back");
-        let musicBtn = startGame.Instance.node.getChildByName("music");
-        backBtn.scale = 1;
-        musicBtn.scale = 1;
-        let nodes = [backBtn, musicBtn,];
-        TVInputManager.Instance.setCanSelect(true);
-        TVInputManager.Instance.init(nodes);
-        if (startGame.Instance.jockeyName == "Podar") {
+        let jName = startGame.Instance.jockeyName;
+
+        if (jName == "Podar") {
             this.node.getChildByName("awesome").getComponent(cc.Sprite).spriteFrame = this.podarEnd;
         }
-        else if (startGame.Instance.jockeyName == "tlc") {
+        else if (jName == "tlc") {
             this.node.getChildByName("awesome").getComponent(cc.Sprite).spriteFrame = this.tlcEnd;
         }
-        else if (startGame.Instance.jockeyName == "supercub") {
+        else if (jName == "supercub") {
             this.node.getChildByName("awesome").getComponent(cc.Sprite).spriteFrame = this.supercubEnd;
         }
-        else if (startGame.Instance.jockeyName == "bag" || startGame.Instance.jockeyName == "cryon") {
+        else if (jName == "bag" || jName == "cryon" || jName == "Crayon" || jName == "crayon") {
             this.node.getChildByName("awesome").getComponent(cc.Sprite).spriteFrame = this.jaipuriaEnd;
             this.scheduleOnce(() => {
-                this.node.getChildByName("end").active = true;
+                let endBtn = this.node.getChildByName("end");
+                if (endBtn) endBtn.active = true;
             }, 2);
+        }
+
+        if (startGame.Instance.endImage) {
+            this.node.getChildByName("awesome").getComponent(cc.Sprite).spriteFrame = startGame.Instance.endImage;
         }
 
         this.node.getComponent(cc.Sprite).spriteFrame = startGame.Instance.introBG;
@@ -85,15 +84,16 @@ export default class NewClass extends cc.Component {
             this.node.getComponent(cc.AudioSource).play();
             console.log("gameEnded--true");
         }, 2.3);
-
-
     }
 
-    OnEndBtn(_event: cc.Event) {
-        window.close();
+    EndButton() {
+        cc.audioEngine.playEffect(startGame.Instance.play_audio, false);
+        console.log("gameEnded--" + true);
+        closeWindow();
     }
-
-
-
     // update (dt) {}
+}
+const closeWindow = () => {
+    window.open(location.href, "_self", "");
+    window.close()
 }

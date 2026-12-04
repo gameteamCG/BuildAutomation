@@ -9,10 +9,10 @@
   "genMipmaps": false,
   "packable": true,
   "width": 1921,
-  "height": 1080,
+  "height": 1081,
   "platformSettings": {},
   "subMetas": {
-    "BG": {
+    "bg": {
       "ver": "1.0.6",
       "uuid": "93673ea1-561a-423b-81b9-a327b0b02280",
       "importer": "sprite-frame",
@@ -25,9 +25,9 @@
       "trimX": 0,
       "trimY": 0,
       "width": 1921,
-      "height": 1080,
+      "height": 1081,
       "rawWidth": 1921,
-      "rawHeight": 1080,
+      "rawHeight": 1081,
       "borderTop": 0,
       "borderBottom": 0,
       "borderLeft": 0,

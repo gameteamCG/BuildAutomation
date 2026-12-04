@@ -22,18 +22,10 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
     else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
     return c > 3 && r && Object.defineProperty(target, key, r), r;
 };
-var __spreadArrays = (this && this.__spreadArrays) || function () {
-    for (var s = 0, i = 0, il = arguments.length; i < il; i++) s += arguments[i].length;
-    for (var r = Array(s), k = 0, i = 0; i < il; i++)
-        for (var a = arguments[i], j = 0, jl = a.length; j < jl; j++, k++)
-            r[k] = a[j];
-    return r;
-};
 Object.defineProperty(exports, "__esModule", { value: true });
-var ProgressBar_1 = require("../../../Framework/Prefabs/Progressbar/Scripts/ProgressBar");
+var ProgressBar_1 = require("../../../Framework/Prefabs/ProgressBar/Scripts/ProgressBar");
 var StartGame_1 = require("../../../Framework/Scripts/StartGame");
 var globalVariables_1 = require("./globalVariables");
-var TVInputManager_1 = require("./TVInputManager");
 var _a = cc._decorator, ccclass = _a.ccclass, property = _a.property;
 var NewClass = /** @class */ (function (_super) {
     __extends(NewClass, _super);
@@ -93,21 +85,22 @@ var NewClass = /** @class */ (function (_super) {
     }
     NewClass.prototype.onLoad = function () {
         var _this = this;
-        if (StartGame_1.default.Instance.jockeyName == "Podar") {
+        var jName = StartGame_1.default.Instance.jockeyName;
+        if (jName == "Podar") {
             this.node.getChildByName("template").getChildByName("text").getComponent(cc.Label).font = this.podar_font;
             this.node.getChildByName("questionPanel").getChildByName("text").getComponent(cc.Label).font = this.podar_font;
         }
-        else if (StartGame_1.default.Instance.jockeyName == "tlc") {
+        else if (jName == "tlc") {
             this.node.getChildByName("template").getChildByName("text").getComponent(cc.Label).font = this.tlc_font;
             this.node.getChildByName("questionPanel").getChildByName("text").getComponent(cc.Label).font = this.tlc_font;
         }
-        else if (StartGame_1.default.Instance.jockeyName == "supercub") {
+        else if (jName == "supercub") {
             this.node.getChildByName("template").getChildByName("text").getComponent(cc.Label).font = this.supercub_font;
             this.node.getChildByName("questionPanel").getChildByName("text").getComponent(cc.Label).font = this.supercub_font;
         }
-        else if (StartGame_1.default.Instance.jockeyName == "bag" || StartGame_1.default.Instance.jockeyName == "cryon") {
-            this.node.getChildByName("template").getChildByName("text").getComponent(cc.Label).font = this.jaipuria_font;
-            this.node.getChildByName("questionPanel").getChildByName("text").getComponent(cc.Label).font = this.jaipuria_font;
+        else if (jName == "bag" || jName == "cryon" || jName == "Crayon" || jName == "crayon") {
+            this.node.getChildByName("template").getChildByName("text").getComponent(cc.Label);
+            this.node.getChildByName("questionPanel").getChildByName("text").getComponent(cc.Label);
         }
         this.TotalOptions = StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1].numberOfOptions;
         this.answerString = ["cheese", "chin", "chilli", "chick", "chess", "chain"];
@@ -151,7 +144,6 @@ var NewClass = /** @class */ (function (_super) {
                         return;
                     }
                     var spriteFrame = new cc.SpriteFrame(texture);
-                    //this.node.getChildByName("QuestionBox").getComponent(cc.Sprite).spriteFrame = spriteFrame;
                     for (var i = 0; i < StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1].numberOfOptions; i++) {
                         _this.node.getChildByName("Option").getChildByName((i + 1).toString()).getChildByName("bg").getComponent(cc.Sprite).spriteFrame = spriteFrame;
                     }
@@ -159,7 +151,6 @@ var NewClass = /** @class */ (function (_super) {
             }
             var _loop_1 = function (i) {
                 if (!StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1].isOptionText) {
-                    // console.log("option img = ", startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].options[i]);
                     cc.loader.load(StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1].options[i], function (err, texture) {
                         if (err) {
                             console.error("Failed to load image:", err);
@@ -170,7 +161,6 @@ var NewClass = /** @class */ (function (_super) {
                     });
                 }
                 else {
-                    // console.log("option text = ", startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].options[i]);
                     this_1.node.getChildByName("Option").getChildByName((i + 1).toString()).getChildByName("text").getComponent(cc.Label).string = StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1].options[i];
                 }
             };
@@ -202,7 +192,6 @@ var NewClass = /** @class */ (function (_super) {
             }
             if (StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1].commonOptionImageName != "") {
                 this.loadSpriteFrame(StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1].commonOptionImageName, function (spriteFrame) {
-                    //this.node.getChildByName("QuestionBox").getComponent(cc.Sprite).spriteFrame = spriteFrame;
                     for (var i = 0; i < StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1].numberOfOptions; i++) {
                         _this.node.getChildByName("Option").getChildByName((i + 1).toString()).getChildByName("bg").getComponent(cc.Sprite).spriteFrame = spriteFrame;
                     }
@@ -232,33 +221,20 @@ var NewClass = /** @class */ (function (_super) {
                 _loop_4(i);
             }
         }
-        this.currentJcokey = StartGame_1.default.Instance.jockey.getChildByName(StartGame_1.default.Instance.jockeyName);
-        // this.currentJcokey.active = true;
-    };
-    NewClass.prototype.setupTVFocus = function (activeContainerName) {
-        var backBtn = StartGame_1.default.Instance.node.getChildByName("back");
-        var musicBtn = StartGame_1.default.Instance.node.getChildByName("music");
-        var soundBtn = this.node.getChildByName("questionPanel").getChildByName("sound");
-        backBtn.scale = 1;
-        musicBtn.scale = 1;
-        var optionButtons = this.node.getChildByName(activeContainerName).children.filter(function (node) {
-            var btn = node.getComponent(cc.Button);
-            return node.active && node.opacity > 0 && (!btn || btn.interactable !== false);
-        });
-        var nodes = __spreadArrays(optionButtons, [backBtn, soundBtn, musicBtn]).filter(function (n) { return !!n; });
-        if (cc.director.getScene().name == "1") {
-            TVInputManager_1.default.Instance.init(nodes, 0);
+        if (StartGame_1.default.Instance.jockey) {
+            this.currentJcokey = StartGame_1.default.Instance.jockey.getChildByName(jName)
+                || StartGame_1.default.Instance.jockey.getChildByName("cryon")
+                || StartGame_1.default.Instance.jockey.getChildByName("Crayon")
+                || StartGame_1.default.Instance.jockey.getChildByName("crayon")
+                || StartGame_1.default.Instance.jockey.getChildByName("bag")
+                || StartGame_1.default.Instance.jockey.children.find(function (c) { return c.active; })
+                || StartGame_1.default.Instance.jockey.children[0]
+                || null;
         }
-        else {
-            TVInputManager_1.default.Instance.init(nodes, -1);
-        }
-        TVInputManager_1.default.Instance.setCanSelect(this.canTouch);
     };
     NewClass.prototype.start = function () {
         ProgressBar_1.default.Instance.ProgressFill(globalVariables_1.default.Instance.currentLevel - 1);
         StartGame_1.default.Instance.node.getChildByName("progress").opacity = 255;
-        // this.OptionsLayout();
-        //console.log("AnswerArray = ", this.answerArray);
         this.totalAnswers = StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1].correctAnswerNum.length;
         this.callQuestionBar();
         if (StartGame_1.default.Instance.templateType == "SimpleTap") {
@@ -273,23 +249,24 @@ var NewClass = /** @class */ (function (_super) {
             this.setOptionsLayout("horizontal");
             this.callThirdObjectIn();
         }
-        if (StartGame_1.default.Instance.jockeyName == "bag") {
+        var jName = StartGame_1.default.Instance.jockeyName;
+        if (jName == "bag" && this.bagPositive.length > 0) {
             this.positiveAudio = this.bagPositive;
             this.negativeAudio = this.bagNegative;
         }
-        else if (StartGame_1.default.Instance.jockeyName == "tlc") {
+        else if (jName == "tlc" && this.tlcPositive.length > 0) {
             this.positiveAudio = this.tlcPositive;
             this.negativeAudio = this.tlcNegative;
         }
-        else if (StartGame_1.default.Instance.jockeyName == "supercub") {
+        else if (jName == "supercub" && this.supercubPositive.length > 0) {
             this.positiveAudio = this.supercubPositive;
             this.negativeAudio = this.supercubNegative;
         }
-        else if (StartGame_1.default.Instance.jockeyName == "cryon") {
+        else if ((jName == "cryon" || jName == "Crayon" || jName == "crayon") && this.cryonPositive.length > 0) {
             this.positiveAudio = this.cryonPositive;
             this.negativeAudio = this.cryonNegative;
         }
-        else if (StartGame_1.default.Instance.jockeyName == "stallion") {
+        else if (jName == "stallion" && this.stallionPositive.length > 0) {
             this.positiveAudio = this.stallionPositive;
             this.negativeAudio = this.stallionNegative;
         }
@@ -301,14 +278,12 @@ var NewClass = /** @class */ (function (_super) {
         return _number;
     };
     NewClass.prototype.GenerateOptions = function () {
-        //console.log("Total Options : ", this.TotalOptions)
         for (var i = 0; i < this.TotalOptions; i++) {
             var option = cc.instantiate(this.node.getChildByName("template"));
             option.name = (i + 1).toString();
             option.setParent(this.node.getChildByName("Option"));
             option.setPosition(cc.v2(0, 0));
             option.opacity = 0;
-            //console.log("isOptionBG--" + this.isOptionBG);
             if (this.isOptionBG) {
                 option.getChildByName("bg").active = true;
             }
@@ -318,7 +293,6 @@ var NewClass = /** @class */ (function (_super) {
             this.isDone[i] = false;
         }
         this.node.getChildByName("template").destroy();
-        //console.log("isDone : ", this.isDone);
     };
     NewClass.prototype.callQuestionBar = function () {
         this.questionBoxPosY = this.node.getChildByName("questionPanel").y;
@@ -336,12 +310,10 @@ var NewClass = /** @class */ (function (_super) {
         }
         else if (type == "grid") {
             this.arrangeGridChildren();
-            //this.reverseOptionsLayout();
         }
     };
     NewClass.prototype.callThirdObjectIn = function () {
         var _this = this;
-        //console.log("thirdObjectAppear--" + startGame.Instance.thirdObjectType);
         if (StartGame_1.default.Instance.templateType == "TapToCollect") {
             this.node.getChildByName("QuestionBox").setPosition(cc.v2(-300, -200));
             this.node.getChildByName("QuestionBox1").setPosition(cc.v2(-300, -200));
@@ -358,11 +330,35 @@ var NewClass = /** @class */ (function (_super) {
         }
         else if (StartGame_1.default.Instance.templateType == "ObjectsTweenIn") {
             this.optionsNode.y = this.optionsNode.y + 100;
-            this.node.getChildByName("QuestionBox").setPosition(cc.v2(1500, -250));
-            this.node.getChildByName("QuestionBox").scale = 1;
+            var qBox_1 = this.node.getChildByName("QuestionBox");
+            var thirdObj = qBox_1.getChildByName("ThirdObject");
+            qBox_1.setPosition(cc.v2(1500, -250));
+            qBox_1.scale = 1;
+            var qBoxText = qBox_1.getChildByName("text");
+            if (!qBoxText) {
+                qBoxText = new cc.Node("text");
+                qBoxText.setParent(qBox_1);
+                var lbl = qBoxText.addComponent(cc.Label);
+                lbl.fontSize = 60;
+                lbl.lineHeight = 65;
+                lbl.horizontalAlign = cc.Label.HorizontalAlign.CENTER;
+                lbl.verticalAlign = cc.Label.VerticalAlign.CENTER;
+                if (this.jaipuria_font) {
+                    lbl.font = this.jaipuria_font;
+                }
+            }
+            qBoxText.active = true;
+            qBoxText.opacity = 255;
+            qBoxText.color = cc.Color.WHITE;
+            qBoxText.zIndex = 10;
+            if (thirdObj) {
+                qBoxText.setPosition(thirdObj.getPosition());
+            }
+            var currentQ = StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1];
+            qBoxText.getComponent(cc.Label).string = currentQ.questionImageText || "ch";
             this.scheduleOnce(function () {
                 _this.scheduleOnce(function () {
-                    cc.tween(_this.node.getChildByName("QuestionBox"))
+                    cc.tween(qBox_1)
                         .to(0.5, { x: 0 }, { easing: "sineInOut" }).start();
                     _this.callOptionOutFromObject();
                 }, 1);
@@ -370,14 +366,12 @@ var NewClass = /** @class */ (function (_super) {
         }
     };
     NewClass.prototype.OnVOButton = function (_event) {
-        var _this = this;
         cc.audioEngine.stopAllEffects();
         cc.audioEngine.playEffect(this.questionSound[0], false);
         _event.target.getComponent(cc.Button).interactable = false;
         this.scheduleOnce(function () {
             _event.target.getComponent(cc.Button).interactable = true;
             _event.target.scale = 1;
-            _this.setupTVFocus("Option");
         }, this.questionSound[0].duration);
     };
     NewClass.prototype.callOptionIn = function () {
@@ -401,7 +395,6 @@ var NewClass = /** @class */ (function (_super) {
                 else {
                     objScale = 0.7;
                 }
-                //console.log("isOptionBg");
                 if (!_this.isOptionBG) {
                     _this.node.getChildByName("Option").children.forEach(function (element) {
                         element.getChildByName("img").scale = 1.4;
@@ -421,19 +414,11 @@ var NewClass = /** @class */ (function (_super) {
         for (var i = 1; i <= this.optionsNode.children.length; i++) {
             _loop_5(i);
         }
-        // this.scheduleOnce(() => {
-        //     console.log("ABCD.............", this.node.getChildByName("Option").children[0].scale, this.node.getChildByName("Option").children[0].getChildByName("bg").scale, this.node.getChildByName("Option").children[0].getChildByName("img").scale)
-        // }, 3);
     };
     NewClass.prototype.callOptionOutFromObject = function () {
         var _this = this;
-        // console.log("callOptionOutFromObject--", this.positionArray);
-        // for (let i = 0; i < this.node.getChildByName("Option").children.length; i++) {
-        //     console.log("name of: " + i + " th children is: " + this.node.getChildByName("Option").children[i].name);
-        // }
         var delay = 0.5;
         var _loop_6 = function (i) {
-            // console.log("New i", i, this.positionArray.length);
             this_5.node.getChildByName("Option").children[i - 1].scale = 0;
             this_5.node.getChildByName("Option").children[i - 1].opacity = 255;
             this_5.node.getChildByName("Option").children[i - 1].setPosition(0 - 100, this_5.node.getChildByName("QuestionBox").getPosition().y - 100);
@@ -464,7 +449,9 @@ var NewClass = /** @class */ (function (_super) {
         }
     };
     NewClass.prototype.PlayQuestionAudio = function () {
-        this.currentJcokey.active = true;
+        if (this.currentJcokey) {
+            this.currentJcokey.active = true;
+        }
         if (StartGame_1.default.Instance.jockeyName != "tlc" && StartGame_1.default.Instance.jockeyName != "supercub") {
             if (StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1].shouldPlayQuestionAudio) {
                 cc.audioEngine.playEffect(this.questionSound[0], false);
@@ -477,10 +464,6 @@ var NewClass = /** @class */ (function (_super) {
                 hand.getComponent(cc.Animation).play();
             }
             this.canTouch = true;
-            this.setupTVFocus("Option");
-            if (TVInputManager_1.default.Instance) {
-                TVInputManager_1.default.Instance.setCanSelect(this.canTouch);
-            }
         }
     };
     NewClass.prototype.OnButtonClick = function (_event) {
@@ -488,8 +471,8 @@ var NewClass = /** @class */ (function (_super) {
             return;
         }
         this.canTouch = false;
-        TVInputManager_1.default.Instance.setCanSelect(this.canTouch);
         if (this.isDone[parseInt(_event.target.name) - 1]) {
+            this.canTouch = true;
             return;
         }
         if (!this.isFirstClick) {
@@ -523,17 +506,17 @@ var NewClass = /** @class */ (function (_super) {
     NewClass.prototype.callNextLevel = function () {
         console.log("levelComplete--" + globalVariables_1.default.Instance.currentLevel);
         this.callStarsEared();
+        var delayTime = (this.positiveAudio && this.positiveAudio[0]) ? Math.max(0.1, this.positiveAudio[0].duration - 0.5) : 0.5;
         if (globalVariables_1.default.Instance.currentLevel == this.maxLevel) {
             this.scheduleOnce(function () {
                 cc.director.loadScene("endScreen");
-            }, this.positiveAudio[0].duration - 0.5);
+            }, delayTime);
         }
         else {
             this.scheduleOnce(function () {
                 globalVariables_1.default.Instance.currentLevel++;
-                // cc.director.loadScene(globalVariables.Instance.currentLevel.toString());
                 cc.director.loadScene("1");
-            }, this.positiveAudio[0].duration - 0.5);
+            }, delayTime);
         }
     };
     NewClass.prototype.callStarsEared = function () {
@@ -553,10 +536,8 @@ var NewClass = /** @class */ (function (_super) {
     NewClass.prototype.callPositiveRection = function (_node) {
         var _this = this;
         _node.getChildByName("bg").getComponent(cc.Sprite).spriteFrame = this.extraImg;
-        //console.log("correctAudio--" + this.correctAudio.name);
         this.node.getChildByName("questionPanel").getChildByName("text").getComponent(cc.Label).string = this.answerString[globalVariables_1.default.Instance.currentLevel - 1];
         cc.audioEngine.playEffect(this.correctAudio[parseInt(_node.name) - 1], false);
-        // cc.tween(_node).to(0.5, { scale: 1.5, x: 0, y: 0 }, { easing: "sineInOut" }).start();
         cc.tween(_node).to(0.5, { width: 400, height: 400 }, { easing: "sineInOut" }).start();
         cc.tween(_node.children[0]).to(0.5, { width: 320, height: 320 }, { easing: "sineInOut" }).start();
         cc.tween(_node.children[0]).to(0.5, { scale: 1 }, { easing: "sineInOut" }).start();
@@ -609,7 +590,6 @@ var NewClass = /** @class */ (function (_super) {
                                     ProgressBar_1.default.Instance.ProgressFill(globalVariables_1.default.Instance.currentLevel);
                                     _this.scheduleOnce(function () {
                                         cc.tween(_this.node.getChildByName("questionPanel")).to(1, { y: 1500 }, { easing: 'sineInOut' }).start();
-                                        // console.log("correctAnswerCount--" + this.correctAnswerCount, this.totalAnswers);
                                         _this.callJockey();
                                     }, 1);
                                 }, 1.5);
@@ -630,7 +610,6 @@ var NewClass = /** @class */ (function (_super) {
                     cc.audioEngine.playEffect(_this.positiveSound[0], false);
                     _this.scheduleOnce(function () {
                         var imgScale = _node.getChildByName("img").scale / 2;
-                        //console.log("Scale : ", imgScale);
                         var imgName = _node.getChildByName("img").name + _this.correctAnswerCount + 1;
                         _node.getChildByName("img").name = imgName;
                         _node.getChildByName(imgName).setParentWithSamePos(_this.node.getChildByName("QuestionBox1"));
@@ -638,8 +617,6 @@ var NewClass = /** @class */ (function (_super) {
                         var thirdBox = _this.node.getChildByName("QuestionBox1").getChildByName("ThirdObject");
                         var xRandom = _this.getRandomNumber(-thirdBox.width / 4, thirdBox.width / 4);
                         _this.node.getChildByName("QuestionBox1").getChildByName(imgName).scale = imgScale;
-                        //cc.tween(this.node.getChildByName("QuestionBox1").getChildByName(imgName)).bezierTo(1, cc.v2(pos.x / 2, pos.y + 200), cc.v2(pos.x / 4, pos.y), cc.v2(xRandom, thirdBox.height / 2 - 50)).start();
-                        //cc.tween(this.node.getChildByName("QuestionBox1").getChildByName(imgName)).delay(0.5).to(0.7, { scale: 0 }, { easing: "sineInOut" }).start();
                         cc.tween(_this.node.getChildByName("QuestionBox1").getChildByName(imgName)).bezierTo(1, cc.v2(pos.x / 2, pos.y + 200), cc.v2(xRandom / 2, pos.y + 200), cc.v2(xRandom, thirdBox.height / 2 - 50)).start();
                         cc.tween(_this.node.getChildByName("QuestionBox1").getChildByName(imgName)).delay(0.5).to(0.7, { scale: imgScale * 0.5 }, { easing: "sineInOut" }).start();
                         _this.scheduleOnce(function () {
@@ -651,7 +628,6 @@ var NewClass = /** @class */ (function (_super) {
                                     ProgressBar_1.default.Instance.ProgressFill(globalVariables_1.default.Instance.currentLevel);
                                     _this.scheduleOnce(function () {
                                         cc.tween(_this.node.getChildByName("questionPanel")).to(1, { y: 1500 }, { easing: 'sineInOut' }).start();
-                                        // console.log("correctAnswerCount--" + this.correctAnswerCount, this.totalAnswers);
                                         _this.callJockey();
                                     }, 1);
                                 }, 1.5);
@@ -662,7 +638,6 @@ var NewClass = /** @class */ (function (_super) {
                 break;
             case "ObjectsTweenIn":
                 this.node.getChildByName("questionPanel").getChildByName("sound").getComponent(cc.Button).interactable = false;
-                //console.log("answer arrray index : ", this.answerArray.indexOf(_node.name));
                 this.node.getChildByName("questionPanel").getChildByName("text").getComponent(cc.Label).string = this.answerString[globalVariables_1.default.Instance.currentLevel - 1];
                 cc.audioEngine.playEffect(this.correctAudio[voIndex], false);
                 _node.getChildByName("img").color = cc.Color.GRAY;
@@ -690,7 +665,6 @@ var NewClass = /** @class */ (function (_super) {
                                     ProgressBar_1.default.Instance.ProgressFill(globalVariables_1.default.Instance.currentLevel);
                                     _this.scheduleOnce(function () {
                                         cc.tween(_this.node.getChildByName("questionPanel")).to(1, { y: 1500 }, { easing: 'sineInOut' }).start();
-                                        // console.log("correctAnswerCount--" + this.correctAnswerCount, this.totalAnswers);
                                         _this.callJockey();
                                     }, 1);
                                 }, 1.5);
@@ -705,95 +679,121 @@ var NewClass = /** @class */ (function (_super) {
     };
     NewClass.prototype.callJockey = function () {
         var _this = this;
+        var jName = StartGame_1.default.Instance.jockeyName;
         var anim = [];
-        if (StartGame_1.default.Instance.jockeyName == "Podar") {
+        if (jName == "Podar") {
             anim = ["possitive", "possitive2", "possitive3", "possitive4", "possitive5", "possitive6"];
         }
-        else if (StartGame_1.default.Instance.jockeyName == "Puzzle") {
-            anim = ["positive_1", "positive_2", "positive_3", "positive_4", "positive_5", "positive_6", "positive_7", "positive_8", "positive_9", "positive_10"];
+        else if (jName == "Puzzle") {
+            anim = ["positive_1", "positive_2", "positive_3", "positive_4", "positive_5", "positive_6", "positive_7", "positive_8", "positive_9"];
         }
-        else if (StartGame_1.default.Instance.jockeyName == "tlc") {
+        else if (jName == "tlc") {
             anim = ["positive_1", "positive_2", "positive_3", "positive_4", "positive_5", "positive_6"];
         }
-        else if (StartGame_1.default.Instance.jockeyName == "supercub") {
+        else if (jName == "supercub") {
             anim = ["positive_1", "positive_2", "positive_3", "positive_4", "positive_5"];
         }
-        else if (StartGame_1.default.Instance.jockeyName == "bag") {
+        else if (jName == "bag") {
             anim = ["positive_1", "positive_2", "positive_3", "positive_4", "positive_5"];
         }
-        else if (StartGame_1.default.Instance.jockeyName == "cryon") {
+        else if (jName == "cryon" || jName == "Crayon" || jName == "crayon") {
             anim = ["positive_1", "positive_2", "positive_3", "positive_4", "positive_5"];
         }
-        else if (StartGame_1.default.Instance.jockeyName == "Singham") {
+        else if (jName == "Singham") {
             anim = ["dance", "thumbs_up"];
         }
-        else if (StartGame_1.default.Instance.jockeyName == "Mighty_Raju") {
+        else if (jName == "Mighty_Raju") {
             anim = ["celebration", "well_done"];
         }
-        else if (StartGame_1.default.Instance.jockeyName == "stallion") {
+        else if (jName == "stallion") {
             anim = ["positive_1", "positive_2", "positive_3", "positive_4"];
         }
-        // console.log("anim length = ", anim.length);
-        var currentClipNum = this.getRandomNumber(0, anim.length - 1);
-        // console.log("currentClipNum = ", currentClipNum);
+        else {
+            anim = ["positive_1", "positive_2", "positive_3", "positive_4", "positive_5"];
+        }
+        if (!this.currentJcokey) {
+            this.callNextLevel();
+            return;
+        }
+        this.currentJcokey.active = true;
+        var maxClipIndex = this.positiveAudio.length > 0 ? Math.min(anim.length, this.positiveAudio.length) - 1 : anim.length - 1;
+        var currentClipNum = this.getRandomNumber(0, Math.max(0, maxClipIndex));
         var pos = [-1200, 1200];
         var jockeytween = [-350, 350];
-        //console.log("characterAppear--Podar_Jumbo");
-        if (globalVariables_1.default.Instance.currentLevel % 2 == 0 && StartGame_1.default.Instance.jockeyName == "stallion") {
+        var skeleton = this.currentJcokey.getComponent(sp.Skeleton);
+        if (globalVariables_1.default.Instance.currentLevel % 2 == 0 && jName == "stallion") {
             this.currentJcokey.scaleX = -0.65;
         }
-        else if (StartGame_1.default.Instance.jockeyName == "stallion") {
+        else if (jName == "stallion") {
             this.currentJcokey.scaleX = 0.65;
-            this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, anim[currentClipNum], false);
+            if (skeleton)
+                skeleton.setAnimation(0, anim[currentClipNum], false);
         }
-        else if (StartGame_1.default.Instance.jockeyName != "tlc" && StartGame_1.default.Instance.jockeyName != "supercub") {
-            if (StartGame_1.default.Instance.jockeyName == "Podar") {
-                this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, "idel", true);
-            }
-            else {
-                this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, "idle", true);
+        else if (jName != "tlc" && jName != "supercub") {
+            if (skeleton) {
+                if (jName == "Podar") {
+                    skeleton.setAnimation(0, "idel", true);
+                }
+                else {
+                    skeleton.setAnimation(0, "idle", true);
+                }
             }
         }
-        if (StartGame_1.default.Instance.jockeyName != "tlc" && StartGame_1.default.Instance.jockeyName != "supercub") {
+        if (jName != "tlc" && jName != "supercub") {
             this.currentJcokey.setPosition(pos[globalVariables_1.default.Instance.currentLevel % 2], -350);
             cc.tween(this.currentJcokey).to(0.5, { x: jockeytween[globalVariables_1.default.Instance.currentLevel % 2] }, { easing: "quartInOut" }).start();
             this.scheduleOnce(function () {
-                _this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, anim[currentClipNum], false);
-                cc.audioEngine.playEffect(_this.positiveAudio[currentClipNum], false);
+                if (skeleton)
+                    skeleton.setAnimation(0, anim[currentClipNum], false);
+                var clip = _this.positiveAudio[currentClipNum];
+                var duration = clip ? clip.duration : 1.5;
+                if (clip) {
+                    cc.audioEngine.playEffect(clip, false);
+                }
                 _this.scheduleOnce(function () {
                     cc.tween(_this.currentJcokey).to(0.5, { x: pos[globalVariables_1.default.Instance.currentLevel % 2] }, { easing: "quartInOut" }).start();
-                    if (StartGame_1.default.Instance.jockeyName != "stallion") {
-                        if (StartGame_1.default.Instance.jockeyName == "Podar") {
-                            _this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, "idel", true);
+                    if (jName != "stallion" && skeleton) {
+                        if (jName == "Podar") {
+                            skeleton.setAnimation(0, "idel", true);
                         }
                         else {
-                            _this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, "idle", true);
+                            skeleton.setAnimation(0, "idle", true);
                         }
                     }
-                    //console.log("characterDisappear--Podar_Jumbo");
                     _this.callNextLevel();
-                }, _this.positiveAudio[currentClipNum].duration);
+                }, duration);
             }, 0.5);
         }
-        else if (StartGame_1.default.Instance.jockeyName == "tlc") {
-            this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, anim[currentClipNum], false);
-            cc.audioEngine.playEffect(this.positiveAudio[currentClipNum], false);
+        else if (jName == "tlc") {
+            if (skeleton)
+                skeleton.setAnimation(0, anim[currentClipNum], false);
+            var clip = this.positiveAudio[currentClipNum];
+            var duration = clip ? clip.duration : 1.5;
+            if (clip)
+                cc.audioEngine.playEffect(clip, false);
             this.scheduleOnce(function () {
-                //bird flying out sound
-                _this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, "intro_out", false);
+                if (skeleton)
+                    skeleton.setAnimation(0, "intro_out", false);
                 cc.audioEngine.playEffect(_this.tlc_birdFlying, false);
+                var outDur = (skeleton && skeleton.findAnimation("intro_out")) ? skeleton.findAnimation("intro_out").duration : 0.5;
                 _this.scheduleOnce(function () {
                     _this.currentJcokey.active = false;
                     _this.callNextLevel();
-                }, _this.currentJcokey.getComponent(sp.Skeleton).findAnimation("intro_out").duration);
-            }, this.positiveAudio[currentClipNum].duration);
+                }, outDur);
+            }, duration);
         }
-        else if (StartGame_1.default.Instance.jockeyName == "supercub") {
+        else if (jName == "supercub") {
             if (anim[currentClipNum] == "positive_1" || anim[currentClipNum] == "positive_2") {
-                this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, anim[currentClipNum] + "_start", false);
+                if (skeleton)
+                    skeleton.setAnimation(0, anim[currentClipNum] + "_start", false);
+                var startDur = (skeleton && skeleton.findAnimation(anim[currentClipNum] + "_start")) ? skeleton.findAnimation(anim[currentClipNum] + "_start").duration : 0.5;
                 this.scheduleOnce(function () {
-                    _this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, anim[currentClipNum] + "_loop", true);
-                    cc.audioEngine.playEffect(_this.positiveAudio[currentClipNum], false);
+                    if (skeleton)
+                        skeleton.setAnimation(0, anim[currentClipNum] + "_loop", true);
+                    var clip = _this.positiveAudio[currentClipNum];
+                    var duration = clip ? clip.duration : 1.5;
+                    if (clip)
+                        cc.audioEngine.playEffect(clip, false);
                     _this.scheduleOnce(function () {
                         if (anim[currentClipNum] == "positive_1") {
                             cc.audioEngine.playEffect(_this.supercub_Pos1, false);
@@ -801,25 +801,31 @@ var NewClass = /** @class */ (function (_super) {
                         else if (anim[currentClipNum] == "positive_2") {
                             cc.audioEngine.playEffect(_this.supercub_Pos2, false);
                         }
-                        _this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, anim[currentClipNum] + "_end", false);
+                        if (skeleton)
+                            skeleton.setAnimation(0, anim[currentClipNum] + "_end", false);
+                        var endDur = (skeleton && skeleton.findAnimation(anim[currentClipNum] + "_end")) ? skeleton.findAnimation(anim[currentClipNum] + "_end").duration : 0.5;
                         _this.scheduleOnce(function () {
-                            _this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, "run", false);
+                            if (skeleton)
+                                skeleton.setAnimation(0, "run", false);
                             cc.tween(_this.currentJcokey).to(2, { x: -1000 }).start();
-                            //console.log("characterDisappear--Podar_Jumbo");
                             _this.callNextLevel();
-                        }, _this.currentJcokey.getComponent(sp.Skeleton).findAnimation(anim[currentClipNum] + "_end").duration);
-                    }, _this.positiveAudio[currentClipNum].duration);
-                }, this.currentJcokey.getComponent(sp.Skeleton).findAnimation(anim[currentClipNum] + "_start").duration);
+                        }, endDur);
+                    }, duration);
+                }, startDur);
             }
             else {
-                this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, anim[currentClipNum], false);
-                cc.audioEngine.playEffect(this.positiveAudio[currentClipNum], false);
+                if (skeleton)
+                    skeleton.setAnimation(0, anim[currentClipNum], false);
+                var clip = this.positiveAudio[currentClipNum];
+                var duration = clip ? clip.duration : 1.5;
+                if (clip)
+                    cc.audioEngine.playEffect(clip, false);
                 this.scheduleOnce(function () {
-                    _this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, "run", false);
+                    if (skeleton)
+                        skeleton.setAnimation(0, "run", false);
                     cc.tween(_this.currentJcokey).to(2, { x: -1000 }).start();
-                    //console.log("characterDisappear--Podar_Jumbo");
                     _this.callNextLevel();
-                }, this.positiveAudio[currentClipNum].duration);
+                }, duration);
             }
         }
     };
@@ -830,59 +836,99 @@ var NewClass = /** @class */ (function (_super) {
             this.wrongAnswerCount = 1;
         }
         this.scheduleOnce(function () {
+            var jName = StartGame_1.default.Instance.jockeyName;
             var anim = [];
-            if (StartGame_1.default.Instance.jockeyName == "Podar") {
+            if (jName == "Podar") {
                 anim = ["negetive", "negetive2", "negetive3", "negetive4", "negetive5", "negetive6"];
             }
-            else if (StartGame_1.default.Instance.jockeyName == "Puzzle") {
-                anim = ["negative_1", "negative_2", "negative_3", "negative_4", "negative_5", "negative_6", "negative_7"];
+            else if (jName == "Puzzle") {
+                anim = ["negative_1", "negative_2", "negative_3", "negative_4", "negative_5"];
             }
-            else if (StartGame_1.default.Instance.jockeyName == "tlc") {
+            else if (jName == "tlc") {
                 anim = ["negative_1", "negative_2", "negative_3"];
             }
-            else if (StartGame_1.default.Instance.jockeyName == "supercub") {
+            else if (jName == "supercub") {
                 anim = ["negative_1", "negative_2", "negative_3", "negative_4"];
             }
-            else if (StartGame_1.default.Instance.jockeyName == "bag") {
+            else if (jName == "bag") {
                 anim = ["negative_1", "negative_2", "negative_3"];
             }
-            else if (StartGame_1.default.Instance.jockeyName == "cryon") {
+            else if (jName == "cryon" || jName == "Crayon" || jName == "crayon") {
                 anim = ["negative_1", "negative_2", "negative_3", "negative_4"];
             }
-            else if (StartGame_1.default.Instance.jockeyName == "Singham") {
+            else if (jName == "Singham") {
                 anim = ["no"];
             }
-            else if (StartGame_1.default.Instance.jockeyName == "Mighty_Raju") {
+            else if (jName == "Mighty_Raju") {
                 anim = ["try_again"];
             }
-            else if (StartGame_1.default.Instance.jockeyName == "stallion") {
+            else if (jName == "stallion") {
                 anim = ["negative_1", "negative_2"];
             }
-            var currentClipNum = _this.getRandomNumber(0, anim.length - 1);
-            //console.log("characterAppear--Podar_Jumbo");
-            if (StartGame_1.default.Instance.jockeyName == "stallion") {
+            else {
+                anim = ["negative_1", "negative_2", "negative_3", "negative_4"];
+            }
+            if (!_this.currentJcokey) {
+                _this.canTouch = true;
+                return;
+            }
+            var maxClipIndex = _this.negativeAudio.length > 0 ? Math.min(anim.length, _this.negativeAudio.length) - 1 : anim.length - 1;
+            var currentClipNum = _this.getRandomNumber(0, Math.max(0, maxClipIndex));
+            _this.currentJcokey.active = true;
+            var skeleton = _this.currentJcokey.getComponent(sp.Skeleton);
+            if (jName == "stallion") {
                 _this.currentJcokey.scaleX = 0.65;
-                _this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, anim[currentClipNum], false);
+                if (skeleton)
+                    skeleton.setAnimation(0, anim[currentClipNum], false);
             }
-            else if (StartGame_1.default.Instance.jockeyName != "tlc" && StartGame_1.default.Instance.jockeyName != "supercub") {
-                _this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, "idle", true);
+            else if (jName != "tlc" && jName != "supercub") {
+                if (skeleton) {
+                    if (jName == "Podar") {
+                        skeleton.setAnimation(0, "idel", true);
+                    }
+                    else {
+                        skeleton.setAnimation(0, "idle", true);
+                    }
+                }
             }
-            if (StartGame_1.default.Instance.jockeyName != "tlc" && StartGame_1.default.Instance.jockeyName != "supercub") {
+            if (jName != "tlc" && jName != "supercub") {
                 _this.currentJcokey.setPosition(1200, -350);
                 cc.tween(_this.currentJcokey).to(0.5, { x: 350 }, { easing: "quartInOut" }).start();
                 _this.scheduleOnce(function () {
-                    _this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, anim[currentClipNum], false);
-                    cc.audioEngine.playEffect(_this.negativeAudio[currentClipNum], false);
+                    if (skeleton)
+                        skeleton.setAnimation(0, anim[currentClipNum], false);
+                    var clip = _this.negativeAudio[currentClipNum];
+                    var duration = clip ? clip.duration : 1.5;
+                    if (clip) {
+                        cc.audioEngine.playEffect(clip, false);
+                    }
                     _this.scheduleOnce(function () {
                         cc.tween(_this.currentJcokey).to(0.5, { x: 1200 }, { easing: "quartInOut" }).start();
-                        if (StartGame_1.default.Instance.jockeyName != "stallion") {
-                            _this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, "idle", true);
+                        if (jName != "stallion" && skeleton) {
+                            if (jName == "Podar") {
+                                skeleton.setAnimation(0, "idel", true);
+                            }
+                            else {
+                                skeleton.setAnimation(0, "idle", true);
+                            }
                         }
-                        //console.log("characterDisappear--Podar_Jumbo");
                         _this.canTouch = true;
-                        TVInputManager_1.default.Instance.setCanSelect(_this.canTouch);
-                    }, _this.negativeAudio[currentClipNum].duration);
+                    }, duration);
                 }, 0.5);
+            }
+            else {
+                if (skeleton)
+                    skeleton.setAnimation(0, anim[currentClipNum], false);
+                var clip = _this.negativeAudio[currentClipNum];
+                var duration = clip ? clip.duration : 1.5;
+                if (clip) {
+                    cc.audioEngine.playEffect(clip, false);
+                }
+                _this.scheduleOnce(function () {
+                    if (skeleton)
+                        skeleton.setAnimation(0, "idle", true);
+                    _this.canTouch = true;
+                }, duration);
             }
         }, 0.7);
         if (this.isOptionBG) {
@@ -931,7 +977,6 @@ var NewClass = /** @class */ (function (_super) {
     NewClass.prototype.OptionsLayoutHorizontal = function () {
         var optionsLayout = this.optionsNode;
         var optionNodes = optionsLayout.children;
-        // console.log("optionNodes--" + optionNodes.length, optionsLayout.width);
         var paddingBetweenOptions = 10;
         var totalWidth = 0;
         var maxHeight = 0;
@@ -950,15 +995,12 @@ var NewClass = /** @class */ (function (_super) {
         var accumulatedWidth = 0;
         for (var i = 0; i < optionNodes.length; i++) {
             var option = optionNodes[i];
-            // Calculate the scale factor for the option
             var optionScaleFactor = scaleFactor;
             if (optionNodes.length == 2 && StartGame_1.default.Instance.templateType == "ObjectsTweenIn" && !this.isLastTween) {
                 optionScaleFactor = optionScaleFactor * 0.7;
             }
-            // Scale the option
             option.width *= optionScaleFactor;
             option.height *= optionScaleFactor;
-            // Calculate position based on anchor and scaled size
             var posX = accumulatedWidth + (option.width * option.anchorX);
             if (!this.isLastTween) {
                 option.x = posX - (optionsLayout.width * optionsLayout.anchorX);
@@ -969,14 +1011,12 @@ var NewClass = /** @class */ (function (_super) {
             }
             accumulatedWidth += option.width + paddingBetweenOptions;
             this.positionArray.push(option.getPosition());
-            // Scale and position children nodes proportionally
             for (var _i = 0, _a = option.children; _i < _a.length; _i++) {
                 var subChild = _a[_i];
                 subChild.x *= optionScaleFactor;
                 subChild.y *= optionScaleFactor;
                 subChild.width *= optionScaleFactor;
                 subChild.height *= optionScaleFactor;
-                //console.log("subChild--", subChild.name);
             }
         }
         optionsLayout.height = maxHeight * scaleFactor;
@@ -1010,7 +1050,6 @@ var NewClass = /** @class */ (function (_super) {
                 cc.tween(optionNodes[0]).to(0.5, { x: 0 }, { easing: "sineInOut" }).start();
             }
         }
-        // console.log("positionArray--", this.positionArray);
     };
     NewClass.prototype.OptionsLayoutVertical = function () {
         var optionsLayout = this.optionsNode;
@@ -1018,7 +1057,6 @@ var NewClass = /** @class */ (function (_super) {
         var paddingBetweenOptions = 10;
         var totalHeight = 0;
         var maxWidth = 0;
-        // Calculate the total height and the maximum width of the options
         for (var i = 0; i < optionNodes.length; i++) {
             var option = optionNodes[i];
             var optionWidth = option.width;
@@ -1032,20 +1070,15 @@ var NewClass = /** @class */ (function (_super) {
         var totalHeightWithPadding = totalHeight + (optionNodes.length - 1) * paddingBetweenOptions;
         var scaleFactor = Math.min(1, availableHeight / totalHeightWithPadding);
         var accumulatedHeight = 0;
-        // Position each option node vertically
         for (var i = 0; i < optionNodes.length; i++) {
             var option = optionNodes[i];
-            // Calculate the scale factor for the option
             var optionScaleFactor = scaleFactor;
-            // Scale the option
             option.width *= optionScaleFactor;
             option.height *= optionScaleFactor;
-            // Calculate position based on anchor and scaled size
             var posY = accumulatedHeight + (option.height * option.anchorY);
             option.y = posY - (optionsLayout.height * optionsLayout.anchorY);
             this.positionArray.push(option.getPosition());
             accumulatedHeight += option.height + paddingBetweenOptions;
-            // Scale and position children nodes proportionally
             for (var _i = 0, _a = option.children; _i < _a.length; _i++) {
                 var subChild = _a[_i];
                 subChild.x *= optionScaleFactor;
@@ -1067,14 +1100,13 @@ var NewClass = /** @class */ (function (_super) {
         var totalRows = Math.ceil(children.length / maxColumns);
         var rowHeight = 0;
         if (children.length > 0) {
-            rowHeight = children[0].height + spacing; // Assuming all children have the same height
+            rowHeight = children[0].height + spacing;
         }
         var startY = (totalRows - 1) * rowHeight / 2;
         for (var i = 0; i < children.length; i++) {
             var column = i % maxColumns;
             var row = Math.floor(i / maxColumns);
             var totalWidth = 0;
-            // Calculate the total width of the current row
             for (var j = 0; j < maxColumns && (row * maxColumns + j) < children.length; j++) {
                 totalWidth += children[row * maxColumns + j].width;
             }
@@ -1092,7 +1124,6 @@ var NewClass = /** @class */ (function (_super) {
         }
     };
     NewClass.prototype.OptionsLayoutGrid = function () {
-        //console.log("OptionsLayoutGrid");
         var numCols;
         var numRows;
         if (this.TotalOptions == 2) {
@@ -1109,19 +1140,16 @@ var NewClass = /** @class */ (function (_super) {
         }
         var paddingBetweenOptions = 120;
         var optionNodes = this.optionsNode;
-        var optionWidth = 150; // Width of each option
-        var optionHeight = 150; // Height of each option
+        var optionWidth = 150;
+        var optionHeight = 150;
         var gridWidth = optionWidth * numCols + paddingBetweenOptions * (numCols - 1);
         var gridHeight = optionHeight * numRows + paddingBetweenOptions * (numRows - 1);
         var currentRow = 0;
         var currentCol = 0;
         for (var i = 0; i < optionNodes.children.length; i++) {
             var option = this.optionsNode.children[i];
-            //console.log(i, optionNodes.children.length);
-            // Calculate position based on grid layout
             var posX = currentCol * (optionWidth + paddingBetweenOptions);
             var posY = currentRow * (optionHeight + paddingBetweenOptions);
-            // Update position of the option
             if (this.TotalOptions == 2) {
                 option.setPosition(cc.v2(posX + 50, posY));
             }
@@ -1141,20 +1169,16 @@ var NewClass = /** @class */ (function (_super) {
                 option.setPosition(cc.v2(2 * (posX + 100), posY - 180));
             }
         }
-        // Set the size of the options container to fit the grid
         this.optionsNode.width = gridWidth;
         this.optionsNode.height = gridHeight;
     };
     NewClass.prototype.reverseOptionsLayout = function () {
         var optionsLayout = this.optionsNode;
         var optionNodes = optionsLayout.children;
-        // Create an array to hold the new positions
         var newPositions = [];
-        // Calculate new positions in reverse order
         for (var i = optionNodes.length - 1; i >= 0; i--) {
             newPositions.push(optionNodes[i].y);
         }
-        // Update the positions of the options
         for (var i = 0; i < optionNodes.length; i++) {
             optionNodes[i].y = newPositions[i];
         }

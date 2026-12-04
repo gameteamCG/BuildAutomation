@@ -1,7 +1,6 @@
-import ProgressBar from "../../../Framework/Prefabs/Progressbar/Scripts/ProgressBar";
+import ProgressBar from "../../../Framework/Prefabs/ProgressBar/Scripts/ProgressBar";
 import startGame from "../../../Framework/Scripts/StartGame";
 import globalVariables from "./globalVariables";
-import TVInputManager from "./TVInputManager";
 
 const { ccclass, property } = cc._decorator;
 
@@ -115,25 +114,26 @@ export default class NewClass extends cc.Component {
     isDone: boolean[] = [];
     isLastTween: boolean = false;
     answerString: string[] = [];
-    onLoad() {
 
-        if (startGame.Instance.jockeyName == "Podar") {
+    onLoad() {
+        let jName = startGame.Instance.jockeyName;
+
+        if (jName == "Podar") {
             this.node.getChildByName("template").getChildByName("text").getComponent(cc.Label).font = this.podar_font;
             this.node.getChildByName("questionPanel").getChildByName("text").getComponent(cc.Label).font = this.podar_font;
         }
-        else if (startGame.Instance.jockeyName == "tlc") {
+        else if (jName == "tlc") {
             this.node.getChildByName("template").getChildByName("text").getComponent(cc.Label).font = this.tlc_font;
             this.node.getChildByName("questionPanel").getChildByName("text").getComponent(cc.Label).font = this.tlc_font;
         }
-        else if (startGame.Instance.jockeyName == "supercub") {
+        else if (jName == "supercub") {
             this.node.getChildByName("template").getChildByName("text").getComponent(cc.Label).font = this.supercub_font;
             this.node.getChildByName("questionPanel").getChildByName("text").getComponent(cc.Label).font = this.supercub_font;
         }
-        else if (startGame.Instance.jockeyName == "bag" || startGame.Instance.jockeyName == "cryon") {
-            this.node.getChildByName("template").getChildByName("text").getComponent(cc.Label).font = this.jaipuria_font;
-            this.node.getChildByName("questionPanel").getChildByName("text").getComponent(cc.Label).font = this.jaipuria_font;
+        else if (jName == "bag" || jName == "cryon" || jName == "Crayon" || jName == "crayon") {
+            this.node.getChildByName("template").getChildByName("text").getComponent(cc.Label);
+            this.node.getChildByName("questionPanel").getChildByName("text").getComponent(cc.Label);
         }
-
 
         this.TotalOptions = startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].numberOfOptions;
         this.answerString = ["cheese", "chin", "chilli", "chick", "chess", "chain"];
@@ -181,7 +181,6 @@ export default class NewClass extends cc.Component {
                         return;
                     }
                     const spriteFrame = new cc.SpriteFrame(texture);
-                    //this.node.getChildByName("QuestionBox").getComponent(cc.Sprite).spriteFrame = spriteFrame;
                     for (let i = 0; i < startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].numberOfOptions; i++) {
                         this.node.getChildByName("Option").getChildByName((i + 1).toString()).getChildByName("bg").getComponent(cc.Sprite).spriteFrame = spriteFrame;
                     }
@@ -190,7 +189,6 @@ export default class NewClass extends cc.Component {
 
             for (let i = 0; i < startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].numberOfOptions; i++) {
                 if (!startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].isOptionText) {
-                    // console.log("option img = ", startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].options[i]);
                     cc.loader.load(startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].options[i], (err, texture) => {
                         if (err) {
                             console.error("Failed to load image:", err);
@@ -201,10 +199,8 @@ export default class NewClass extends cc.Component {
                     });
                 }
                 else {
-                    // console.log("option text = ", startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].options[i]);
                     this.node.getChildByName("Option").getChildByName((i + 1).toString()).getChildByName("text").getComponent(cc.Label).string = startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].options[i];
                 }
-
             }
 
             for (let i = 0; i < startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].correctAudios.length; i++) {
@@ -222,7 +218,6 @@ export default class NewClass extends cc.Component {
                 this.questionSound[0] = AudioClip;
             });
 
-
             if (startGame.Instance.templateType != "SimpleTap") {
                 this.loadSpriteFrame(startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].questionImageName, (spriteFrame) => {
                     this.node.getChildByName("QuestionBox").getChildByName("ThirdObject").getComponent(cc.Sprite).spriteFrame = spriteFrame;
@@ -230,12 +225,10 @@ export default class NewClass extends cc.Component {
             }
             if (startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].commonOptionImageName != "") {
                 this.loadSpriteFrame(startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].commonOptionImageName, (spriteFrame) => {
-                    //this.node.getChildByName("QuestionBox").getComponent(cc.Sprite).spriteFrame = spriteFrame;
                     for (let i = 0; i < startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].numberOfOptions; i++) {
                         this.node.getChildByName("Option").getChildByName((i + 1).toString()).getChildByName("bg").getComponent(cc.Sprite).spriteFrame = spriteFrame;
                     }
                 });
-
             }
 
             for (let i = 0; i < startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].numberOfOptions; i++) {
@@ -244,11 +237,9 @@ export default class NewClass extends cc.Component {
                         this.node.getChildByName("Option").getChildByName((i + 1).toString()).getChildByName("img").getComponent(cc.Sprite).spriteFrame = spriteFrame;
                     });
                 }
-
                 else {
                     this.node.getChildByName("Option").getChildByName((i + 1).toString()).getChildByName("text").getComponent(cc.Label).string = startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].options[i];
                 }
-
             }
 
             for (let i = 0; i < startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].correctAudios.length; i++) {
@@ -256,36 +247,24 @@ export default class NewClass extends cc.Component {
                     this.correctAudio[i] = AudioClip;
                 });
             }
+        }
 
+        if (startGame.Instance.jockey) {
+            this.currentJcokey = startGame.Instance.jockey.getChildByName(jName)
+                || startGame.Instance.jockey.getChildByName("cryon")
+                || startGame.Instance.jockey.getChildByName("Crayon")
+                || startGame.Instance.jockey.getChildByName("crayon")
+                || startGame.Instance.jockey.getChildByName("bag")
+                || startGame.Instance.jockey.children.find(c => c.active)
+                || startGame.Instance.jockey.children[0]
+                || null;
         }
-        this.currentJcokey = startGame.Instance.jockey.getChildByName(startGame.Instance.jockeyName);
-        // this.currentJcokey.active = true;
     }
-    private setupTVFocus(activeContainerName: string) {
-        let backBtn = startGame.Instance.node.getChildByName("back");
-        let musicBtn = startGame.Instance.node.getChildByName("music");
-        let soundBtn = this.node.getChildByName("questionPanel").getChildByName("sound");
-        backBtn.scale = 1;
-        musicBtn.scale = 1;
-        let optionButtons = this.node.getChildByName(activeContainerName).children.filter(node => {
-            let btn = node.getComponent(cc.Button);
-            return node.active && node.opacity > 0 && (!btn || btn.interactable !== false);
-        });
-        let nodes = [...optionButtons, backBtn, soundBtn, musicBtn].filter(n => !!n);
-        if (cc.director.getScene().name == "1") {
-            TVInputManager.Instance.init(nodes, 0);
-        }
-        else {
-            TVInputManager.Instance.init(nodes, -1);
-        }
-        TVInputManager.Instance.setCanSelect(this.canTouch);
-    }
+
     start() {
         ProgressBar.Instance.ProgressFill(globalVariables.Instance.currentLevel - 1);
         startGame.Instance.node.getChildByName("progress").opacity = 255;
 
-        // this.OptionsLayout();
-        //console.log("AnswerArray = ", this.answerArray);
         this.totalAnswers = startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].correctAnswerNum.length;
 
         this.callQuestionBar();
@@ -302,23 +281,24 @@ export default class NewClass extends cc.Component {
             this.callThirdObjectIn();
         }
 
-        if (startGame.Instance.jockeyName == "bag") {
+        let jName = startGame.Instance.jockeyName;
+        if (jName == "bag" && this.bagPositive.length > 0) {
             this.positiveAudio = this.bagPositive;
             this.negativeAudio = this.bagNegative;
         }
-        else if (startGame.Instance.jockeyName == "tlc") {
+        else if (jName == "tlc" && this.tlcPositive.length > 0) {
             this.positiveAudio = this.tlcPositive;
             this.negativeAudio = this.tlcNegative;
         }
-        else if (startGame.Instance.jockeyName == "supercub") {
+        else if (jName == "supercub" && this.supercubPositive.length > 0) {
             this.positiveAudio = this.supercubPositive;
             this.negativeAudio = this.supercubNegative;
         }
-        else if (startGame.Instance.jockeyName == "cryon") {
+        else if ((jName == "cryon" || jName == "Crayon" || jName == "crayon") && this.cryonPositive.length > 0) {
             this.positiveAudio = this.cryonPositive;
             this.negativeAudio = this.cryonNegative;
         }
-        else if (startGame.Instance.jockeyName == "stallion") {
+        else if (jName == "stallion" && this.stallionPositive.length > 0) {
             this.positiveAudio = this.stallionPositive;
             this.negativeAudio = this.stallionNegative;
         }
@@ -332,14 +312,12 @@ export default class NewClass extends cc.Component {
     }
 
     GenerateOptions() {
-        //console.log("Total Options : ", this.TotalOptions)
         for (let i = 0; i < this.TotalOptions; i++) {
             let option = cc.instantiate(this.node.getChildByName("template"));
             option.name = (i + 1).toString();
             option.setParent(this.node.getChildByName("Option"));
             option.setPosition(cc.v2(0, 0));
             option.opacity = 0;
-            //console.log("isOptionBG--" + this.isOptionBG);
             if (this.isOptionBG) {
                 option.getChildByName("bg").active = true;
             }
@@ -349,7 +327,6 @@ export default class NewClass extends cc.Component {
             this.isDone[i] = false;
         }
         this.node.getChildByName("template").destroy();
-        //console.log("isDone : ", this.isDone);
     }
 
     callQuestionBar() {
@@ -369,14 +346,10 @@ export default class NewClass extends cc.Component {
         }
         else if (type == "grid") {
             this.arrangeGridChildren();
-            //this.reverseOptionsLayout();
         }
     }
 
-
-
     callThirdObjectIn() {
-        //console.log("thirdObjectAppear--" + startGame.Instance.thirdObjectType);
         if (startGame.Instance.templateType == "TapToCollect") {
             this.node.getChildByName("QuestionBox").setPosition(cc.v2(-300, -200));
             this.node.getChildByName("QuestionBox1").setPosition(cc.v2(-300, -200));
@@ -393,18 +366,44 @@ export default class NewClass extends cc.Component {
         }
         else if (startGame.Instance.templateType == "ObjectsTweenIn") {
             this.optionsNode.y = this.optionsNode.y + 100;
-            this.node.getChildByName("QuestionBox").setPosition(cc.v2(1500, -250));
-            this.node.getChildByName("QuestionBox").scale = 1;
+            let qBox = this.node.getChildByName("QuestionBox");
+            let thirdObj = qBox.getChildByName("ThirdObject");
+            qBox.setPosition(cc.v2(1500, -250));
+            qBox.scale = 1;
+
+            let qBoxText = qBox.getChildByName("text");
+            if (!qBoxText) {
+                qBoxText = new cc.Node("text");
+                qBoxText.setParent(qBox);
+                let lbl = qBoxText.addComponent(cc.Label);
+                lbl.fontSize = 60;
+                lbl.lineHeight = 65;
+                lbl.horizontalAlign = cc.Label.HorizontalAlign.CENTER;
+                lbl.verticalAlign = cc.Label.VerticalAlign.CENTER;
+                if (this.jaipuria_font) {
+                    lbl.font = this.jaipuria_font;
+                }
+            }
+
+            qBoxText.active = true;
+            qBoxText.opacity = 255;
+            qBoxText.color = cc.Color.WHITE;
+            qBoxText.zIndex = 10;
+            if (thirdObj) {
+                qBoxText.setPosition(thirdObj.getPosition());
+            }
+            let currentQ: any = startGame.Instance.questions[globalVariables.Instance.currentLevel - 1];
+            qBoxText.getComponent(cc.Label).string = currentQ.questionImageText || "ch";
+
             this.scheduleOnce(() => {
                 this.scheduleOnce(() => {
-                    cc.tween(this.node.getChildByName("QuestionBox"))
+                    cc.tween(qBox)
                         .to(0.5, { x: 0 }, { easing: "sineInOut" }).start();
                     this.callOptionOutFromObject();
                 }, 1);
             }, 1);
         }
     }
-
     OnVOButton(_event: cc.Event) {
         cc.audioEngine.stopAllEffects();
         cc.audioEngine.playEffect(this.questionSound[0], false);
@@ -412,7 +411,6 @@ export default class NewClass extends cc.Component {
         this.scheduleOnce(() => {
             _event.target.getComponent(cc.Button).interactable = true;
             _event.target.scale = 1;
-            this.setupTVFocus("Option");
         }, this.questionSound[0].duration)
     }
 
@@ -436,7 +434,6 @@ export default class NewClass extends cc.Component {
                 else {
                     objScale = 0.7;
                 }
-                //console.log("isOptionBg");
                 if (!this.isOptionBG) {
                     this.node.getChildByName("Option").children.forEach((element) => {
                         element.getChildByName("img").scale = 1.4;
@@ -452,21 +449,11 @@ export default class NewClass extends cc.Component {
             }, delay);
             delay += 0.5;
         }
-
-        // this.scheduleOnce(() => {
-        //     console.log("ABCD.............", this.node.getChildByName("Option").children[0].scale, this.node.getChildByName("Option").children[0].getChildByName("bg").scale, this.node.getChildByName("Option").children[0].getChildByName("img").scale)
-        // }, 3);
-
     }
 
     callOptionOutFromObject() {
-        // console.log("callOptionOutFromObject--", this.positionArray);
-        // for (let i = 0; i < this.node.getChildByName("Option").children.length; i++) {
-        //     console.log("name of: " + i + " th children is: " + this.node.getChildByName("Option").children[i].name);
-        // }
         let delay: number = 0.5;
         for (let i = 1; i <= this.node.getChildByName("Option").children.length; i++) {
-            // console.log("New i", i, this.positionArray.length);
             this.node.getChildByName("Option").children[i - 1].scale = 0;
             this.node.getChildByName("Option").children[i - 1].opacity = 255;
             this.node.getChildByName("Option").children[i - 1].setPosition(0 - 100, this.node.getChildByName("QuestionBox").getPosition().y - 100);
@@ -496,7 +483,9 @@ export default class NewClass extends cc.Component {
     }
 
     PlayQuestionAudio() {
-        this.currentJcokey.active = true;
+        if (this.currentJcokey) {
+            this.currentJcokey.active = true;
+        }
         if (startGame.Instance.jockeyName != "tlc" && startGame.Instance.jockeyName != "supercub") {
             if (startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].shouldPlayQuestionAudio) {
                 cc.audioEngine.playEffect(this.questionSound[0], false);
@@ -509,10 +498,6 @@ export default class NewClass extends cc.Component {
                 hand.getComponent(cc.Animation).play();
             }
             this.canTouch = true;
-            this.setupTVFocus("Option");
-            if (TVInputManager.Instance) {
-                TVInputManager.Instance.setCanSelect(this.canTouch)
-            }
         }
     }
 
@@ -521,8 +506,8 @@ export default class NewClass extends cc.Component {
             return;
         }
         this.canTouch = false;
-        TVInputManager.Instance.setCanSelect(this.canTouch)
         if (this.isDone[parseInt(_event.target.name) - 1]) {
+            this.canTouch = true;
             return;
         }
         if (!this.isFirstClick) {
@@ -557,17 +542,17 @@ export default class NewClass extends cc.Component {
     callNextLevel() {
         console.log("levelComplete--" + globalVariables.Instance.currentLevel);
         this.callStarsEared();
+        let delayTime = (this.positiveAudio && this.positiveAudio[0]) ? Math.max(0.1, this.positiveAudio[0].duration - 0.5) : 0.5;
         if (globalVariables.Instance.currentLevel == this.maxLevel) {
             this.scheduleOnce(() => {
                 cc.director.loadScene("endScreen");
-            }, this.positiveAudio[0].duration - 0.5)
+            }, delayTime);
         }
         else {
             this.scheduleOnce(() => {
                 globalVariables.Instance.currentLevel++;
-                // cc.director.loadScene(globalVariables.Instance.currentLevel.toString());
                 cc.director.loadScene("1");
-            }, this.positiveAudio[0].duration - 0.5)
+            }, delayTime);
         }
     }
 
@@ -588,10 +573,8 @@ export default class NewClass extends cc.Component {
 
     callPositiveRection(_node: cc.Node) {
         _node.getChildByName("bg").getComponent(cc.Sprite).spriteFrame = this.extraImg;
-        //console.log("correctAudio--" + this.correctAudio.name);
         this.node.getChildByName("questionPanel").getChildByName("text").getComponent(cc.Label).string = this.answerString[globalVariables.Instance.currentLevel - 1]
         cc.audioEngine.playEffect(this.correctAudio[parseInt(_node.name) - 1], false);
-        // cc.tween(_node).to(0.5, { scale: 1.5, x: 0, y: 0 }, { easing: "sineInOut" }).start();
         cc.tween(_node).to(0.5, { width: 400, height: 400 }, { easing: "sineInOut" }).start();
         cc.tween(_node.children[0]).to(0.5, { width: 320, height: 320 }, { easing: "sineInOut" }).start();
         cc.tween(_node.children[0]).to(0.5, { scale: 1 }, { easing: "sineInOut" }).start();
@@ -644,7 +627,6 @@ export default class NewClass extends cc.Component {
                                     ProgressBar.Instance.ProgressFill(globalVariables.Instance.currentLevel);
                                     this.scheduleOnce(() => {
                                         cc.tween(this.node.getChildByName("questionPanel")).to(1, { y: 1500 }, { easing: 'sineInOut' }).start();
-                                        // console.log("correctAnswerCount--" + this.correctAnswerCount, this.totalAnswers);
                                         this.callJockey();
                                     }, 1);
                                 }, 1.5);
@@ -665,7 +647,6 @@ export default class NewClass extends cc.Component {
                     cc.audioEngine.playEffect(this.positiveSound[0], false);
                     this.scheduleOnce(() => {
                         let imgScale: number = _node.getChildByName("img").scale / 2;
-                        //console.log("Scale : ", imgScale);
                         let imgName: string = _node.getChildByName("img").name + this.correctAnswerCount + 1;
                         _node.getChildByName("img").name = imgName;
                         _node.getChildByName(imgName).setParentWithSamePos(this.node.getChildByName("QuestionBox1"));
@@ -673,8 +654,6 @@ export default class NewClass extends cc.Component {
                         let thirdBox: cc.Node = this.node.getChildByName("QuestionBox1").getChildByName("ThirdObject");
                         let xRandom: number = this.getRandomNumber(-thirdBox.width / 4, thirdBox.width / 4);
                         this.node.getChildByName("QuestionBox1").getChildByName(imgName).scale = imgScale;
-                        //cc.tween(this.node.getChildByName("QuestionBox1").getChildByName(imgName)).bezierTo(1, cc.v2(pos.x / 2, pos.y + 200), cc.v2(pos.x / 4, pos.y), cc.v2(xRandom, thirdBox.height / 2 - 50)).start();
-                        //cc.tween(this.node.getChildByName("QuestionBox1").getChildByName(imgName)).delay(0.5).to(0.7, { scale: 0 }, { easing: "sineInOut" }).start();
                         cc.tween(this.node.getChildByName("QuestionBox1").getChildByName(imgName)).bezierTo(1, cc.v2(pos.x / 2, pos.y + 200), cc.v2(xRandom / 2, pos.y + 200), cc.v2(xRandom, thirdBox.height / 2 - 50)).start();
                         cc.tween(this.node.getChildByName("QuestionBox1").getChildByName(imgName)).delay(0.5).to(0.7, { scale: imgScale * 0.5 }, { easing: "sineInOut" }).start();
 
@@ -687,7 +666,6 @@ export default class NewClass extends cc.Component {
                                     ProgressBar.Instance.ProgressFill(globalVariables.Instance.currentLevel);
                                     this.scheduleOnce(() => {
                                         cc.tween(this.node.getChildByName("questionPanel")).to(1, { y: 1500 }, { easing: 'sineInOut' }).start();
-                                        // console.log("correctAnswerCount--" + this.correctAnswerCount, this.totalAnswers);
                                         this.callJockey();
                                     }, 1);
                                 }, 1.5);
@@ -698,7 +676,6 @@ export default class NewClass extends cc.Component {
                 break;
             case "ObjectsTweenIn":
                 this.node.getChildByName("questionPanel").getChildByName("sound").getComponent(cc.Button).interactable = false;
-                //console.log("answer arrray index : ", this.answerArray.indexOf(_node.name));
                 this.node.getChildByName("questionPanel").getChildByName("text").getComponent(cc.Label).string = this.answerString[globalVariables.Instance.currentLevel - 1]
                 cc.audioEngine.playEffect(this.correctAudio[voIndex], false);
                 _node.getChildByName("img").color = cc.Color.GRAY;
@@ -726,7 +703,6 @@ export default class NewClass extends cc.Component {
                                     ProgressBar.Instance.ProgressFill(globalVariables.Instance.currentLevel);
                                     this.scheduleOnce(() => {
                                         cc.tween(this.node.getChildByName("questionPanel")).to(1, { y: 1500 }, { easing: 'sineInOut' }).start();
-                                        // console.log("correctAnswerCount--" + this.correctAnswerCount, this.totalAnswers);
                                         this.callJockey();
                                     }, 1);
                                 }, 1.5);
@@ -740,97 +716,119 @@ export default class NewClass extends cc.Component {
         }
     }
 
-
     callJockey() {
+        let jName = startGame.Instance.jockeyName;
         let anim: string[] = [];
-        if (startGame.Instance.jockeyName == "Podar") {
+        if (jName == "Podar") {
             anim = ["possitive", "possitive2", "possitive3", "possitive4", "possitive5", "possitive6"];
         }
-        else if (startGame.Instance.jockeyName == "Puzzle") {
-            anim = ["positive_1", "positive_2", "positive_3", "positive_4", "positive_5", "positive_6", "positive_7", "positive_8", "positive_9", "positive_10"];
+        else if (jName == "Puzzle") {
+            anim = ["positive_1", "positive_2", "positive_3", "positive_4", "positive_5", "positive_6", "positive_7", "positive_8", "positive_9"];
         }
-        else if (startGame.Instance.jockeyName == "tlc") {
+        else if (jName == "tlc") {
             anim = ["positive_1", "positive_2", "positive_3", "positive_4", "positive_5", "positive_6"];
         }
-        else if (startGame.Instance.jockeyName == "supercub") {
+        else if (jName == "supercub") {
             anim = ["positive_1", "positive_2", "positive_3", "positive_4", "positive_5"];
         }
-        else if (startGame.Instance.jockeyName == "bag") {
+        else if (jName == "bag") {
             anim = ["positive_1", "positive_2", "positive_3", "positive_4", "positive_5"];
         }
-        else if (startGame.Instance.jockeyName == "cryon") {
+        else if (jName == "cryon" || jName == "Crayon" || jName == "crayon") {
             anim = ["positive_1", "positive_2", "positive_3", "positive_4", "positive_5"];
         }
-        else if (startGame.Instance.jockeyName == "Singham") {
+        else if (jName == "Singham") {
             anim = ["dance", "thumbs_up"];
         }
-        else if (startGame.Instance.jockeyName == "Mighty_Raju") {
+        else if (jName == "Mighty_Raju") {
             anim = ["celebration", "well_done"];
         }
-        else if (startGame.Instance.jockeyName == "stallion") {
+        else if (jName == "stallion") {
             anim = ["positive_1", "positive_2", "positive_3", "positive_4"];
         }
-        // console.log("anim length = ", anim.length);
-        let currentClipNum: number = this.getRandomNumber(0, anim.length - 1);
-        // console.log("currentClipNum = ", currentClipNum);
+        else {
+            anim = ["positive_1", "positive_2", "positive_3", "positive_4", "positive_5"];
+        }
+
+        if (!this.currentJcokey) {
+            this.callNextLevel();
+            return;
+        }
+
+        this.currentJcokey.active = true;
+        let maxClipIndex = this.positiveAudio.length > 0 ? Math.min(anim.length, this.positiveAudio.length) - 1 : anim.length - 1;
+        let currentClipNum: number = this.getRandomNumber(0, Math.max(0, maxClipIndex));
         let pos: number[] = [-1200, 1200];
         let jockeytween: number[] = [-350, 350];
-        //console.log("characterAppear--Podar_Jumbo");
-        if (globalVariables.Instance.currentLevel % 2 == 0 && startGame.Instance.jockeyName == "stallion") {
+
+        let skeleton = this.currentJcokey.getComponent(sp.Skeleton);
+
+        if (globalVariables.Instance.currentLevel % 2 == 0 && jName == "stallion") {
             this.currentJcokey.scaleX = -0.65;
         }
-        else if (startGame.Instance.jockeyName == "stallion") {
+        else if (jName == "stallion") {
             this.currentJcokey.scaleX = 0.65;
-            this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, anim[currentClipNum], false);
+            if (skeleton) skeleton.setAnimation(0, anim[currentClipNum], false);
         }
-        else if (startGame.Instance.jockeyName != "tlc" && startGame.Instance.jockeyName != "supercub") {
-            if (startGame.Instance.jockeyName == "Podar") {
-                this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, "idel", true);
-            }
-            else {
-                this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, "idle", true);
+        else if (jName != "tlc" && jName != "supercub") {
+            if (skeleton) {
+                if (jName == "Podar") {
+                    skeleton.setAnimation(0, "idel", true);
+                }
+                else {
+                    skeleton.setAnimation(0, "idle", true);
+                }
             }
         }
-        if (startGame.Instance.jockeyName != "tlc" && startGame.Instance.jockeyName != "supercub") {
+
+        if (jName != "tlc" && jName != "supercub") {
             this.currentJcokey.setPosition(pos[globalVariables.Instance.currentLevel % 2], -350);
             cc.tween(this.currentJcokey).to(0.5, { x: jockeytween[globalVariables.Instance.currentLevel % 2] }, { easing: "quartInOut" }).start();
             this.scheduleOnce(() => {
-                this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, anim[currentClipNum], false);
-                cc.audioEngine.playEffect(this.positiveAudio[currentClipNum], false);
+                if (skeleton) skeleton.setAnimation(0, anim[currentClipNum], false);
+                let clip = this.positiveAudio[currentClipNum];
+                let duration = clip ? clip.duration : 1.5;
+                if (clip) {
+                    cc.audioEngine.playEffect(clip, false);
+                }
                 this.scheduleOnce(() => {
                     cc.tween(this.currentJcokey).to(0.5, { x: pos[globalVariables.Instance.currentLevel % 2] }, { easing: "quartInOut" }).start();
-                    if (startGame.Instance.jockeyName != "stallion") {
-                        if (startGame.Instance.jockeyName == "Podar") {
-                            this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, "idel", true);
+                    if (jName != "stallion" && skeleton) {
+                        if (jName == "Podar") {
+                            skeleton.setAnimation(0, "idel", true);
                         }
                         else {
-                            this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, "idle", true);
+                            skeleton.setAnimation(0, "idle", true);
                         }
                     }
-                    //console.log("characterDisappear--Podar_Jumbo");
                     this.callNextLevel();
-                }, this.positiveAudio[currentClipNum].duration);
+                }, duration);
             }, 0.5);
         }
-        else if (startGame.Instance.jockeyName == "tlc") {
-            this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, anim[currentClipNum], false);
-            cc.audioEngine.playEffect(this.positiveAudio[currentClipNum], false);
+        else if (jName == "tlc") {
+            if (skeleton) skeleton.setAnimation(0, anim[currentClipNum], false);
+            let clip = this.positiveAudio[currentClipNum];
+            let duration = clip ? clip.duration : 1.5;
+            if (clip) cc.audioEngine.playEffect(clip, false);
             this.scheduleOnce(() => {
-                //bird flying out sound
-                this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, "intro_out", false);
+                if (skeleton) skeleton.setAnimation(0, "intro_out", false);
                 cc.audioEngine.playEffect(this.tlc_birdFlying, false);
+                let outDur = (skeleton && skeleton.findAnimation("intro_out")) ? skeleton.findAnimation("intro_out").duration : 0.5;
                 this.scheduleOnce(() => {
                     this.currentJcokey.active = false;
                     this.callNextLevel();
-                }, this.currentJcokey.getComponent(sp.Skeleton).findAnimation("intro_out").duration);
-            }, this.positiveAudio[currentClipNum].duration);
+                }, outDur);
+            }, duration);
         }
-        else if (startGame.Instance.jockeyName == "supercub") {
+        else if (jName == "supercub") {
             if (anim[currentClipNum] == "positive_1" || anim[currentClipNum] == "positive_2") {
-                this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, anim[currentClipNum] + "_start", false);
+                if (skeleton) skeleton.setAnimation(0, anim[currentClipNum] + "_start", false);
+                let startDur = (skeleton && skeleton.findAnimation(anim[currentClipNum] + "_start")) ? skeleton.findAnimation(anim[currentClipNum] + "_start").duration : 0.5;
                 this.scheduleOnce(() => {
-                    this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, anim[currentClipNum] + "_loop", true);
-                    cc.audioEngine.playEffect(this.positiveAudio[currentClipNum], false);
+                    if (skeleton) skeleton.setAnimation(0, anim[currentClipNum] + "_loop", true);
+                    let clip = this.positiveAudio[currentClipNum];
+                    let duration = clip ? clip.duration : 1.5;
+                    if (clip) cc.audioEngine.playEffect(clip, false);
                     this.scheduleOnce(() => {
                         if (anim[currentClipNum] == "positive_1") {
                             cc.audioEngine.playEffect(this.supercub_Pos1, false);
@@ -838,31 +836,29 @@ export default class NewClass extends cc.Component {
                         else if (anim[currentClipNum] == "positive_2") {
                             cc.audioEngine.playEffect(this.supercub_Pos2, false);
                         }
-                        this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, anim[currentClipNum] + "_end", false);
+                        if (skeleton) skeleton.setAnimation(0, anim[currentClipNum] + "_end", false);
+                        let endDur = (skeleton && skeleton.findAnimation(anim[currentClipNum] + "_end")) ? skeleton.findAnimation(anim[currentClipNum] + "_end").duration : 0.5;
                         this.scheduleOnce(() => {
-                            this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, "run", false);
+                            if (skeleton) skeleton.setAnimation(0, "run", false);
                             cc.tween(this.currentJcokey).to(2, { x: -1000 }).start();
-                            //console.log("characterDisappear--Podar_Jumbo");
                             this.callNextLevel();
-                        }, this.currentJcokey.getComponent(sp.Skeleton).findAnimation(anim[currentClipNum] + "_end").duration)
-                    }, this.positiveAudio[currentClipNum].duration);
-
-                }, this.currentJcokey.getComponent(sp.Skeleton).findAnimation(anim[currentClipNum] + "_start").duration);
+                        }, endDur);
+                    }, duration);
+                }, startDur);
             }
             else {
-                this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, anim[currentClipNum], false);
-                cc.audioEngine.playEffect(this.positiveAudio[currentClipNum], false);
+                if (skeleton) skeleton.setAnimation(0, anim[currentClipNum], false);
+                let clip = this.positiveAudio[currentClipNum];
+                let duration = clip ? clip.duration : 1.5;
+                if (clip) cc.audioEngine.playEffect(clip, false);
                 this.scheduleOnce(() => {
-                    this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, "run", false);
+                    if (skeleton) skeleton.setAnimation(0, "run", false);
                     cc.tween(this.currentJcokey).to(2, { x: -1000 }).start();
-                    //console.log("characterDisappear--Podar_Jumbo");
                     this.callNextLevel();
-                }, this.positiveAudio[currentClipNum].duration);
+                }, duration);
             }
-
         }
     }
-
 
     callNegativeRection(_node: cc.Node, _event) {
         cc.audioEngine.playEffect(this.negativeSound[0], false);
@@ -870,60 +866,99 @@ export default class NewClass extends cc.Component {
             this.wrongAnswerCount = 1;
         }
         this.scheduleOnce(() => {
+            let jName = startGame.Instance.jockeyName;
             let anim: string[] = [];
-            if (startGame.Instance.jockeyName == "Podar") {
+            if (jName == "Podar") {
                 anim = ["negetive", "negetive2", "negetive3", "negetive4", "negetive5", "negetive6"];
             }
-            else if (startGame.Instance.jockeyName == "Puzzle") {
-                anim = ["negative_1", "negative_2", "negative_3", "negative_4", "negative_5", "negative_6", "negative_7"];
+            else if (jName == "Puzzle") {
+                anim = ["negative_1", "negative_2", "negative_3", "negative_4", "negative_5"];
             }
-            else if (startGame.Instance.jockeyName == "tlc") {
+            else if (jName == "tlc") {
                 anim = ["negative_1", "negative_2", "negative_3"];
             }
-            else if (startGame.Instance.jockeyName == "supercub") {
+            else if (jName == "supercub") {
                 anim = ["negative_1", "negative_2", "negative_3", "negative_4"];
             }
-            else if (startGame.Instance.jockeyName == "bag") {
+            else if (jName == "bag") {
                 anim = ["negative_1", "negative_2", "negative_3"];
             }
-            else if (startGame.Instance.jockeyName == "cryon") {
+            else if (jName == "cryon" || jName == "Crayon" || jName == "crayon") {
                 anim = ["negative_1", "negative_2", "negative_3", "negative_4"];
             }
-            else if (startGame.Instance.jockeyName == "Singham") {
+            else if (jName == "Singham") {
                 anim = ["no"];
             }
-            else if (startGame.Instance.jockeyName == "Mighty_Raju") {
+            else if (jName == "Mighty_Raju") {
                 anim = ["try_again"];
             }
-            else if (startGame.Instance.jockeyName == "stallion") {
+            else if (jName == "stallion") {
                 anim = ["negative_1", "negative_2"];
             }
+            else {
+                anim = ["negative_1", "negative_2", "negative_3", "negative_4"];
+            }
 
-            let currentClipNum: number = this.getRandomNumber(0, anim.length - 1);
-            //console.log("characterAppear--Podar_Jumbo");
-            if (startGame.Instance.jockeyName == "stallion") {
+            if (!this.currentJcokey) {
+                this.canTouch = true;
+                return;
+            }
+
+            let maxClipIndex = this.negativeAudio.length > 0 ? Math.min(anim.length, this.negativeAudio.length) - 1 : anim.length - 1;
+            let currentClipNum: number = this.getRandomNumber(0, Math.max(0, maxClipIndex));
+            this.currentJcokey.active = true;
+            let skeleton = this.currentJcokey.getComponent(sp.Skeleton);
+
+            if (jName == "stallion") {
                 this.currentJcokey.scaleX = 0.65;
-                this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, anim[currentClipNum], false);
+                if (skeleton) skeleton.setAnimation(0, anim[currentClipNum], false);
             }
-            else if (startGame.Instance.jockeyName != "tlc" && startGame.Instance.jockeyName != "supercub") {
-                this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, "idle", true);
+            else if (jName != "tlc" && jName != "supercub") {
+                if (skeleton) {
+                    if (jName == "Podar") {
+                        skeleton.setAnimation(0, "idel", true);
+                    }
+                    else {
+                        skeleton.setAnimation(0, "idle", true);
+                    }
+                }
             }
-            if (startGame.Instance.jockeyName != "tlc" && startGame.Instance.jockeyName != "supercub") {
+
+            if (jName != "tlc" && jName != "supercub") {
                 this.currentJcokey.setPosition(1200, -350);
                 cc.tween(this.currentJcokey).to(0.5, { x: 350 }, { easing: "quartInOut" }).start();
                 this.scheduleOnce(() => {
-                    this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, anim[currentClipNum], false);
-                    cc.audioEngine.playEffect(this.negativeAudio[currentClipNum], false);
+                    if (skeleton) skeleton.setAnimation(0, anim[currentClipNum], false);
+                    let clip = this.negativeAudio[currentClipNum];
+                    let duration = clip ? clip.duration : 1.5;
+                    if (clip) {
+                        cc.audioEngine.playEffect(clip, false);
+                    }
                     this.scheduleOnce(() => {
                         cc.tween(this.currentJcokey).to(0.5, { x: 1200 }, { easing: "quartInOut" }).start();
-                        if (startGame.Instance.jockeyName != "stallion") {
-                            this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, "idle", true);
+                        if (jName != "stallion" && skeleton) {
+                            if (jName == "Podar") {
+                                skeleton.setAnimation(0, "idel", true);
+                            }
+                            else {
+                                skeleton.setAnimation(0, "idle", true);
+                            }
                         }
-                        //console.log("characterDisappear--Podar_Jumbo");
                         this.canTouch = true;
-                        TVInputManager.Instance.setCanSelect(this.canTouch)
-                    }, this.negativeAudio[currentClipNum].duration);
+                    }, duration);
                 }, 0.5);
+            }
+            else {
+                if (skeleton) skeleton.setAnimation(0, anim[currentClipNum], false);
+                let clip = this.negativeAudio[currentClipNum];
+                let duration = clip ? clip.duration : 1.5;
+                if (clip) {
+                    cc.audioEngine.playEffect(clip, false);
+                }
+                this.scheduleOnce(() => {
+                    if (skeleton) skeleton.setAnimation(0, "idle", true);
+                    this.canTouch = true;
+                }, duration);
             }
         }, 0.7);
 
@@ -963,6 +998,7 @@ export default class NewClass extends cc.Component {
             callback(spriteFrame);
         });
     }
+
     loadAudioClip(audioName: string, callback: (spriteFrame: cc.AudioClip) => void) {
         cc.loader.loadRes("audios/" + audioName, cc.AudioClip, (err, spriteFrame) => {
             if (err) {
@@ -976,7 +1012,6 @@ export default class NewClass extends cc.Component {
     OptionsLayoutHorizontal() {
         let optionsLayout = this.optionsNode;
         let optionNodes = optionsLayout.children;
-        // console.log("optionNodes--" + optionNodes.length, optionsLayout.width);
 
         const paddingBetweenOptions = 10;
 
@@ -1002,20 +1037,14 @@ export default class NewClass extends cc.Component {
         for (let i = 0; i < optionNodes.length; i++) {
             let option = optionNodes[i];
 
-            // Calculate the scale factor for the option
             let optionScaleFactor = scaleFactor;
             if (optionNodes.length == 2 && startGame.Instance.templateType == "ObjectsTweenIn" && !this.isLastTween) {
                 optionScaleFactor = optionScaleFactor * 0.7;
             }
 
-            // Scale the option
             option.width *= optionScaleFactor;
             option.height *= optionScaleFactor;
 
-
-
-
-            // Calculate position based on anchor and scaled size
             let posX = accumulatedWidth + (option.width * option.anchorX);
             if (!this.isLastTween) {
                 option.x = posX - (optionsLayout.width * optionsLayout.anchorX);
@@ -1025,19 +1054,14 @@ export default class NewClass extends cc.Component {
                 cc.tween(option).to(0.5, { x: optionX }, { easing: "sineInOut" }).start();
             }
 
-
-
-
             accumulatedWidth += option.width + paddingBetweenOptions;
             this.positionArray.push(option.getPosition());
 
-            // Scale and position children nodes proportionally
             for (let subChild of option.children) {
                 subChild.x *= optionScaleFactor;
                 subChild.y *= optionScaleFactor;
                 subChild.width *= optionScaleFactor;
                 subChild.height *= optionScaleFactor;
-                //console.log("subChild--", subChild.name);
             }
         }
 
@@ -1074,8 +1098,6 @@ export default class NewClass extends cc.Component {
                 cc.tween(optionNodes[0]).to(0.5, { x: 0 }, { easing: "sineInOut" }).start();
             }
         }
-
-        // console.log("positionArray--", this.positionArray);
     }
 
     OptionsLayoutVertical() {
@@ -1087,7 +1109,6 @@ export default class NewClass extends cc.Component {
         let totalHeight = 0;
         let maxWidth = 0;
 
-        // Calculate the total height and the maximum width of the options
         for (let i = 0; i < optionNodes.length; i++) {
             let option = optionNodes[i];
             let optionWidth = option.width;
@@ -1105,25 +1126,19 @@ export default class NewClass extends cc.Component {
 
         let accumulatedHeight = 0;
 
-        // Position each option node vertically
         for (let i = 0; i < optionNodes.length; i++) {
             let option = optionNodes[i];
-
-            // Calculate the scale factor for the option
             let optionScaleFactor = scaleFactor;
 
-            // Scale the option
             option.width *= optionScaleFactor;
             option.height *= optionScaleFactor;
 
-            // Calculate position based on anchor and scaled size
             let posY = accumulatedHeight + (option.height * option.anchorY);
             option.y = posY - (optionsLayout.height * optionsLayout.anchorY);
             this.positionArray.push(option.getPosition());
 
             accumulatedHeight += option.height + paddingBetweenOptions;
 
-            // Scale and position children nodes proportionally
             for (let subChild of option.children) {
                 subChild.x *= optionScaleFactor;
                 subChild.y *= optionScaleFactor;
@@ -1147,7 +1162,7 @@ export default class NewClass extends cc.Component {
 
         let rowHeight = 0;
         if (children.length > 0) {
-            rowHeight = children[0].height + spacing; // Assuming all children have the same height
+            rowHeight = children[0].height + spacing;
         }
 
         let startY = (totalRows - 1) * rowHeight / 2;
@@ -1157,7 +1172,6 @@ export default class NewClass extends cc.Component {
             let row = Math.floor(i / maxColumns);
 
             let totalWidth = 0;
-            // Calculate the total width of the current row
             for (let j = 0; j < maxColumns && (row * maxColumns + j) < children.length; j++) {
                 totalWidth += children[row * maxColumns + j].width;
             }
@@ -1179,7 +1193,6 @@ export default class NewClass extends cc.Component {
     }
 
     OptionsLayoutGrid() {
-        //console.log("OptionsLayoutGrid");
         let numCols: number;
         let numRows: number;
         if (this.TotalOptions == 2) {
@@ -1196,11 +1209,10 @@ export default class NewClass extends cc.Component {
         }
 
         let paddingBetweenOptions = 120;
-
         let optionNodes = this.optionsNode;
 
-        const optionWidth = 150; // Width of each option
-        const optionHeight = 150; // Height of each option
+        const optionWidth = 150;
+        const optionHeight = 150;
 
         const gridWidth = optionWidth * numCols + paddingBetweenOptions * (numCols - 1);
         const gridHeight = optionHeight * numRows + paddingBetweenOptions * (numRows - 1);
@@ -1210,12 +1222,9 @@ export default class NewClass extends cc.Component {
 
         for (let i = 0; i < optionNodes.children.length; i++) {
             let option = this.optionsNode.children[i];
-            //console.log(i, optionNodes.children.length);
-            // Calculate position based on grid layout
             let posX = currentCol * (optionWidth + paddingBetweenOptions);
             let posY = currentRow * (optionHeight + paddingBetweenOptions);
 
-            // Update position of the option
             if (this.TotalOptions == 2) {
                 option.setPosition(cc.v2(posX + 50, posY));
             }
@@ -1225,7 +1234,6 @@ export default class NewClass extends cc.Component {
             else if (this.TotalOptions == 4) {
                 option.setPosition(cc.v2(posX + 50, posY - 180));
             }
-
 
             this.positionArray.push(option.getPosition());
 
@@ -1239,26 +1247,20 @@ export default class NewClass extends cc.Component {
             }
         }
 
-        // Set the size of the options container to fit the grid
         this.optionsNode.width = gridWidth;
         this.optionsNode.height = gridHeight;
-
-
     }
 
     reverseOptionsLayout() {
         let optionsLayout = this.optionsNode;
         let optionNodes = optionsLayout.children;
 
-        // Create an array to hold the new positions
         let newPositions = [];
 
-        // Calculate new positions in reverse order
         for (let i = optionNodes.length - 1; i >= 0; i--) {
             newPositions.push(optionNodes[i].y);
         }
 
-        // Update the positions of the options
         for (let i = 0; i < optionNodes.length; i++) {
             optionNodes[i].y = newPositions[i];
         }
@@ -1267,6 +1269,4 @@ export default class NewClass extends cc.Component {
     update() {
 
     }
-
-
 }
