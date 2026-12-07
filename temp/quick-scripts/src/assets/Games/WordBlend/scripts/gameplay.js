@@ -509,6 +509,7 @@ var NewClass = /** @class */ (function (_super) {
                 //cc.audioEngine.playEffect(this.puzzleQuestionVo, false);
             }
             cc.audioEngine.playEffect(_this.hint, false);
+            cc.audioEngine.playEffect(_this.hintSfx, false);
             _this.options.children.forEach(function (_child) {
                 if (_child.angle % 360 != 0) {
                     cc.tween(_child)
@@ -1462,6 +1463,9 @@ var NewClass = /** @class */ (function (_super) {
     __decorate([
         property(cc.Node)
     ], NewClass.prototype, "myOptions", void 0);
+    __decorate([
+        property(cc.AudioClip)
+    ], NewClass.prototype, "hintSfx", void 0);
     __decorate([
         property(cc.AudioClip)
     ], NewClass.prototype, "correctAction", void 0);

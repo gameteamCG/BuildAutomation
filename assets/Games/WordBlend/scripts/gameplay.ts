@@ -22,6 +22,9 @@ export default class NewClass extends cc.Component {
   @property(cc.Node)
   myOptions: cc.Node = null;
 
+  @property(cc.AudioClip)
+  private hintSfx: cc.AudioClip;
+
   correctAnswer: string = "1";
 
   @property(cc.AudioClip)
@@ -202,7 +205,7 @@ export default class NewClass extends cc.Component {
           }
         }
       },
-      this,
+      this
     );
 
     this.scheduleOnce(() => {
@@ -228,7 +231,7 @@ export default class NewClass extends cc.Component {
         );
       });
     let nodes = [...optionButtons, backBtn, soundBtn, musicBtn].filter(
-      (n) => !!n,
+      (n) => !!n
     );
 
     if (cc.director.getScene().name == "1") {
@@ -251,7 +254,7 @@ export default class NewClass extends cc.Component {
       return node.active && node.opacity > 0 && (!btn || btn.interactable);
     });
     let nodes = [...optionButtons, backBtn, soundBtn, musicBtn].filter(
-      (n) => !!n,
+      (n) => !!n
     );
 
     if (cc.director.getScene().name == "1") {
@@ -275,7 +278,7 @@ export default class NewClass extends cc.Component {
             return;
           }
           this.puzzleQuestionVo = audioClip;
-        },
+        }
       );
 
       if (
@@ -292,7 +295,7 @@ export default class NewClass extends cc.Component {
             }
             const spriteFrame = new cc.SpriteFrame(texture);
             // this.node.getChildByName("frame").getComponent(cc.Sprite).spriteFrame = spriteFrame;
-          },
+          }
         );
       }
 
@@ -316,7 +319,7 @@ export default class NewClass extends cc.Component {
               .getChildByName("frame")
               .getChildByName((i + 1).toString())
               .getComponent(cc.Sprite).spriteFrame = spriteFrame;
-          },
+          }
         );
       }
 
@@ -329,7 +332,7 @@ export default class NewClass extends cc.Component {
             return;
           }
           this.puzzleVoIteration = audioClip;
-        },
+        }
       );
 
       cc.loader.load(
@@ -341,7 +344,7 @@ export default class NewClass extends cc.Component {
             return;
           }
           this.wordVoQuestion = audioClip;
-        },
+        }
       );
 
       if (
@@ -376,7 +379,7 @@ export default class NewClass extends cc.Component {
               }
               // console.log("currWordSeq--" + this.currWordSeq);
             }
-          },
+          }
         );
       }
       for (
@@ -410,7 +413,7 @@ export default class NewClass extends cc.Component {
                   .getChildByName("img")
                   .getComponent(cc.Sprite).spriteFrame = spriteFrame;
               }
-            },
+            }
           );
         } else {
           if (this.interactionType == "1") {
@@ -441,7 +444,7 @@ export default class NewClass extends cc.Component {
             return;
           }
           this.wordVoIteration = audioClip;
-        },
+        }
       );
     } else {
       this.loadAudioClip(
@@ -449,7 +452,7 @@ export default class NewClass extends cc.Component {
           .questionAudioName,
         (AudioClip) => {
           this.puzzleQuestionVo = AudioClip;
-        },
+        }
       );
       if (
         startGame.Instance.questions[startGame.Instance.currentLevel - 1]
@@ -460,7 +463,7 @@ export default class NewClass extends cc.Component {
             .commonPuzzleImageName,
           (spriteFrame) => {
             // this.node.getChildByName("frame").getComponent(cc.Sprite).spriteFrame = spriteFrame;
-          },
+          }
         );
       }
       for (
@@ -478,7 +481,7 @@ export default class NewClass extends cc.Component {
               .getChildByName("frame")
               .getChildByName((i + 1).toString())
               .getComponent(cc.Sprite).spriteFrame = spriteFrame;
-          },
+          }
         );
       }
       this.loadAudioClip(
@@ -486,14 +489,14 @@ export default class NewClass extends cc.Component {
           .correctAudioName,
         (AudioClip) => {
           this.puzzleVoIteration = AudioClip;
-        },
+        }
       );
       this.loadAudioClip(
         startGame.Instance.questions[startGame.Instance.currentLevel - 1]
           .questionAudioName2,
         (AudioClip) => {
           this.wordVoQuestion = AudioClip;
-        },
+        }
       );
       if (
         startGame.Instance.questions[startGame.Instance.currentLevel - 1]
@@ -522,7 +525,7 @@ export default class NewClass extends cc.Component {
               }
               // console.log("currWordSeq--" + this.currWordSeq);
             }
-          },
+          }
         );
       }
       for (
@@ -551,7 +554,7 @@ export default class NewClass extends cc.Component {
                   .getChildByName("img")
                   .getComponent(cc.Sprite).spriteFrame = spriteFrame;
               }
-            },
+            }
           );
         } else {
           if (this.interactionType == "1") {
@@ -578,11 +581,11 @@ export default class NewClass extends cc.Component {
           .reiterationAudioName,
         (AudioClip) => {
           this.wordVoIteration = AudioClip;
-        },
+        }
       );
     }
     this.currentJockey = startGame.Instance.jockey.getChildByName(
-      startGame.Instance.jockeyName,
+      startGame.Instance.jockeyName
     );
     this.currentJockey.active = true;
   }
@@ -627,6 +630,7 @@ export default class NewClass extends cc.Component {
         //cc.audioEngine.playEffect(this.puzzleQuestionVo, false);
       }
       cc.audioEngine.playEffect(this.hint, false);
+      cc.audioEngine.playEffect(this.hintSfx, false);
       this.options.children.forEach((_child) => {
         if (_child.angle % 360 != 0) {
           cc.tween(_child)
@@ -715,170 +719,170 @@ export default class NewClass extends cc.Component {
     if (this.options.childrenCount == 4) {
       this.options.children[0].setPosition(
         -this.options.children[0].width / 2,
-        this.options.children[0].height / 2,
+        this.options.children[0].height / 2
       );
       this.options.children[1].setPosition(
         this.options.children[1].width / 2,
-        this.options.children[1].height / 2,
+        this.options.children[1].height / 2
       );
       this.options.children[2].setPosition(
         -this.options.children[2].width / 2,
-        -this.options.children[2].height / 2,
+        -this.options.children[2].height / 2
       );
       this.options.children[3].setPosition(
         this.options.children[3].width / 2,
-        -this.options.children[3].height / 2,
+        -this.options.children[3].height / 2
       );
     } else if (this.options.childrenCount == 9) {
       let threshHold: number = 1;
 
       this.options.children[0].setPosition(
         -this.options.children[0].width + threshHold,
-        this.options.children[0].height - threshHold,
+        this.options.children[0].height - threshHold
       );
       this.options.children[1].setPosition(
         0,
-        this.options.children[1].height - threshHold,
+        this.options.children[1].height - threshHold
       );
       this.options.children[2].setPosition(
         this.options.children[2].width - threshHold,
-        this.options.children[2].height - threshHold,
+        this.options.children[2].height - threshHold
       );
 
       this.options.children[3].setPosition(
         -this.options.children[3].width + threshHold,
-        0,
+        0
       );
       this.options.children[4].setPosition(0, 0);
       this.options.children[5].setPosition(
         this.options.children[5].width - threshHold,
-        0,
+        0
       );
 
       this.options.children[6].setPosition(
         -this.options.children[6].width + threshHold,
-        -this.options.children[6].height + threshHold,
+        -this.options.children[6].height + threshHold
       );
       this.options.children[7].setPosition(
         0,
-        -this.options.children[7].height + threshHold,
+        -this.options.children[7].height + threshHold
       );
       this.options.children[8].setPosition(
         this.options.children[8].width - threshHold,
-        -this.options.children[8].height + threshHold,
+        -this.options.children[8].height + threshHold
       );
     } else if (this.options.childrenCount == 6) {
       this.options.children[0].setPosition(
         -this.options.children[0].width + 2,
-        this.options.children[0].height / 2,
+        this.options.children[0].height / 2
       );
       this.options.children[1].setPosition(
         0,
-        this.options.children[1].height / 2,
+        this.options.children[1].height / 2
       );
       this.options.children[2].setPosition(
         this.options.children[2].width - 2,
-        this.options.children[2].height / 2,
+        this.options.children[2].height / 2
       );
       this.options.children[3].setPosition(
         -this.options.children[3].width + 2,
-        -this.options.children[3].height / 2,
+        -this.options.children[3].height / 2
       );
       this.options.children[4].setPosition(
         0,
-        -this.options.children[4].height / 2,
+        -this.options.children[4].height / 2
       );
       this.options.children[5].setPosition(
         this.options.children[3].width - 2,
-        -this.options.children[3].height / 2,
+        -this.options.children[3].height / 2
       );
     } else if (this.options.childrenCount == 16) {
       var threshHold: number = 62.5;
 
       this.options.children[0].setPosition(
         -this.options.children[0].width - threshHold,
-        this.options.children[0].height + threshHold,
+        this.options.children[0].height + threshHold
       );
 
       this.options.children[1].setPosition(
         -this.options.children[1].width / 2,
-        this.options.children[1].height + threshHold,
+        this.options.children[1].height + threshHold
       );
 
       this.options.children[2].setPosition(
         this.options.children[2].width / 2,
-        this.options.children[2].height + threshHold,
+        this.options.children[2].height + threshHold
       );
 
       this.options.children[3].setPosition(
         this.options.children[3].width + threshHold,
-        this.options.children[3].height + threshHold,
+        this.options.children[3].height + threshHold
       );
 
       this.options.children[4].setPosition(
         -this.options.children[4].width - threshHold,
-        this.options.children[4].height / 2,
+        this.options.children[4].height / 2
       );
       this.options.children[5].setPosition(
         -this.options.children[5].width / 2,
-        this.options.children[5].height / 2,
+        this.options.children[5].height / 2
       );
 
       this.options.children[6].setPosition(
         this.options.children[6].width / 2,
-        this.options.children[6].height / 2,
+        this.options.children[6].height / 2
       );
 
       this.options.children[7].setPosition(
         this.options.children[7].width + threshHold,
-        this.options.children[7].height / 2,
+        this.options.children[7].height / 2
       );
 
       this.options.children[8].setPosition(
         -(this.options.children[8].width + threshHold),
-        -this.options.children[8].height / 2,
+        -this.options.children[8].height / 2
       );
 
       this.options.children[9].setPosition(
         -(this.options.children[9].width / 2),
-        -this.options.children[9].height / 2,
+        -this.options.children[9].height / 2
       );
 
       this.options.children[10].setPosition(
         this.options.children[10].width / 2,
-        -this.options.children[10].height / 2,
+        -this.options.children[10].height / 2
       );
 
       this.options.children[11].setPosition(
         this.options.children[11].width + threshHold,
-        -this.options.children[11].height / 2,
+        -this.options.children[11].height / 2
       );
 
       this.options.children[12].setPosition(
         -(this.options.children[12].width + threshHold),
-        -this.options.children[12].height - threshHold,
+        -this.options.children[12].height - threshHold
       );
 
       this.options.children[13].setPosition(
         -(this.options.children[13].width / 2),
-        -this.options.children[13].height - threshHold,
+        -this.options.children[13].height - threshHold
       );
 
       this.options.children[14].setPosition(
         this.options.children[14].width / 2,
-        -this.options.children[14].height - threshHold,
+        -this.options.children[14].height - threshHold
       );
 
       this.options.children[15].setPosition(
         this.options.children[15].width + threshHold,
-        -this.options.children[15].height - threshHold,
+        -this.options.children[15].height - threshHold
       );
     }
     this.scheduleOnce(() => {
       for (let i = 0; i < this.options.childrenCount; i++) {
         let clone = cc.instantiate(this.options.children[i]);
         clone.setParent(
-          this.node.getChildByName("hint").getChildByName("hint"),
+          this.node.getChildByName("hint").getChildByName("hint")
         );
         clone.setPosition(this.options.children[i].getPosition());
       }
@@ -1096,7 +1100,7 @@ export default class NewClass extends cc.Component {
     //console.log("characterAppear--Podar_Jumbo");
     this.currentJockey.setPosition(
       pos[startGame.Instance.currentLevel % 2],
-      this.currentJockey.y,
+      this.currentJockey.y
     );
     if (
       startGame.Instance.currentLevel % 2 == 0 &&
@@ -1121,7 +1125,7 @@ export default class NewClass extends cc.Component {
       .to(
         0.5,
         { x: jockeytween[startGame.Instance.currentLevel % 2] },
-        { easing: "quartInOut" },
+        { easing: "quartInOut" }
       )
       .start();
     this.scheduleOnce(() => {
@@ -1134,7 +1138,7 @@ export default class NewClass extends cc.Component {
           .to(
             0.5,
             { x: pos[startGame.Instance.currentLevel % 2] },
-            { easing: "quartInOut" },
+            { easing: "quartInOut" }
           )
           .start();
         if (startGame.Instance.jockeyName != "stallion") {
@@ -1397,11 +1401,11 @@ export default class NewClass extends cc.Component {
     this.scheduleOnce(() => {
       let pos: cc.Vec2 = cc.v2(
         this.wordsNode.children[0].getPosition().x,
-        this.wordsNode.children[0].getPosition().y - 250,
+        this.wordsNode.children[0].getPosition().y - 250
       );
       let pos2: cc.Vec2 = cc.v2(
         this.wordsNode.children[1].getPosition().x,
-        this.wordsNode.children[1].getPosition().y - 250,
+        this.wordsNode.children[1].getPosition().y - 250
       );
       let handNode = this.node.getChildByName("handClick1");
       handNode.setPosition(pos);
@@ -1502,7 +1506,7 @@ export default class NewClass extends cc.Component {
           collisionWith,
           this.wordCurrentSeleced,
           collisionWith.x,
-          this.wordCurrentSelecedPos.x,
+          this.wordCurrentSelecedPos.x
         );
       }
     }
@@ -1553,7 +1557,7 @@ export default class NewClass extends cc.Component {
 
   loadSpriteFrame(
     imageName: string,
-    callback: (spriteFrame: cc.SpriteFrame) => void,
+    callback: (spriteFrame: cc.SpriteFrame) => void
   ) {
     cc.loader.loadRes(
       "images/" + imageName,
@@ -1564,12 +1568,12 @@ export default class NewClass extends cc.Component {
           return;
         }
         callback(spriteFrame);
-      },
+      }
     );
   }
   loadAudioClip(
     audioName: string,
-    callback: (spriteFrame: cc.AudioClip) => void,
+    callback: (spriteFrame: cc.AudioClip) => void
   ) {
     cc.loader.loadRes(
       "audios/" + audioName,
@@ -1580,13 +1584,13 @@ export default class NewClass extends cc.Component {
           return;
         }
         callback(spriteFrame);
-      },
+      }
     );
   }
 
   GenerateOptions(
     _node: cc.Node = this.myOptions,
-    _template: string = "template1",
+    _template: string = "template1"
   ) {
     for (
       let i = 0;
