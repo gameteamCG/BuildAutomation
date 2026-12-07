@@ -1214,8 +1214,8 @@
     ],
     "_srcBlendFactor": 770,
     "_dstBlendFactor": 771,
-    "_string": "Digraph wh",
-    "_N$string": "Digraph wh",
+    "_string": "Digraph wh'",
+    "_N$string": "Digraph wh'",
     "_fontSize": 80,
     "_lineHeight": 130,
     "_enableWrapText": true,
@@ -1242,7 +1242,7 @@
       "__id__": 22
     },
     "_children": [],
-    "_active": false,
+    "_active": true,
     "_components": [
       {
         "__id__": 26
