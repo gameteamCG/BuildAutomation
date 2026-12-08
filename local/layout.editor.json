@@ -5,30 +5,46 @@
       "main": true,
       "url": "app://editor/index.html",
       "windowType": "dockable",
-      "x": -8,
-      "y": -8,
-      "width": 1552,
-      "height": 832,
+      "x": 0,
+      "y": 0,
+      "width": 1536,
+      "height": 816,
       "layout": {
         "type": "dock-h",
         "children": [
           {
-            "width": 217.8249969482422,
-            "height": 714.6000366210938,
-            "type": "panel",
-            "active": 0,
-            "children": [
-              "hierarchy"
-            ]
-          },
-          {
-            "width": 715.4125366210938,
-            "height": 714.6000366210938,
+            "width": 375.1000061035156,
+            "height": 700.2000122070312,
             "type": "dock-v",
             "children": [
               {
-                "width": 715.4125366210938,
-                "height": 445.6000061035156,
+                "width": 375.1000061035156,
+                "height": 349.1000061035156,
+                "type": "panel",
+                "active": 0,
+                "children": [
+                  "hierarchy"
+                ]
+              },
+              {
+                "width": 375.1000061035156,
+                "height": 348.0874938964844,
+                "type": "panel",
+                "active": 0,
+                "children": [
+                  "assets"
+                ]
+              }
+            ]
+          },
+          {
+            "width": 837.2125244140625,
+            "height": 700.2000122070312,
+            "type": "dock-v",
+            "children": [
+              {
+                "width": 837.2125244140625,
+                "height": 431.1125183105469,
                 "type": "panel",
                 "active": 0,
                 "children": [
@@ -36,8 +52,8 @@
                 ]
               },
               {
-                "width": 715.4125366210938,
-                "height": 266,
+                "width": 837.2125244140625,
+                "height": 266.07501220703125,
                 "type": "panel",
                 "active": 0,
                 "children": [
@@ -49,17 +65,8 @@
             ]
           },
           {
-            "width": 289.76251220703125,
-            "height": 714.6000366210938,
-            "type": "panel",
-            "active": 0,
-            "children": [
-              "assets"
-            ]
-          },
-          {
-            "width": 304,
-            "height": 714.6000366210938,
+            "width": 304.07501220703125,
+            "height": 700.2000122070312,
             "type": "panel",
             "active": 0,
             "children": [
@@ -72,17 +79,18 @@
       },
       "panels": [
         "hierarchy",
-        "assets",
         "scene",
         "console",
         "timeline",
         "game-window",
+        "assets",
         "inspector",
         "cocos-services",
         "node-library"
       ]
     },
-    " common-asset-worker-worker": {}
+    " common-asset-worker-worker": {},
+    "window-1796726708120": {}
   },
   "panels": {
     "project-settings": {

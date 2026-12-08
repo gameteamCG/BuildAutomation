@@ -1,5 +1,5 @@
 {
-  "title": "CocosGamesCG",
+  "title": "EYFS_FIX_Letter_z_fs0_phonics_r163",
   "packageName": "org.cocos2d.demo",
   "startScene": "8591a91f-990d-4852-bf33-4208831dde2f",
   "excludeScenes": [
@@ -54,5 +54,10 @@
     "recordPath": ""
   },
   "appBundle": false,
-  "agreements": {}
+  "agreements": {},
+  "harmonyos-next": {
+    "packageName": "org.cocos2d.demo",
+    "REMOTE_SERVER_ROOT": "",
+    "jsEngine": "JSVM"
+  }
 }
