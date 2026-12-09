@@ -52,7 +52,7 @@ export default class NewClass extends cc.Component {
       .to(0.5, { x: 0 }, { easing: "backInOut" })
       .start();
     let jockeyNode: cc.Node = this.node.children[0].getChildByName(
-      this.jockeyName,
+      this.jockeyName
     );
     jockeyNode.active = true;
     this.scheduleOnce(() => {
