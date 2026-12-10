@@ -1,4 +1,3 @@
-
 import ProgressBar from "../../../Framework/Prefabs/Progressbar/Scripts/ProgressBar";
 import startGame from "../../../Framework/Scripts/StartGame";
 import globalVariables from "./globalVariables";
@@ -207,6 +206,13 @@ export default class Gameplay extends cc.Component {
         }
         else if (startGame.Instance.jockeyName == "supercub") {
             this.positiveAudio = this.supercubPositive;
+        }
+
+        if (globalVariables.Instance.currentLevel == 3 || globalVariables.Instance.currentLevel == 5 || globalVariables.Instance.currentLevel == 6) {
+            this.node.getChildByName("questionPanel").getChildByName("img").scale = 0.75;
+        }
+        else {
+            this.node.getChildByName("questionPanel").getChildByName("img").scale = 1;
         }
     }
 
@@ -461,6 +467,17 @@ export default class Gameplay extends cc.Component {
             // Additional logic for when the order is correct
             // console.log("need iteration--" + this.needReiteration);
             cc.audioEngine.playEffect(this.correctSound, false);
+            if (globalVariables.Instance.currentLevel == 2) {
+                this.node.getChildByName("reiteration").getChildByName("text").active = false;
+                this.node.getChildByName("reiteration").getChildByName("text4").active = true;
+                this.node.getChildByName("reiteration").getChildByName("text5").active = true;
+            }
+            else {
+                this.node.getChildByName("reiteration").getChildByName("text").active = true;
+                this.node.getChildByName("reiteration").getChildByName("text4").active = false;
+                this.node.getChildByName("reiteration").getChildByName("text5").active = false;
+
+            }
             // if (this.needReiteration) {
             // this.optionsNode.active = false;
             this.node.getChildByName("reiteration").active = true;
@@ -550,51 +567,52 @@ export default class Gameplay extends cc.Component {
     OptionsLayout() {
         let optionsLayout = this.optionsNode;
         let optionNodes = optionsLayout.children;
+        if (optionNodes.length == 0) {
+            return;
+        }
 
         const paddingBetweenOptions = 10;
+        const totalPadding = paddingBetweenOptions * (optionNodes.length - 1);
 
-        let totalWidth = 0;
+        // total width of all options (padding is counted only once, between options)
+        let totalOptionsWidth = 0;
         let maxHeight = 0;
-
         for (let i = 0; i < optionNodes.length; i++) {
-            let option = optionNodes[i];
-            let optionWidth = option.width;
-            let optionHeight = option.height;
-
-            totalWidth += optionWidth + paddingBetweenOptions;
-            if (optionHeight > maxHeight) {
-                maxHeight = optionHeight;
+            totalOptionsWidth += optionNodes[i].width;
+            if (optionNodes[i].height > maxHeight) {
+                maxHeight = optionNodes[i].height;
             }
         }
 
+        // shrink only if the row does not fit inside the options area
         let availableWidth = optionsLayout.width;
-        let totalWidthWithPadding = totalWidth + (optionNodes.length - 1) * paddingBetweenOptions;
-        let scaleFactor = Math.min(1, availableWidth / totalWidthWithPadding);
+        let scaleFactor = Math.min(1, (availableWidth - totalPadding) / totalOptionsWidth);
 
-        let accumulatedWidth = 0;
+        // scale every option and its children
+        let scaledRowWidth = totalPadding;
         for (let i = 0; i < optionNodes.length; i++) {
             let option = optionNodes[i];
 
-            // Calculate the scale factor for the option
-            let optionScaleFactor = scaleFactor;
+            option.width *= scaleFactor;
+            option.height *= scaleFactor;
 
-            // Scale the option
-            option.width *= optionScaleFactor;
-            option.height *= optionScaleFactor;
-
-            // Calculate position based on anchor and scaled size
-            let posX = accumulatedWidth + (option.width * option.anchorX);
-            option.x = posX - (optionsLayout.width * optionsLayout.anchorX);
-
-            accumulatedWidth += option.width + paddingBetweenOptions;
-
-            // Scale and position children nodes proportionally
             for (let subChild of option.children) {
-                subChild.x *= optionScaleFactor;
-                subChild.y *= optionScaleFactor;
-                subChild.width *= optionScaleFactor;
-                subChild.height *= optionScaleFactor;
+                subChild.x *= scaleFactor;
+                subChild.y *= scaleFactor;
+                subChild.width *= scaleFactor;
+                subChild.height *= scaleFactor;
             }
+            scaledRowWidth += option.width;
+        }
+
+        // centre of the options area in local space, then start the row so it is centred around it
+        let centerX = (0.5 - optionsLayout.anchorX) * optionsLayout.width;
+        let currentX = centerX - scaledRowWidth / 2;
+
+        for (let i = 0; i < optionNodes.length; i++) {
+            let option = optionNodes[i];
+            option.x = currentX + option.width * option.anchorX;
+            currentX += option.width + paddingBetweenOptions;
         }
 
         optionsLayout.height = maxHeight * scaleFactor;

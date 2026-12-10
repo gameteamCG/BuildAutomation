@@ -201,6 +201,12 @@ var Gameplay = /** @class */ (function (_super) {
         else if (StartGame_1.default.Instance.jockeyName == "supercub") {
             this.positiveAudio = this.supercubPositive;
         }
+        if (globalVariables_1.default.Instance.currentLevel == 3 || globalVariables_1.default.Instance.currentLevel == 5 || globalVariables_1.default.Instance.currentLevel == 6) {
+            this.node.getChildByName("questionPanel").getChildByName("img").scale = 0.75;
+        }
+        else {
+            this.node.getChildByName("questionPanel").getChildByName("img").scale = 1;
+        }
     };
     Gameplay.prototype.UpdateQuestionData = function () {
         var _this = this;
@@ -447,6 +453,16 @@ var Gameplay = /** @class */ (function (_super) {
             // Additional logic for when the order is correct
             // console.log("need iteration--" + this.needReiteration);
             cc.audioEngine.playEffect(this.correctSound, false);
+            if (globalVariables_1.default.Instance.currentLevel == 2) {
+                this.node.getChildByName("reiteration").getChildByName("text").active = false;
+                this.node.getChildByName("reiteration").getChildByName("text4").active = true;
+                this.node.getChildByName("reiteration").getChildByName("text5").active = true;
+            }
+            else {
+                this.node.getChildByName("reiteration").getChildByName("text").active = true;
+                this.node.getChildByName("reiteration").getChildByName("text4").active = false;
+                this.node.getChildByName("reiteration").getChildByName("text5").active = false;
+            }
             // if (this.needReiteration) {
             // this.optionsNode.active = false;
             this.node.getChildByName("reiteration").active = true;
@@ -530,41 +546,45 @@ var Gameplay = /** @class */ (function (_super) {
     Gameplay.prototype.OptionsLayout = function () {
         var optionsLayout = this.optionsNode;
         var optionNodes = optionsLayout.children;
+        if (optionNodes.length == 0) {
+            return;
+        }
         var paddingBetweenOptions = 10;
-        var totalWidth = 0;
+        var totalPadding = paddingBetweenOptions * (optionNodes.length - 1);
+        // total width of all options (padding is counted only once, between options)
+        var totalOptionsWidth = 0;
         var maxHeight = 0;
         for (var i = 0; i < optionNodes.length; i++) {
-            var option = optionNodes[i];
-            var optionWidth = option.width;
-            var optionHeight = option.height;
-            totalWidth += optionWidth + paddingBetweenOptions;
-            if (optionHeight > maxHeight) {
-                maxHeight = optionHeight;
+            totalOptionsWidth += optionNodes[i].width;
+            if (optionNodes[i].height > maxHeight) {
+                maxHeight = optionNodes[i].height;
             }
         }
+        // shrink only if the row does not fit inside the options area
         var availableWidth = optionsLayout.width;
-        var totalWidthWithPadding = totalWidth + (optionNodes.length - 1) * paddingBetweenOptions;
-        var scaleFactor = Math.min(1, availableWidth / totalWidthWithPadding);
-        var accumulatedWidth = 0;
+        var scaleFactor = Math.min(1, (availableWidth - totalPadding) / totalOptionsWidth);
+        // scale every option and its children
+        var scaledRowWidth = totalPadding;
         for (var i = 0; i < optionNodes.length; i++) {
             var option = optionNodes[i];
-            // Calculate the scale factor for the option
-            var optionScaleFactor = scaleFactor;
-            // Scale the option
-            option.width *= optionScaleFactor;
-            option.height *= optionScaleFactor;
-            // Calculate position based on anchor and scaled size
-            var posX = accumulatedWidth + (option.width * option.anchorX);
-            option.x = posX - (optionsLayout.width * optionsLayout.anchorX);
-            accumulatedWidth += option.width + paddingBetweenOptions;
-            // Scale and position children nodes proportionally
+            option.width *= scaleFactor;
+            option.height *= scaleFactor;
             for (var _i = 0, _a = option.children; _i < _a.length; _i++) {
                 var subChild = _a[_i];
-                subChild.x *= optionScaleFactor;
-                subChild.y *= optionScaleFactor;
-                subChild.width *= optionScaleFactor;
-                subChild.height *= optionScaleFactor;
+                subChild.x *= scaleFactor;
+                subChild.y *= scaleFactor;
+                subChild.width *= scaleFactor;
+                subChild.height *= scaleFactor;
             }
+            scaledRowWidth += option.width;
+        }
+        // centre of the options area in local space, then start the row so it is centred around it
+        var centerX = (0.5 - optionsLayout.anchorX) * optionsLayout.width;
+        var currentX = centerX - scaledRowWidth / 2;
+        for (var i = 0; i < optionNodes.length; i++) {
+            var option = optionNodes[i];
+            option.x = currentX + option.width * option.anchorX;
+            currentX += option.width + paddingBetweenOptions;
         }
         optionsLayout.height = maxHeight * scaleFactor;
     };
