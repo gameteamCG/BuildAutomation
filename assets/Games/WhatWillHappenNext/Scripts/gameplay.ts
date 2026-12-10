@@ -414,11 +414,7 @@ export default class NewClass extends cc.Component {
   }
 
   callThirdObjectIn() {
-    this.questionBoxPosY = this.node.getChildByName("questionPanel").y;
-    this.node.getChildByName("questionPanel").setPosition(cc.v2(0, 1500));
-    cc.tween(this.node.getChildByName("questionPanel"))
-      .to(1, { y: this.questionBoxPosY }, { easing: "sineInOut" })
-      .start();
+    this.node.getChildByName("questionPanel").y = 357;
     this.node
       .getChildByName("questionPanel")
       .getChildByName("text")
@@ -606,9 +602,7 @@ export default class NewClass extends cc.Component {
       this.setupTVFocus2();
       cc.audioEngine.stopAllEffects();
       console.log("correctAnswer--" + globalVariables.Instance.currentLevel);
-      cc.tween(this.node.getChildByName("questionPanel"))
-        .to(1, { y: 1500 }, { easing: "sineInOut" })
-        .start();
+
       this.node
         .getChildByName("questionPanel")
         .getChildByName("sound")
