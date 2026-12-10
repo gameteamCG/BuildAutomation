@@ -1,6 +1,6 @@
 {
-  "platform": "web-mobile",
-  "actualPlatform": "web-mobile",
+  "platform": "web-desktop",
+  "actualPlatform": "web-desktop",
   "template": "link",
   "buildPath": "D:\\buildfiles\\SMART_TV\\SB4_LKG\\UKG\\amrutaDigraph-'wh'_UKG_SB4_Pg16_smartTV",
   "debug": false,
@@ -18,6 +18,115 @@
   "vsVersion": "auto",
   "buildScriptsOnly": false,
   "buildHistory": [
+    {
+      "id": 8,
+      "startTime": 1796903039318,
+      "targets": [
+        {
+          "taskId": "442a270d-0a86-41f3-a4ff-04c71d5e6487",
+          "platform": "web-desktop",
+          "platformText": "Web Desktop",
+          "color": "#111111",
+          "icon": "fa-globe",
+          "iconUrl": "C:\\ProgramData\\cocos\\editors\\Creator\\2.4.8\\resources\\app.asar\\editor\\builtin\\builder\\static\\images\\platforms\\web-desktop\\icon.png",
+          "label": "Web Desktop",
+          "status": "success",
+          "buildType": "normal",
+          "distPath": "D:\\buildfiles\\SMART_TV\\SB4_LKG\\UKG\\amrutaDigraph-'wh'_UKG_SB4_Pg16_smartTV\\web-desktop",
+          "error": null,
+          "startTime": 1796903039321,
+          "endTime": 1796903064270,
+          "config": {
+            "project": {
+              "title": "Digraph_wh_UKG_SB4_Pg16_smartTV",
+              "packageName": "org.cocos2d.demo",
+              "startScene": "6fd4a4d4-7d0f-41b1-8df8-284df5d08a0a",
+              "excludeScenes": [],
+              "orientation": {
+                "landscapeRight": true,
+                "landscapeLeft": true,
+                "portrait": false,
+                "upsideDown": false
+              },
+              "webOrientation": "landscape",
+              "inlineSpriteFrames": true,
+              "inlineSpriteFrames_native": true,
+              "mainCompressionType": "default",
+              "mainIsRemote": false,
+              "optimizeHotUpdate": false,
+              "md5Cache": true,
+              "nativeMd5Cache": true,
+              "encryptJs": true,
+              "xxteaKey": "ee9f229f-a1f7-4e",
+              "zipCompressJs": true,
+              "fb-instant-games": {},
+              "android": {
+                "packageName": "org.cocos2d.demo",
+                "REMOTE_SERVER_ROOT": ""
+              },
+              "ios": {
+                "packageName": "org.cocos2d.demo",
+                "REMOTE_SERVER_ROOT": "",
+                "ios_enable_jit": true
+              },
+              "mac": {
+                "packageName": "org.cocos2d.demo",
+                "REMOTE_SERVER_ROOT": "",
+                "width": 1280,
+                "height": 720
+              },
+              "win32": {
+                "REMOTE_SERVER_ROOT": "",
+                "width": 1280,
+                "height": 720
+              },
+              "android-instant": {
+                "packageName": "org.cocos2d.demo",
+                "REMOTE_SERVER_ROOT": "",
+                "pathPattern": "",
+                "scheme": "https",
+                "host": "",
+                "skipRecord": false,
+                "recordPath": ""
+              },
+              "appBundle": false,
+              "agreements": {},
+              "harmonyos-next": {
+                "packageName": "org.cocos2d.demo",
+                "REMOTE_SERVER_ROOT": "",
+                "jsEngine": "JSVM"
+              }
+            },
+            "local": {
+              "platform": "web-desktop",
+              "actualPlatform": "web-desktop",
+              "template": "link",
+              "buildPath": "D:\\buildfiles\\SMART_TV\\SB4_LKG\\UKG\\amrutaDigraph-'wh'_UKG_SB4_Pg16_smartTV",
+              "debug": false,
+              "sourceMaps": false,
+              "embedWebDebugger": false,
+              "previewWidth": "1280",
+              "previewHeight": "720",
+              "useDebugKeystore": true,
+              "keystorePath": "",
+              "keystorePassword": "",
+              "keystoreAlias": "",
+              "keystoreAliasPassword": "",
+              "apiLevel": "",
+              "appABIs": [],
+              "vsVersion": "auto",
+              "buildScriptsOnly": false,
+              "builderEntryCategory": "",
+              "builderEntryTab": "",
+              "identityDefaults": {}
+            },
+            "platformProfile": {}
+          },
+          "buildStageGroup": {},
+          "compile": null
+        }
+      ]
+    },
     {
       "id": 7,
       "startTime": 1796641083620,
@@ -782,7 +891,7 @@
       ]
     }
   ],
-  "buildRunNextId": 8,
+  "buildRunNextId": 9,
   "builderEntryCategory": "",
   "builderEntryTab": "",
   "identityDefaults": {}

@@ -476,10 +476,10 @@ var NewClass = /** @class */ (function (_super) {
                 .start();
         }
         this.scheduleOnce(function () {
-            var confettiNode = _this.node.getChildByName("confetti");
-            confettiNode.setPosition(0, targetY);
-            confettiNode.setSiblingIndex(_this.node.childrenCount - 1);
-            confettiNode.getComponent(cc.Animation).play();
+            // let confettiNode = this.node.getChildByName("confetti");
+            // confettiNode.setPosition(0, targetY);
+            // confettiNode.setSiblingIndex(this.node.childrenCount - 1);
+            // confettiNode.getComponent(cc.Animation).play();
             cc.audioEngine.playEffect(_this.positiveSound[0], false);
             _this.scheduleOnce(function () {
                 ProgressBar_1.default.Instance.createStarTrails(6, _this.node);

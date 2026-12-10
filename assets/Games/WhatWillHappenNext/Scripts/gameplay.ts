@@ -459,10 +459,10 @@ export default class NewClass extends cc.Component {
         }
 
         this.scheduleOnce(() => {
-            let confettiNode = this.node.getChildByName("confetti");
-            confettiNode.setPosition(0, targetY);
-            confettiNode.setSiblingIndex(this.node.childrenCount - 1);
-            confettiNode.getComponent(cc.Animation).play();
+            // let confettiNode = this.node.getChildByName("confetti");
+            // confettiNode.setPosition(0, targetY);
+            // confettiNode.setSiblingIndex(this.node.childrenCount - 1);
+            // confettiNode.getComponent(cc.Animation).play();
             cc.audioEngine.playEffect(this.positiveSound[0], false);
 
             this.scheduleOnce(() => {
