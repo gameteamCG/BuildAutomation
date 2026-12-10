@@ -263,6 +263,7 @@ export default class Gameplay extends cc.Component {
 
   start() {
     this.LoadQuestion();
+    this.showQuestionText();
     ProgressBar.Instance.ProgressFill(startGame.Instance.currentLevel - 1);
     startGame.Instance.node.getChildByName("progress").opacity = 255;
     this.scheduleOnce(() => {
@@ -287,7 +288,7 @@ export default class Gameplay extends cc.Component {
         this.playQuestionVO((this.options.children.length - 1) * 0.35 + 0.65);
         this.scheduleOnce(() => {
           this.setupTVFocus(this.optionsLayout);
-        }, 1.7);
+        }, 1);
         this.options.children.forEach((element) => {
           element.on(
             cc.Node.EventType.TOUCH_START,
@@ -312,7 +313,7 @@ export default class Gameplay extends cc.Component {
         this.playQuestionVO((this.options.children.length - 1) * 0.25 + 0.5);
         this.scheduleOnce(() => {
           this.setupTVFocus(this.optionsLayout);
-        }, 1.7);
+        }, 1);
         this.options.children.forEach((element) => {
           element.on(
             cc.Node.EventType.TOUCH_START,
@@ -335,7 +336,7 @@ export default class Gameplay extends cc.Component {
         this.playQuestionVO((this.options.children.length - 1) * 0.25 + 0.5);
         this.scheduleOnce(() => {
           this.setupTVFocus(this.optionsLayout);
-        }, 1.7);
+        }, 1);
         this.options.children.forEach((element) => {
           element.on(
             cc.Node.EventType.TOUCH_START,
@@ -548,6 +549,20 @@ export default class Gameplay extends cc.Component {
         .start();
     }
   }
+
+  private showQuestionText() {
+    const q: any =
+      startGame.Instance.questions[startGame.Instance.currentLevel - 1];
+    const panel = this.node.getChildByName("questionPanel");
+    const labelNode = panel ? panel.getChildByName("New Label") : null;
+    const label = labelNode ? labelNode.getComponent(cc.Label) : null;
+    if (!label) return;
+
+    label.string = q.questionText || "";
+    labelNode.active = true;
+    labelNode.opacity = 255;
+  }
+
   onTouchStart_layout2(event: cc.Event.EventTouch) {
     if (!this.canTouch) {
       return;

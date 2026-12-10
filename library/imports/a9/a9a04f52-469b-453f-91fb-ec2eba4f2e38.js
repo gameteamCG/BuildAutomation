@@ -230,6 +230,7 @@ var Gameplay = /** @class */ (function (_super) {
     Gameplay.prototype.start = function () {
         var _this = this;
         this.LoadQuestion();
+        this.showQuestionText();
         ProgressBar_1.default.Instance.ProgressFill(StartGame_1.default.Instance.currentLevel - 1);
         StartGame_1.default.Instance.node.getChildByName("progress").opacity = 255;
         this.scheduleOnce(function () {
@@ -257,7 +258,7 @@ var Gameplay = /** @class */ (function (_super) {
                 _this.playQuestionVO((_this.options.children.length - 1) * 0.35 + 0.65);
                 _this.scheduleOnce(function () {
                     _this.setupTVFocus(_this.optionsLayout);
-                }, 1.7);
+                }, 1);
                 _this.options.children.forEach(function (element) {
                     element.on(cc.Node.EventType.TOUCH_START, _this.onTouchStart_layout1, _this);
                     element.on("tv-select", _this.onTouchStart_layout1, _this);
@@ -282,7 +283,7 @@ var Gameplay = /** @class */ (function (_super) {
                 _this.playQuestionVO((_this.options.children.length - 1) * 0.25 + 0.5);
                 _this.scheduleOnce(function () {
                     _this.setupTVFocus(_this.optionsLayout);
-                }, 1.7);
+                }, 1);
                 _this.options.children.forEach(function (element) {
                     element.on(cc.Node.EventType.TOUCH_START, _this.onTouchStart_layout2, _this);
                     element.on("tv-select", _this.onTouchStart_layout2, _this);
@@ -305,7 +306,7 @@ var Gameplay = /** @class */ (function (_super) {
                 _this.playQuestionVO((_this.options.children.length - 1) * 0.25 + 0.5);
                 _this.scheduleOnce(function () {
                     _this.setupTVFocus(_this.optionsLayout);
-                }, 1.7);
+                }, 1);
                 _this.options.children.forEach(function (element) {
                     element.on(cc.Node.EventType.TOUCH_START, _this.onTouchStart_layout3, _this);
                     element.on("tv-select", _this.onTouchStart_layout3, _this);
@@ -485,6 +486,17 @@ var Gameplay = /** @class */ (function (_super) {
             })
                 .start();
         }
+    };
+    Gameplay.prototype.showQuestionText = function () {
+        var q = StartGame_1.default.Instance.questions[StartGame_1.default.Instance.currentLevel - 1];
+        var panel = this.node.getChildByName("questionPanel");
+        var labelNode = panel ? panel.getChildByName("New Label") : null;
+        var label = labelNode ? labelNode.getComponent(cc.Label) : null;
+        if (!label)
+            return;
+        label.string = q.questionText || "";
+        labelNode.active = true;
+        labelNode.opacity = 255;
     };
     Gameplay.prototype.onTouchStart_layout2 = function (event) {
         var _this = this;

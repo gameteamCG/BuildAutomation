@@ -2847,7 +2847,7 @@
       "__type__": "TypedArray",
       "ctor": "Float64Array",
       "array": [
-        0,
+        -15,
         357,
         0,
         0,
@@ -3078,7 +3078,7 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 312.3,
+      "width": 0,
       "height": 100.8
     },
     "_anchorPoint": {
@@ -3130,8 +3130,8 @@
     ],
     "_srcBlendFactor": 770,
     "_dstBlendFactor": 771,
-    "_string": "Recap digraph",
-    "_N$string": "Recap digraph",
+    "_string": "",
+    "_N$string": "",
     "_fontSize": 60,
     "_lineHeight": 80,
     "_enableWrapText": true,

@@ -19,7 +19,7 @@
             "children": [
               {
                 "width": 218,
-                "height": 484.7250061035156,
+                "height": 312.82501220703125,
                 "type": "panel",
                 "active": 0,
                 "children": [
@@ -28,7 +28,7 @@
               },
               {
                 "width": 218,
-                "height": 226.875,
+                "height": 398.7749938964844,
                 "type": "panel",
                 "active": 0,
                 "children": [
@@ -90,7 +90,7 @@
       ]
     },
     " common-asset-worker-worker": {},
-    "window-1796791125624": {}
+    "window-1796905258827": {}
   },
   "panels": {
     "project-settings": {
@@ -106,10 +106,10 @@
       "height": 900
     },
     "builder": {
-      "x": 40,
-      "y": 28,
-      "width": 1440,
-      "height": 816
+      "x": -8,
+      "y": -8,
+      "width": 1552,
+      "height": 832
     }
   },
   "panelLabelWidth": {}
