@@ -1,5 +1,5 @@
 import Jockey from "../../../Framework/Jockeys/Scripts/Jockey";
-import ProgressBar from "../../../Framework/Prefabs/ProgressBar/Scripts/ProgressBar";
+import ProgressBar from "../../../Framework/Prefabs/Progressbar/Scripts/ProgressBar";
 import startGame from "../../../Framework/Scripts/StartGame";
 import globalVariables from "./globalVariables";
 
@@ -9,7 +9,8 @@ const { ccclass, property } = cc._decorator;
 export default class NewClass extends cc.Component {
   @property(cc.SpriteFrame)
   private extraImg: cc.SpriteFrame = null;
-
+  @property(cc.SpriteFrame)
+  private answerImg: cc.SpriteFrame[] = [];
   @property(cc.Font)
   private podar_font: cc.Font = null;
   @property(cc.Font)
@@ -228,6 +229,22 @@ export default class NewClass extends cc.Component {
             .getComponent(cc.Sprite).spriteFrame = spriteFrame;
         }
       );
+
+      cc.loader.load(
+        startGame.Instance.questions[globalVariables.Instance.currentLevel - 1]
+          .answerImage,
+        (err, texture) => {
+          if (err) {
+            console.error("Failed to load image:", err);
+            return;
+          }
+          const spriteFrame = new cc.SpriteFrame(texture);
+          this.node
+            .getChildByName("QuestionBox")
+            .getChildByName("ThirdObject")
+            .getComponent(cc.Sprite).spriteFrame = spriteFrame;
+        }
+      );
       for (
         let i = 0;
         i <
@@ -339,6 +356,8 @@ export default class NewClass extends cc.Component {
             .getComponent(cc.Sprite).spriteFrame = spriteFrame;
         }
       );
+
+
 
       for (
         let i = 0;
@@ -640,6 +659,10 @@ export default class NewClass extends cc.Component {
     if (_node.name == this.answerArray[0]) {
       cc.audioEngine.stopAllEffects();
       console.log("correctAnswer--" + globalVariables.Instance.currentLevel);
+      this.node
+        .getChildByName("QuestionBox")
+        .getChildByName("ThirdObject")
+        .getComponent(cc.Sprite).spriteFrame = this.answerImg[globalVariables.Instance.currentLevel];
       cc.tween(this.node.getChildByName("questionPanel"))
         .to(1, { y: 1500 }, { easing: "sineInOut" })
         .start();
@@ -712,22 +735,19 @@ export default class NewClass extends cc.Component {
   }
 
   callPositiveRection(_node: cc.Node) {
-    // _node.getComponent(cc.Sprite).spriteFrame = this.extraImg;
     cc.audioEngine.playEffect(this.correctAudio, false);
-    // cc.tween(_node).to(0.5, { scale: 1.5, x: 0, y: 0 }, { easing: "sineInOut" }).start();
-    cc.tween(_node)
-      .to(0.5, { width: 400, height: 400 }, { easing: "sineInOut" })
+
+    // picture card (with the complete word) moves to the centre of the screen
+    let questionBox = this.node.getChildByName("QuestionBox");
+    cc.tween(questionBox)
+      .to(0.6, { x: 0, y: 0 }, { easing: "sineInOut" })
       .start();
-    cc.tween(_node.children[0])
-      .to(0.5, { width: 320, height: 320 }, { easing: "sineInOut" })
-      .start();
-    cc.tween(_node.children[0])
-      .to(0.5, { scale: 1 }, { easing: "sineInOut" })
-      .start();
-    cc.tween(_node).to(0.5, { y: 0 }, { easing: "sineInOut" }).start();
+
     this.scheduleOnce(() => {
-      this.node.getChildByName("confetti").setPosition(_node.x, _node.y);
-      this.node.getChildByName("confetti").getComponent(cc.Animation).play();
+      let confetti = this.node.getChildByName("confetti");
+      confetti.zIndex = 20;
+      confetti.setPosition(questionBox.x, questionBox.y);
+      confetti.getComponent(cc.Animation).play();
       cc.audioEngine.playEffect(this.positiveSound[0], false);
       this.scheduleOnce(() => {
         ProgressBar.Instance.createStarTrails(6, this.node);
@@ -740,7 +760,7 @@ export default class NewClass extends cc.Component {
           }, 1);
         }, 1.5);
       }, 0.7);
-    }, 0.5);
+    }, 0.7);
   }
 
   callJockey() {
@@ -1101,18 +1121,18 @@ export default class NewClass extends cc.Component {
   }
 
   destroyOption() {
-    for (
-      let i = 0;
-      i < this.node.getChildByName("Option").children.length;
-      i++
-    ) {
-      if (
-        this.node.getChildByName("Option").children[i].name !=
-        this.answerArray[0]
-      ) {
-        this.node.getChildByName("Option").children[i].destroy();
-      }
-    }
+    // remove ALL option cards, only the picture card stays
+    let optionRoot = this.node.getChildByName("Option");
+    optionRoot.children.slice().forEach((child) => {
+      cc.tween(child)
+        .to(0.25, { scale: 0, opacity: 0 }, { easing: "sineIn" })
+        .call(() => {
+          if (cc.isValid(child)) {
+            child.destroy();
+          }
+        })
+        .start();
+    });
   }
 
   loadSpriteFrame(

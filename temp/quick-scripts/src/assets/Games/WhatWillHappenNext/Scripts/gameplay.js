@@ -23,7 +23,7 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
     return c > 3 && r && Object.defineProperty(target, key, r), r;
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-var ProgressBar_1 = require("../../../Framework/Prefabs/ProgressBar/Scripts/ProgressBar");
+var ProgressBar_1 = require("../../../Framework/Prefabs/Progressbar/Scripts/ProgressBar");
 var StartGame_1 = require("../../../Framework/Scripts/StartGame");
 var globalVariables_1 = require("./globalVariables");
 var _a = cc._decorator, ccclass = _a.ccclass, property = _a.property;
@@ -32,6 +32,7 @@ var NewClass = /** @class */ (function (_super) {
     function NewClass() {
         var _this = _super !== null && _super.apply(this, arguments) || this;
         _this.extraImg = null;
+        _this.answerImg = [];
         _this.podar_font = null;
         _this.jaipuria_font = null;
         _this.tlc_font = null;
@@ -166,6 +167,18 @@ var NewClass = /** @class */ (function (_super) {
             }
             cc.loader.load(StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1]
                 .questionImageName, function (err, texture) {
+                if (err) {
+                    console.error("Failed to load image:", err);
+                    return;
+                }
+                var spriteFrame = new cc.SpriteFrame(texture);
+                _this.node
+                    .getChildByName("QuestionBox")
+                    .getChildByName("ThirdObject")
+                    .getComponent(cc.Sprite).spriteFrame = spriteFrame;
+            });
+            cc.loader.load(StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1]
+                .answerImage, function (err, texture) {
                 if (err) {
                     console.error("Failed to load image:", err);
                     return;
@@ -514,6 +527,10 @@ var NewClass = /** @class */ (function (_super) {
         if (_node.name == this.answerArray[0]) {
             cc.audioEngine.stopAllEffects();
             console.log("correctAnswer--" + globalVariables_1.default.Instance.currentLevel);
+            this.node
+                .getChildByName("QuestionBox")
+                .getChildByName("ThirdObject")
+                .getComponent(cc.Sprite).spriteFrame = this.answerImg[globalVariables_1.default.Instance.currentLevel];
             cc.tween(this.node.getChildByName("questionPanel"))
                 .to(1, { y: 1500 }, { easing: "sineInOut" })
                 .start();
@@ -589,22 +606,17 @@ var NewClass = /** @class */ (function (_super) {
     };
     NewClass.prototype.callPositiveRection = function (_node) {
         var _this = this;
-        // _node.getComponent(cc.Sprite).spriteFrame = this.extraImg;
         cc.audioEngine.playEffect(this.correctAudio, false);
-        // cc.tween(_node).to(0.5, { scale: 1.5, x: 0, y: 0 }, { easing: "sineInOut" }).start();
-        cc.tween(_node)
-            .to(0.5, { width: 400, height: 400 }, { easing: "sineInOut" })
+        // picture card (with the complete word) moves to the centre of the screen
+        var questionBox = this.node.getChildByName("QuestionBox");
+        cc.tween(questionBox)
+            .to(0.6, { x: 0, y: 0 }, { easing: "sineInOut" })
             .start();
-        cc.tween(_node.children[0])
-            .to(0.5, { width: 320, height: 320 }, { easing: "sineInOut" })
-            .start();
-        cc.tween(_node.children[0])
-            .to(0.5, { scale: 1 }, { easing: "sineInOut" })
-            .start();
-        cc.tween(_node).to(0.5, { y: 0 }, { easing: "sineInOut" }).start();
         this.scheduleOnce(function () {
-            _this.node.getChildByName("confetti").setPosition(_node.x, _node.y);
-            _this.node.getChildByName("confetti").getComponent(cc.Animation).play();
+            var confetti = _this.node.getChildByName("confetti");
+            confetti.zIndex = 20;
+            confetti.setPosition(questionBox.x, questionBox.y);
+            confetti.getComponent(cc.Animation).play();
             cc.audioEngine.playEffect(_this.positiveSound[0], false);
             _this.scheduleOnce(function () {
                 ProgressBar_1.default.Instance.createStarTrails(6, _this.node);
@@ -615,7 +627,7 @@ var NewClass = /** @class */ (function (_super) {
                     }, 1);
                 }, 1.5);
             }, 0.7);
-        }, 0.5);
+        }, 0.7);
     };
     NewClass.prototype.callJockey = function () {
         var _this = this;
@@ -974,12 +986,18 @@ var NewClass = /** @class */ (function (_super) {
             .start();
     };
     NewClass.prototype.destroyOption = function () {
-        for (var i = 0; i < this.node.getChildByName("Option").children.length; i++) {
-            if (this.node.getChildByName("Option").children[i].name !=
-                this.answerArray[0]) {
-                this.node.getChildByName("Option").children[i].destroy();
-            }
-        }
+        // remove ALL option cards, only the picture card stays
+        var optionRoot = this.node.getChildByName("Option");
+        optionRoot.children.slice().forEach(function (child) {
+            cc.tween(child)
+                .to(0.25, { scale: 0, opacity: 0 }, { easing: "sineIn" })
+                .call(function () {
+                if (cc.isValid(child)) {
+                    child.destroy();
+                }
+            })
+                .start();
+        });
     };
     NewClass.prototype.loadSpriteFrame = function (imageName, callback) {
         cc.loader.loadRes("images/" + imageName, cc.SpriteFrame, function (err, spriteFrame) {
@@ -1059,6 +1077,9 @@ var NewClass = /** @class */ (function (_super) {
     __decorate([
         property(cc.SpriteFrame)
     ], NewClass.prototype, "extraImg", void 0);
+    __decorate([
+        property(cc.SpriteFrame)
+    ], NewClass.prototype, "answerImg", void 0);
     __decorate([
         property(cc.Font)
     ], NewClass.prototype, "podar_font", void 0);

@@ -12,72 +12,102 @@
     {
       "questionText": "Vowel digraphs",
       "questionImageName": "Asset 4.png",
+      "answerImage": "goat.png",
       "questionAudioName": "1.mp3",
       "shouldPlayQuestionAudio": true,
       "commonOptionImageName": "ui box.png",
       "isOptionText": true,
       "numberOfOptions": 3,
-      "options": ["ie", "ai", "ue"],
+      "options": [
+        "ie",
+        "ai",
+        "ue"
+      ],
       "correctAudioName": "tie.mp3",
       "correctAnswerNum": "1"
     },
     {
       "questionText": "Vowel digraphs",
       "questionImageName": "goat.png",
+      "answerImage": "goat.png",
       "questionAudioName": "1.mp3",
       "shouldPlayQuestionAudio": true,
       "commonOptionImageName": "ui box.png",
       "isOptionText": true,
       "numberOfOptions": 3,
-      "options": ["ue", "ai", "oa"],
+      "options": [
+        "ue",
+        "ai",
+        "oa"
+      ],
       "correctAudioName": "goat.mp3",
       "correctAnswerNum": "3"
     },
     {
       "questionText": "Vowel digraphs",
       "questionImageName": "rain.png",
+      "answerImage": "goat.png",
       "questionAudioName": "1.mp3",
       "shouldPlayQuestionAudio": true,
       "commonOptionImageName": "ui box.png",
       "isOptionText": true,
       "numberOfOptions": 3,
-      "options": ["oa", "ai", "ea"],
+      "options": [
+        "oa",
+        "ai",
+        "ea"
+      ],
       "correctAudioName": "rain.mp3",
       "correctAnswerNum": "2"
     },
     {
       "questionText": "Vowel digraphs",
       "questionImageName": "Asset 3.png",
+      "answerImage": "goat.png",
       "questionAudioName": "1.mp3",
       "shouldPlayQuestionAudio": true,
       "commonOptionImageName": "ui box.png",
       "isOptionText": true,
       "numberOfOptions": 3,
-      "options": ["ea", "oi", "ie"],
+      "options": [
+        "ea",
+        "oi",
+        "ie"
+      ],
       "correctAudioName": "pie.mp3",
       "correctAnswerNum": "3"
     },
     {
       "questionText": "Vowel digraphs",
       "questionImageName": "paint.png",
+      "answerImage": "goat.png",
       "questionAudioName": "1.mp3",
       "shouldPlayQuestionAudio": true,
       "commonOptionImageName": "ui box.png",
       "isOptionText": true,
       "numberOfOptions": 3,
-      "options": ["ai", "ue", "ea"],
+      "options": [
+        "ai",
+        "ue",
+        "ea"
+      ],
       "correctAudioName": "paint.mp3",
       "correctAnswerNum": "1"
     },
     {
       "questionText": "Vowel digraphs",
       "questionImageName": "coat.png",
+      "answerImage": "goat.png",
       "questionAudioName": "1.mp3",
       "shouldPlayQuestionAudio": true,
       "commonOptionImageName": "ui box.png",
       "isOptionText": true,
       "numberOfOptions": 3,
-      "options": ["ea", "oa", "ee"],
+      "options": [
+        "ea",
+        "oa",
+        "ee"
+      ],
       "correctAudioName": "coat.mp3",
       "correctAnswerNum": "2"
     }
