@@ -43,7 +43,7 @@
       "reiterations": [
         "L2.mp3"
       ],
-      "commonRightOptionImageName": "r1.png",
+      "commonRightOptionImageName": "option-panel.png",
       "isRightOptionText": true,
       "numberOfRightOptions": 2,
       "rightoptions": [
@@ -85,7 +85,7 @@
       "reiterations": [
         "L4.mp3"
       ],
-      "commonRightOptionImageName": "r1.png",
+      "commonRightOptionImageName": "option-panel.png",
       "isRightOptionText": true,
       "numberOfRightOptions": 2,
       "rightoptions": [
@@ -127,7 +127,7 @@
       "reiterations": [
         "L6.mp3"
       ],
-      "commonRightOptionImageName": "r1.png",
+      "commonRightOptionImageName": "option-panel.png",
       "isRightOptionText": true,
       "numberOfRightOptions": 2,
       "rightoptions": [
