@@ -404,7 +404,9 @@
     ],
     "_srcBlendFactor": 770,
     "_dstBlendFactor": 771,
-    "_spriteFrame": null,
+    "_spriteFrame": {
+      "__uuid__": "7ee5a2a7-aea8-495a-bd4b-ddcc36db54d5"
+    },
     "_type": 0,
     "_sizeMode": 0,
     "_fillType": 0,
@@ -2913,8 +2915,8 @@
       "__type__": "TypedArray",
       "ctor": "Float64Array",
       "array": [
-        187.739,
-        -100.936,
+        182.455,
+        -92.129,
         0,
         0,
         0,
