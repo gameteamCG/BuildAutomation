@@ -10,12 +10,12 @@
       "TitleImageName": "mybedroom.png",
       "introBgName": "bgmain.png",
       "bgmMusicName": "BGMbackward.mp3",
-      "mainBgName": "bg.png",
+      "mainBgName": "BG.png",
       "JockeyName": "Puzzle"
     },
     "questionData": [
       {
-        "questionText": "Herbivores carnivores",
+        "questionText": "Herbivores carnivores animals",
         "questionAudioName": "matchobjectsseenbedroom.mp3",
         "shouldPlayQuestionAudio": true,
         "commonLeftOptionImageName": "500x500_0011_puzzle1.png",
@@ -36,7 +36,7 @@
         ]
       },
       {
-        "questionText": "Herbivores carnivores",
+        "questionText": "Herbivores carnivores animals",
         "questionAudioName": "matchobjectsseenbedroom.mp3",
         "shouldPlayQuestionAudio": true,
         "commonLeftOptionImageName": "500x500_0011_puzzle1.png",
@@ -57,7 +57,7 @@
         ]
       },
       {
-        "questionText": "Herbivores carnivores",
+        "questionText": "Herbivores carnivores animals",
         "questionAudioName": "matchobjectsseenbedroom.mp3",
         "shouldPlayQuestionAudio": true,
         "commonLeftOptionImageName": "500x500_0011_puzzle1.png",
@@ -78,7 +78,7 @@
         ]
       },
       {
-        "questionText": "Herbivores carnivores",
+        "questionText": "Herbivores carnivores animals",
         "questionAudioName": "matchobjectsseenbedroom.mp3",
         "shouldPlayQuestionAudio": true,
         "commonLeftOptionImageName": "500x500_0011_puzzle1.png",
@@ -99,7 +99,7 @@
         ]
       },
       {
-        "questionText": "Herbivores carnivores",
+        "questionText": "Herbivores carnivores animals",
         "questionAudioName": "matchobjectsseenbedroom.mp3",
         "shouldPlayQuestionAudio": true,
         "commonLeftOptionImageName": "500x500_0011_puzzle1.png",
@@ -120,7 +120,7 @@
         ]
       },
       {
-        "questionText": "Herbivores carnivores",
+        "questionText": "Herbivores carnivores animals",
         "questionAudioName": "matchobjectsseenbedroom.mp3",
         "shouldPlayQuestionAudio": true,
         "commonLeftOptionImageName": "500x500_0011_puzzle1.png",
@@ -141,7 +141,7 @@
         ]
       },
       {
-        "questionText": "Herbivores carnivores",
+        "questionText": "Herbivores carnivores animals",
         "questionAudioName": "matchobjectsseenbedroom.mp3",
         "shouldPlayQuestionAudio": true,
         "commonLeftOptionImageName": "500x500_0011_puzzle1.png",
@@ -162,7 +162,7 @@
         ]
       },
       {
-        "questionText": "Herbivores carnivores",
+        "questionText": "Herbivores carnivores animals",
         "questionAudioName": "matchobjectsseenbedroom.mp3",
         "shouldPlayQuestionAudio": true,
         "commonLeftOptionImageName": "500x500_0011_puzzle1.png",
@@ -183,7 +183,7 @@
         ]
       },
       {
-        "questionText": "Herbivores carnivores",
+        "questionText": "Herbivores carnivores animals",
         "questionAudioName": "matchobjectsseenbedroom.mp3",
         "shouldPlayQuestionAudio": true,
         "commonLeftOptionImageName": "500x500_0011_puzzle1.png",
@@ -204,7 +204,7 @@
         ]
       },
       {
-        "questionText": "Herbivores carnivores",
+        "questionText": "Herbivores carnivores animals",
         "questionAudioName": "matchobjectsseenbedroom.mp3",
         "shouldPlayQuestionAudio": true,
         "commonLeftOptionImageName": "500x500_0011_puzzle1.png",

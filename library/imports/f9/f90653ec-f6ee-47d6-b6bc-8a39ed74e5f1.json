@@ -1,22 +1,22 @@
 {
   "__type__": "cc.SpriteFrame",
   "content": {
-    "name": "BG",
-    "texture": "d207a9cd-3f23-4473-b078-f5b264fdee90",
+    "name": "06_Click_V10001-min",
+    "texture": "e7f5726d-289e-40ff-a476-2dc2ac623504",
     "atlas": "",
     "rect": [
       0,
       0,
-      1920,
-      1080
+      400,
+      400
     ],
     "offset": [
       0,
       0
     ],
     "originalSize": [
-      1920,
-      1080
+      400,
+      400
     ],
     "capInsets": [
       0,

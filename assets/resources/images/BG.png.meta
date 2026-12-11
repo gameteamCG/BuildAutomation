@@ -12,7 +12,7 @@
   "height": 1082,
   "platformSettings": {},
   "subMetas": {
-    "bg": {
+    "BG": {
       "ver": "1.0.6",
       "uuid": "2dff9ca2-af3d-472f-b318-13004cb4ba3b",
       "importer": "sprite-frame",

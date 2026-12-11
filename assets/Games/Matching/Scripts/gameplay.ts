@@ -166,10 +166,8 @@ export default class gameplay extends cc.Component {
 
     this.node.getChildByName("bg").getComponent(cc.Sprite).spriteFrame =
       startGame.Instance.mainBg;
-    this.totalAnswers =
-      startGame.Instance.questions[
-        globalVariables.Instance.currentLevel - 1
-      ].numberOfLeftOptions;
+    this.answerArray = ["1"];
+    this.totalAnswers = 1;
     this.UpdateJSONData();
   }
 
@@ -500,7 +498,6 @@ export default class gameplay extends cc.Component {
     );
     startGame.Instance.node.getChildByName("progress").opacity = 255;
     // this.answerArray = [startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].correctAnswerNum];
-    this.answerArray[0] = "1";
     // this.OptionsLayout();
 
     if (startGame.Instance.jockeyName == "bag") {
@@ -522,89 +519,39 @@ export default class gameplay extends cc.Component {
   }
 
   SubscribeEvents() {
-    this.collider = this.node.getChildByName("collider");
-
-    for (let i = 0; i < this.dropZones.children.length; i++) {
-      this.droppedBool[i] = false;
-    }
-
     this.optionsNode.children.forEach((element) => {
-      element.getChildByName("line").getComponent(cc.Graphics).strokeColor =
-        element.color;
-      element.getChildByName("line").getComponent(cc.Graphics).moveTo(0, 0);
-      element.getChildByName("line").getComponent(cc.Graphics).lineTo(0.1, 0);
-      element.getChildByName("line").getComponent(cc.Graphics).lineTo(-0.11, 0);
-      element.getChildByName("line").getComponent(cc.Graphics).stroke();
-      element.getChildByName("line").getComponent(cc.Graphics).lineWidth = 10;
-
-      element.on(
-        "touchstart",
-        function (event) {
-          this.TouchStart(element, event);
-        },
-        this
-      );
-      element.on(
-        "touchmove",
-        function (event) {
-          this.TouchMove(element, event);
-        },
-        this
-      );
-      element.on(
-        "touchend",
-        function (event) {
-          this.TouchEnd(element, event);
-        },
-        this
-      );
-      element.on(
-        "touchcancel",
-        function (event) {
-          this.TouchEnd(element, event);
-        },
-        this
-      );
+      element.on("touchend", () => this.OnOptionTap(element), this);
     });
+  }
 
-    this.dropZones.children.forEach((element) => {
-      element.getChildByName("line").getComponent(cc.Graphics).strokeColor =
-        element.color;
-      element.getChildByName("line").getComponent(cc.Graphics).moveTo(0, 0);
-      element.getChildByName("line").getComponent(cc.Graphics).lineTo(0.1, 0);
-      element.getChildByName("line").getComponent(cc.Graphics).lineTo(-0.11, 0);
-      element.getChildByName("line").getComponent(cc.Graphics).stroke();
-      element.getChildByName("line").getComponent(cc.Graphics).lineWidth = 10;
+  OnOptionTap(_node: cc.Node) {
+    if (!this.canMove) return;
+    this.canMove = false;
 
-      element.on(
-        "touchstart",
-        function (event) {
-          this.TouchStart1(element, event);
-        },
-        this
-      );
-      element.on(
-        "touchmove",
-        function (event) {
-          this.TouchMove1(element, event);
-        },
-        this
-      );
-      element.on(
-        "touchend",
-        function (event) {
-          this.TouchEnd(element, event);
-        },
-        this
-      );
-      element.on(
-        "touchcancel",
-        function (event) {
-          this.TouchEnd(element, event);
-        },
-        this
-      );
-    });
+    if (!this.isFirstClick) {
+      this.isFirstClick = true;
+      console.log("firstClick--" + globalVariables.Instance.currentLevel);
+    }
+    this.node.getChildByName("hand").active = false;
+
+    if (this.answerArray.indexOf(_node.name) != -1) {
+      this.answeredCount++;
+      cc.audioEngine.stopAllEffects();
+      console.log("correctAnswer--" + globalVariables.Instance.currentLevel);
+      cc.tween(this.node.getChildByName("questionPanel"))
+        .to(1, { y: 1500 }, { easing: "sineInOut" })
+        .start();
+      this.node
+        .getChildByName("questionPanel")
+        .getChildByName("sound")
+        .getComponent(cc.Button).interactable = false;
+      cc.audioEngine.playEffect(this.popSound[0], false);
+      this.callPositiveRection(_node);
+    } else {
+      this.wrongAnswerCount++;
+      console.log("wrongAnswer--" + globalVariables.Instance.currentLevel);
+      this.callNegativeRection(_node);
+    }
   }
 
   private getRandomNumber(min: number, max: number): number {
@@ -672,6 +619,10 @@ export default class gameplay extends cc.Component {
     // }
 
     this.scheduleOnce(() => {
+      if (this.dropZones.children.length == 0) {
+        this.callOptionIn();
+        return;
+      }
       let delay = 0.5;
       for (let i = 1; i <= this.dropZones.children.length; i++) {
         this.dropZones.children[i - 1].scale = 0;
@@ -729,13 +680,11 @@ export default class gameplay extends cc.Component {
 
   PlayHandAnimation() {
     let hand = this.node.getChildByName("hand");
-    let pos1: cc.Vec2 = this.dropZones.getChildByName("1").getPosition();
-    let pos2: cc.Vec2 = this.optionsNode.getChildByName("1").getPosition();
-    // hand.setParent(this.dropZones.getChildByName("1"));
-    hand.setPosition(pos1);
-    cc.tween(hand)
-      .to(2, { x: pos2.x, y: pos2.y }, { easing: "sineInOut" })
-      .start();
+    hand.active = true;
+    hand.opacity = 255;
+    hand.setPosition(
+      this.optionsNode.getChildByName(this.answerArray[0]).getPosition()
+    );
     hand.getComponent(cc.Animation).play();
     this.scheduleOnce(() => {
       if (hand.activeInHierarchy && hand.opacity == 255) {
@@ -759,7 +708,6 @@ export default class gameplay extends cc.Component {
       }
       this.canMove = true;
       if (globalVariables.Instance.currentLevel == 1) {
-        // PLAY CONNECT HAND ANIMATION
         this.PlayHandAnimation();
       }
     } else if (
@@ -789,7 +737,6 @@ export default class gameplay extends cc.Component {
             .getComponent(sp.Skeleton)
             .setAnimation(0, "idle", true);
           if (globalVariables.Instance.currentLevel == 1) {
-            // PLAY CONNECT HAND ANIMATION
             this.PlayHandAnimation();
           }
         } else {
@@ -807,7 +754,6 @@ export default class gameplay extends cc.Component {
                 .setAnimation(0, "idle", true);
               this.canMove = true;
               if (globalVariables.Instance.currentLevel == 1) {
-                // PLAY CONNECT HAND ANIMATION
                 this.PlayHandAnimation();
               }
             }, this.currentJcokey.getComponent(sp.Skeleton).findAnimation("intro_end").duration);
@@ -873,71 +819,47 @@ export default class gameplay extends cc.Component {
     }
   }
 
-  callPositiveRection(_node1: cc.Node, _node2: cc.Node) {
-    let _clone1: cc.Node = cc.instantiate(_node1);
-    let _clone2: cc.Node = cc.instantiate(_node2);
-    this.node.getChildByName("overlay").active = true;
-    _clone1.setParent(this.node.getChildByName("overlay"));
-    _clone2.setParent(this.node.getChildByName("overlay"));
-    _node1.destroy();
-    _node2.destroy();
+  callPositiveRection(_option: cc.Node) {
+    const clue = this.dropZones.getChildByName("1");
+    const nodes = clue ? [clue, _option] : [_option];
+    const posX = clue ? [-170, 170] : [0];
+    const overlay = this.node.getChildByName("overlay");
+    const audioNum = parseInt(_option.name) - 1;
+
+    overlay.active = true;
+    cc.audioEngine.playEffect(this.positiveSound[0], false);
+
+    nodes.forEach((node, i) => {
+      const clone = cc.instantiate(node);
+      clone.setParent(overlay);
+      node.destroy();
+      cc.tween(clone)
+        .to(
+          0.5,
+          { width: 400, height: 400, x: posX[i], y: 0 },
+          { easing: "sineInOut" }
+        )
+        .start();
+      [clone.children[1], clone.children[2]].forEach((child) => {
+        cc.tween(child)
+          .to(
+            0.5,
+            { width: 320, height: 320, scale: 1 },
+            { easing: "sineInOut" }
+          )
+          .start();
+      });
+    });
+
     this.dropZones.active = false;
     this.optionsNode.active = false;
-    cc.audioEngine.playEffect(this.positiveSound[0], false);
-    cc.tween(_clone1)
-      .to(0.5, { width: 400, height: 400 }, { easing: "sineInOut" })
-      .start();
-    cc.tween(_clone1.children[1])
-      .to(0.5, { width: 320, height: 320 }, { easing: "sineInOut" })
-      .start();
-    cc.tween(_clone1.children[1])
-      .to(0.5, { scale: 1 }, { easing: "sineInOut" })
-      .start();
-    cc.tween(_clone1.children[2])
-      .to(0.5, { width: 320, height: 320 }, { easing: "sineInOut" })
-      .start();
-    cc.tween(_clone1.children[2])
-      .to(0.5, { scale: 1 }, { easing: "sineInOut" })
-      .start();
-    cc.tween(_clone1)
-      .to(0.5, { x: -170, y: 0 }, { easing: "sineInOut" })
-      .start();
-
-    cc.tween(_clone2)
-      .to(0.5, { width: 400, height: 400 }, { easing: "sineInOut" })
-      .start();
-    cc.tween(_clone2.children[1])
-      .to(0.5, { width: 320, height: 320 }, { easing: "sineInOut" })
-      .start();
-    cc.tween(_clone2.children[1])
-      .to(0.5, { scale: 1 }, { easing: "sineInOut" })
-      .start();
-    cc.tween(_clone2.children[2])
-      .to(0.5, { width: 320, height: 320 }, { easing: "sineInOut" })
-      .start();
-    cc.tween(_clone2.children[2])
-      .to(0.5, { scale: 1 }, { easing: "sineInOut" })
-      .start();
-    cc.tween(_clone2)
-      .to(0.5, { x: 170, y: 0 }, { easing: "sineInOut" })
-      .start();
 
     this.scheduleOnce(() => {
-      let audioNum: number = parseInt(_clone1.name);
-      audioNum -= 1;
-      console.log("audio Number = ", audioNum);
-
-      let vo = this.correctAudio[audioNum];
-      cc.audioEngine.playEffect(vo, false);
+      const vo = this.correctAudio[audioNum];
+      if (vo) cc.audioEngine.playEffect(vo, false);
       this.node.getChildByName("confetti").setPosition(0, 0);
       this.node.getChildByName("confetti").getComponent(cc.Animation).play();
-
-      this.scheduleOnce(
-        () => {
-          this.callJockey();
-        },
-        vo ? vo.duration : 0.7
-      );
+      this.scheduleOnce(() => this.callJockey(), vo ? vo.duration : 0.7);
     }, 0.5);
   }
 
@@ -1265,7 +1187,6 @@ export default class gameplay extends cc.Component {
           anim[currentClipNum] == "negative_1" ||
           anim[currentClipNum] == "negative_2"
         ) {
-          //play bulb break if needed
           this.currentJcokey
             .getComponent(sp.Skeleton)
             .setAnimation(0, anim[currentClipNum] + "_start", false);
@@ -1361,7 +1282,6 @@ export default class gameplay extends cc.Component {
     let totalHeight = 0;
     let maxWidth = 0;
 
-    // Calculate the total height and the maximum width of the options
     for (let i = 0; i < optionNodes.length; i++) {
       let option = optionNodes[i];
       let optionWidth = option.width;
@@ -1380,24 +1300,19 @@ export default class gameplay extends cc.Component {
 
     let accumulatedHeight = 0;
 
-    // Position each option node vertically
     for (let i = 0; i < optionNodes.length; i++) {
       let option = optionNodes[i];
 
-      // Calculate the scale factor for the option
       let optionScaleFactor = scaleFactor;
 
-      // Scale the option
       option.width *= optionScaleFactor;
       option.height *= optionScaleFactor;
 
-      // Calculate position based on anchor and scaled size
       let posY = accumulatedHeight + option.height * option.anchorY;
       option.y = posY - optionsLayout.height * optionsLayout.anchorY;
 
       accumulatedHeight += option.height + paddingBetweenOptions;
 
-      // Scale and position children nodes proportionally
       for (let subChild of option.children) {
         subChild.x *= optionScaleFactor;
         subChild.y *= optionScaleFactor;
@@ -1413,15 +1328,12 @@ export default class gameplay extends cc.Component {
     let optionsLayout = _node;
     let optionNodes = optionsLayout.children;
 
-    // Create an array to hold the new positions
     let newPositions = [];
 
-    // Calculate new positions in reverse order
     for (let i = optionNodes.length - 1; i >= 0; i--) {
       newPositions.push(optionNodes[i].y);
     }
 
-    // Update the positions of the options
     for (let i = 0; i < optionNodes.length; i++) {
       optionNodes[i].y = newPositions[i];
     }
@@ -1448,213 +1360,18 @@ export default class gameplay extends cc.Component {
     if (_node.name == this.optionsNode.name) {
       const children = optionsLayout.children;
 
-      // Create an array to store the original positions
       const originalPositions = [];
 
-      // Store the original positions of the children nodes
       for (let i = 0; i < children.length; i++) {
         originalPositions.push(children[i].position.clone());
       }
 
-      // Shuffle the positions randomly
       for (let i = children.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         const temp = children[i].position.clone();
         children[i].setPosition(children[j].position);
         children[j].setPosition(temp);
       }
-    }
-  }
-
-  TouchStart(_node: cc.Node, _event: any) {
-    if (!this.canMove) {
-      return;
-    }
-    if (!this.isFirstClick) {
-      this.isFirstClick = true;
-      console.log("firstClick--" + globalVariables.Instance.currentLevel);
-    }
-    this.node.getChildByName("hand").opacity = 0;
-    //console.log("movement fix start : ",this.dropZones.getChildByName("1"));
-    if (!this.isFirstClick) {
-      this.isFirstClick = true;
-      console.log("firstClick--" + globalVariables.Instance.currentLevel);
-    }
-    var deltax = _event.touch.getLocationX();
-    var deltay = _event.touch.getLocationY();
-    this.collider.setPosition(deltax - 640, deltay - 400);
-    this.touches.length = 0;
-    this.touches.push(_event.touch.getLocation());
-    if (_node.getParent() == this.optionsNode) {
-      this.canMove = true;
-    } else {
-      this.canMove = false;
-    }
-  }
-
-  TouchMove(_node: cc.Node, _event: any) {
-    this.node.getChildByName("hand").active = false;
-    //console.log("Touch move : ");
-    if (this.canMove) {
-      var delta = _event.touch.getDelta();
-
-      this.collider.x += delta.x;
-      this.collider.y += delta.y;
-
-      let touches = this.touches;
-      touches.push(_event.touch.getLocation());
-
-      const MIN_POINT_DISTANCE = 2;
-      let graphics = _node.getChildByName("line").getComponent(cc.Graphics);
-      graphics.clear();
-      let worldPos = this.node.convertToWorldSpaceAR(
-        cc.v2(_node.getPosition().x, _node.getPosition().y)
-      );
-      graphics.moveTo(touches[0].x - worldPos.x, touches[0].y - worldPos.y);
-      let lastIndex = 0;
-      for (let i = 1, l = touches.length; i < l; i++) {
-        if (touches[i].sub(touches[lastIndex]).mag() < MIN_POINT_DISTANCE) {
-          continue;
-        }
-        lastIndex = i;
-      }
-      graphics.lineTo(
-        touches[lastIndex].x - worldPos.x,
-        touches[lastIndex].y - worldPos.y
-      );
-
-      graphics.stroke();
-
-      for (let i = 0; i < this.dropZones.children.length; i++) {
-        var _nodeWorldSpacePos = _node.parent.convertToWorldSpaceAR(
-          this.collider.getPosition()
-        );
-        var _actualPosition =
-          this.dropZones.children[i].convertToNodeSpaceAR(_nodeWorldSpacePos);
-        if (
-          cc.Intersection.pointInPolygon(
-            new cc.Vec2(_actualPosition.x, _actualPosition.y),
-            this.dropZones.children[i].getComponent(cc.PolygonCollider).points
-          ) &&
-          (!this.droppedBool[i] ||
-            _node.name == this.dropZones.children[i].name)
-        ) {
-          //console.log("inside touch move @@@@@@@")
-          this.Feedback(_node, this.dropZones.children[i], i);
-          this.canMove = false;
-          break;
-        }
-        // if (this.collider.getBoundingBox().contains(this.dropZones.children[i].getPosition())) {
-        //     this.Feedback(_node, this.dropZones.children[i], i);
-        //     this.canMove = false;
-        //     break;
-        // }
-      }
-    }
-  }
-
-  TouchEnd(_node: cc.Node, _event: any) {
-    _node.getChildByName("line").getComponent(cc.Graphics).clear();
-  }
-
-  TouchStart1(_node: cc.Node, _event: any) {
-    if (!this.canMove) {
-      return;
-    }
-    if (!this.isFirstClick) {
-      this.isFirstClick = true;
-      console.log("firstClick--" + globalVariables.Instance.currentLevel);
-    }
-    this.node.getChildByName("hand").opacity = 0;
-    var deltax = _event.touch.getLocationX();
-    var deltay = _event.touch.getLocationY();
-    this.collider.setPosition(deltax - 640, deltay - 400);
-    this.touches.length = 0;
-    this.touches.push(_event.touch.getLocation());
-    if (_node.getParent() == this.dropZones) {
-      this.canMove = true;
-    } else {
-      this.canMove = false;
-    }
-  }
-
-  TouchMove1(_node: cc.Node, _event: any) {
-    if (this.canMove) {
-      var delta = _event.touch.getDelta();
-
-      this.collider.x += delta.x;
-      this.collider.y += delta.y;
-
-      let touches = this.touches;
-      touches.push(_event.touch.getLocation());
-
-      const MIN_POINT_DISTANCE = 2;
-      let graphics = _node.getChildByName("line").getComponent(cc.Graphics);
-      graphics.clear();
-      let worldPos = this.node.convertToWorldSpaceAR(
-        cc.v2(_node.getPosition().x, _node.getPosition().y)
-      );
-      graphics.moveTo(touches[0].x - worldPos.x, touches[0].y - worldPos.y);
-      let lastIndex = 0;
-      for (let i = 1, l = touches.length; i < l; i++) {
-        if (touches[i].sub(touches[lastIndex]).mag() < MIN_POINT_DISTANCE) {
-          continue;
-        }
-        lastIndex = i;
-      }
-      graphics.lineTo(
-        touches[lastIndex].x - worldPos.x,
-        touches[lastIndex].y - worldPos.y
-      );
-
-      graphics.stroke();
-      for (let i = 0; i < this.optionsNode.children.length; i++) {
-        var _nodeWorldSpacePos = _node.parent.convertToWorldSpaceAR(
-          this.collider.getPosition()
-        );
-        var _actualPosition =
-          this.optionsNode.children[i].convertToNodeSpaceAR(_nodeWorldSpacePos);
-        if (
-          cc.Intersection.pointInPolygon(
-            new cc.Vec2(_actualPosition.x, _actualPosition.y),
-            this.optionsNode.children[i].getComponent(cc.PolygonCollider).points
-          ) &&
-          (!this.droppedBool[i] ||
-            _node.name == this.dropZones.children[i].name)
-        ) {
-          this.Feedback(this.optionsNode.children[i], _node, i);
-          this.canMove = false;
-          break;
-        }
-        // if (this.collider.getBoundingBox().contains(this.optionsNode.children[i].getPosition())) {
-        //     this.Feedback(this.optionsNode.children[i], _node, i);
-        //     this.canMove = false;
-        //     break;
-        // }
-      }
-    }
-  }
-
-  Feedback(_node: cc.Node, _dropNode: cc.Node, number: number) {
-    console.log("feedback called!!!!!");
-    this.canMove = false;
-    if (_node.name == _dropNode.name) {
-      this.answeredCount++;
-      cc.audioEngine.stopAllEffects();
-      console.log("correctAnswer--" + globalVariables.Instance.currentLevel);
-      cc.tween(this.node.getChildByName("questionPanel"))
-        .to(1, { y: 1500 }, { easing: "sineInOut" })
-        .start();
-      this.node
-        .getChildByName("questionPanel")
-        .getChildByName("sound")
-        .getComponent(cc.Button).interactable = false;
-      cc.audioEngine.playEffect(this.popSound[0], false);
-      this.callPositiveRection(_dropNode, _node);
-    } else {
-      this.wrongAnswerCount++;
-      console.log("wrongAnswer--" + globalVariables.Instance.currentLevel);
-      this.callNegativeRection(_node);
     }
   }
 }

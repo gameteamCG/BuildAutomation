@@ -135,8 +135,8 @@ var gameplay = /** @class */ (function (_super) {
         console.log("levelStarted--" + globalVariables_1.default.Instance.currentLevel);
         this.node.getChildByName("bg").getComponent(cc.Sprite).spriteFrame =
             StartGame_1.default.Instance.mainBg;
-        this.totalAnswers =
-            StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1].numberOfLeftOptions;
+        this.answerArray = ["1"];
+        this.totalAnswers = 1;
         this.UpdateJSONData();
     };
     gameplay.prototype.UpdateJSONData = function () {
@@ -349,7 +349,6 @@ var gameplay = /** @class */ (function (_super) {
         ProgressBar_1.default.Instance.ProgressFill(globalVariables_1.default.Instance.currentLevel - 1);
         StartGame_1.default.Instance.node.getChildByName("progress").opacity = 255;
         // this.answerArray = [startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].correctAnswerNum];
-        this.answerArray[0] = "1";
         // this.OptionsLayout();
         if (StartGame_1.default.Instance.jockeyName == "bag") {
             this.positiveAudio = this.bagPositive;
@@ -374,52 +373,38 @@ var gameplay = /** @class */ (function (_super) {
     };
     gameplay.prototype.SubscribeEvents = function () {
         var _this = this;
-        this.collider = this.node.getChildByName("collider");
-        for (var i = 0; i < this.dropZones.children.length; i++) {
-            this.droppedBool[i] = false;
-        }
         this.optionsNode.children.forEach(function (element) {
-            element.getChildByName("line").getComponent(cc.Graphics).strokeColor =
-                element.color;
-            element.getChildByName("line").getComponent(cc.Graphics).moveTo(0, 0);
-            element.getChildByName("line").getComponent(cc.Graphics).lineTo(0.1, 0);
-            element.getChildByName("line").getComponent(cc.Graphics).lineTo(-0.11, 0);
-            element.getChildByName("line").getComponent(cc.Graphics).stroke();
-            element.getChildByName("line").getComponent(cc.Graphics).lineWidth = 10;
-            element.on("touchstart", function (event) {
-                this.TouchStart(element, event);
-            }, _this);
-            element.on("touchmove", function (event) {
-                this.TouchMove(element, event);
-            }, _this);
-            element.on("touchend", function (event) {
-                this.TouchEnd(element, event);
-            }, _this);
-            element.on("touchcancel", function (event) {
-                this.TouchEnd(element, event);
-            }, _this);
+            element.on("touchend", function () { return _this.OnOptionTap(element); }, _this);
         });
-        this.dropZones.children.forEach(function (element) {
-            element.getChildByName("line").getComponent(cc.Graphics).strokeColor =
-                element.color;
-            element.getChildByName("line").getComponent(cc.Graphics).moveTo(0, 0);
-            element.getChildByName("line").getComponent(cc.Graphics).lineTo(0.1, 0);
-            element.getChildByName("line").getComponent(cc.Graphics).lineTo(-0.11, 0);
-            element.getChildByName("line").getComponent(cc.Graphics).stroke();
-            element.getChildByName("line").getComponent(cc.Graphics).lineWidth = 10;
-            element.on("touchstart", function (event) {
-                this.TouchStart1(element, event);
-            }, _this);
-            element.on("touchmove", function (event) {
-                this.TouchMove1(element, event);
-            }, _this);
-            element.on("touchend", function (event) {
-                this.TouchEnd(element, event);
-            }, _this);
-            element.on("touchcancel", function (event) {
-                this.TouchEnd(element, event);
-            }, _this);
-        });
+    };
+    gameplay.prototype.OnOptionTap = function (_node) {
+        if (!this.canMove)
+            return;
+        this.canMove = false;
+        if (!this.isFirstClick) {
+            this.isFirstClick = true;
+            console.log("firstClick--" + globalVariables_1.default.Instance.currentLevel);
+        }
+        this.node.getChildByName("hand").active = false;
+        if (this.answerArray.indexOf(_node.name) != -1) {
+            this.answeredCount++;
+            cc.audioEngine.stopAllEffects();
+            console.log("correctAnswer--" + globalVariables_1.default.Instance.currentLevel);
+            cc.tween(this.node.getChildByName("questionPanel"))
+                .to(1, { y: 1500 }, { easing: "sineInOut" })
+                .start();
+            this.node
+                .getChildByName("questionPanel")
+                .getChildByName("sound")
+                .getComponent(cc.Button).interactable = false;
+            cc.audioEngine.playEffect(this.popSound[0], false);
+            this.callPositiveRection(_node);
+        }
+        else {
+            this.wrongAnswerCount++;
+            console.log("wrongAnswer--" + globalVariables_1.default.Instance.currentLevel);
+            this.callNegativeRection(_node);
+        }
     };
     gameplay.prototype.getRandomNumber = function (min, max) {
         var _number = Math.random();
@@ -472,6 +457,10 @@ var gameplay = /** @class */ (function (_super) {
         //     posX = -300;
         // }
         this.scheduleOnce(function () {
+            if (_this.dropZones.children.length == 0) {
+                _this.callOptionIn();
+                return;
+            }
             var delay = 0.5;
             var _loop_7 = function (i) {
                 _this.dropZones.children[i - 1].scale = 0;
@@ -533,13 +522,9 @@ var gameplay = /** @class */ (function (_super) {
     gameplay.prototype.PlayHandAnimation = function () {
         var _this = this;
         var hand = this.node.getChildByName("hand");
-        var pos1 = this.dropZones.getChildByName("1").getPosition();
-        var pos2 = this.optionsNode.getChildByName("1").getPosition();
-        // hand.setParent(this.dropZones.getChildByName("1"));
-        hand.setPosition(pos1);
-        cc.tween(hand)
-            .to(2, { x: pos2.x, y: pos2.y }, { easing: "sineInOut" })
-            .start();
+        hand.active = true;
+        hand.opacity = 255;
+        hand.setPosition(this.optionsNode.getChildByName(this.answerArray[0]).getPosition());
         hand.getComponent(cc.Animation).play();
         this.scheduleOnce(function () {
             if (hand.activeInHierarchy && hand.opacity == 255) {
@@ -559,7 +544,6 @@ var gameplay = /** @class */ (function (_super) {
             }
             this.canMove = true;
             if (globalVariables_1.default.Instance.currentLevel == 1) {
-                // PLAY CONNECT HAND ANIMATION
                 this.PlayHandAnimation();
             }
         }
@@ -584,7 +568,6 @@ var gameplay = /** @class */ (function (_super) {
                         .getComponent(sp.Skeleton)
                         .setAnimation(0, "idle", true);
                     if (globalVariables_1.default.Instance.currentLevel == 1) {
-                        // PLAY CONNECT HAND ANIMATION
                         _this.PlayHandAnimation();
                     }
                 }
@@ -603,7 +586,6 @@ var gameplay = /** @class */ (function (_super) {
                                 .setAnimation(0, "idle", true);
                             _this.canMove = true;
                             if (globalVariables_1.default.Instance.currentLevel == 1) {
-                                // PLAY CONNECT HAND ANIMATION
                                 _this.PlayHandAnimation();
                             }
                         }, _this.currentJcokey.getComponent(sp.Skeleton).findAnimation("intro_end").duration);
@@ -665,65 +647,37 @@ var gameplay = /** @class */ (function (_super) {
             console.log("starsEarned--3");
         }
     };
-    gameplay.prototype.callPositiveRection = function (_node1, _node2) {
+    gameplay.prototype.callPositiveRection = function (_option) {
         var _this = this;
-        var _clone1 = cc.instantiate(_node1);
-        var _clone2 = cc.instantiate(_node2);
-        this.node.getChildByName("overlay").active = true;
-        _clone1.setParent(this.node.getChildByName("overlay"));
-        _clone2.setParent(this.node.getChildByName("overlay"));
-        _node1.destroy();
-        _node2.destroy();
+        var clue = this.dropZones.getChildByName("1");
+        var nodes = clue ? [clue, _option] : [_option];
+        var posX = clue ? [-170, 170] : [0];
+        var overlay = this.node.getChildByName("overlay");
+        var audioNum = parseInt(_option.name) - 1;
+        overlay.active = true;
+        cc.audioEngine.playEffect(this.positiveSound[0], false);
+        nodes.forEach(function (node, i) {
+            var clone = cc.instantiate(node);
+            clone.setParent(overlay);
+            node.destroy();
+            cc.tween(clone)
+                .to(0.5, { width: 400, height: 400, x: posX[i], y: 0 }, { easing: "sineInOut" })
+                .start();
+            [clone.children[1], clone.children[2]].forEach(function (child) {
+                cc.tween(child)
+                    .to(0.5, { width: 320, height: 320, scale: 1 }, { easing: "sineInOut" })
+                    .start();
+            });
+        });
         this.dropZones.active = false;
         this.optionsNode.active = false;
-        cc.audioEngine.playEffect(this.positiveSound[0], false);
-        cc.tween(_clone1)
-            .to(0.5, { width: 400, height: 400 }, { easing: "sineInOut" })
-            .start();
-        cc.tween(_clone1.children[1])
-            .to(0.5, { width: 320, height: 320 }, { easing: "sineInOut" })
-            .start();
-        cc.tween(_clone1.children[1])
-            .to(0.5, { scale: 1 }, { easing: "sineInOut" })
-            .start();
-        cc.tween(_clone1.children[2])
-            .to(0.5, { width: 320, height: 320 }, { easing: "sineInOut" })
-            .start();
-        cc.tween(_clone1.children[2])
-            .to(0.5, { scale: 1 }, { easing: "sineInOut" })
-            .start();
-        cc.tween(_clone1)
-            .to(0.5, { x: -170, y: 0 }, { easing: "sineInOut" })
-            .start();
-        cc.tween(_clone2)
-            .to(0.5, { width: 400, height: 400 }, { easing: "sineInOut" })
-            .start();
-        cc.tween(_clone2.children[1])
-            .to(0.5, { width: 320, height: 320 }, { easing: "sineInOut" })
-            .start();
-        cc.tween(_clone2.children[1])
-            .to(0.5, { scale: 1 }, { easing: "sineInOut" })
-            .start();
-        cc.tween(_clone2.children[2])
-            .to(0.5, { width: 320, height: 320 }, { easing: "sineInOut" })
-            .start();
-        cc.tween(_clone2.children[2])
-            .to(0.5, { scale: 1 }, { easing: "sineInOut" })
-            .start();
-        cc.tween(_clone2)
-            .to(0.5, { x: 170, y: 0 }, { easing: "sineInOut" })
-            .start();
         this.scheduleOnce(function () {
-            var audioNum = parseInt(_clone1.name);
-            audioNum -= 1;
-            console.log("audio Number = ", audioNum);
             var vo = _this.correctAudio[audioNum];
-            cc.audioEngine.playEffect(vo, false);
+            if (vo)
+                cc.audioEngine.playEffect(vo, false);
             _this.node.getChildByName("confetti").setPosition(0, 0);
             _this.node.getChildByName("confetti").getComponent(cc.Animation).play();
-            _this.scheduleOnce(function () {
-                _this.callJockey();
-            }, vo ? vo.duration : 0.7);
+            _this.scheduleOnce(function () { return _this.callJockey(); }, vo ? vo.duration : 0.7);
         }, 0.5);
     };
     gameplay.prototype.callJockey = function () {
@@ -1049,7 +1003,6 @@ var gameplay = /** @class */ (function (_super) {
             else if (StartGame_1.default.Instance.jockeyName == "supercub") {
                 if (anim[currentClipNum] == "negative_1" ||
                     anim[currentClipNum] == "negative_2") {
-                    //play bulb break if needed
                     _this.currentJcokey
                         .getComponent(sp.Skeleton)
                         .setAnimation(0, anim[currentClipNum] + "_start", false);
@@ -1124,7 +1077,6 @@ var gameplay = /** @class */ (function (_super) {
         var paddingBetweenOptions = 10;
         var totalHeight = 0;
         var maxWidth = 0;
-        // Calculate the total height and the maximum width of the options
         for (var i = 0; i < optionNodes.length; i++) {
             var option = optionNodes[i];
             var optionWidth = option.width;
@@ -1138,19 +1090,14 @@ var gameplay = /** @class */ (function (_super) {
         var totalHeightWithPadding = totalHeight + (optionNodes.length - 1) * paddingBetweenOptions;
         var scaleFactor = Math.min(1, availableHeight / totalHeightWithPadding);
         var accumulatedHeight = 0;
-        // Position each option node vertically
         for (var i = 0; i < optionNodes.length; i++) {
             var option = optionNodes[i];
-            // Calculate the scale factor for the option
             var optionScaleFactor = scaleFactor;
-            // Scale the option
             option.width *= optionScaleFactor;
             option.height *= optionScaleFactor;
-            // Calculate position based on anchor and scaled size
             var posY = accumulatedHeight + option.height * option.anchorY;
             option.y = posY - optionsLayout.height * optionsLayout.anchorY;
             accumulatedHeight += option.height + paddingBetweenOptions;
-            // Scale and position children nodes proportionally
             for (var _i = 0, _a = option.children; _i < _a.length; _i++) {
                 var subChild = _a[_i];
                 subChild.x *= optionScaleFactor;
@@ -1164,13 +1111,10 @@ var gameplay = /** @class */ (function (_super) {
     gameplay.prototype.reverseOptionsLayout = function (_node) {
         var optionsLayout = _node;
         var optionNodes = optionsLayout.children;
-        // Create an array to hold the new positions
         var newPositions = [];
-        // Calculate new positions in reverse order
         for (var i = optionNodes.length - 1; i >= 0; i--) {
             newPositions.push(optionNodes[i].y);
         }
-        // Update the positions of the options
         for (var i = 0; i < optionNodes.length; i++) {
             optionNodes[i].y = newPositions[i];
         }
@@ -1195,173 +1139,16 @@ var gameplay = /** @class */ (function (_super) {
         }
         if (_node.name == this.optionsNode.name) {
             var children = optionsLayout.children;
-            // Create an array to store the original positions
             var originalPositions = [];
-            // Store the original positions of the children nodes
             for (var i = 0; i < children.length; i++) {
                 originalPositions.push(children[i].position.clone());
             }
-            // Shuffle the positions randomly
             for (var i = children.length - 1; i > 0; i--) {
                 var j = Math.floor(Math.random() * (i + 1));
                 var temp = children[i].position.clone();
                 children[i].setPosition(children[j].position);
                 children[j].setPosition(temp);
             }
-        }
-    };
-    gameplay.prototype.TouchStart = function (_node, _event) {
-        if (!this.canMove) {
-            return;
-        }
-        if (!this.isFirstClick) {
-            this.isFirstClick = true;
-            console.log("firstClick--" + globalVariables_1.default.Instance.currentLevel);
-        }
-        this.node.getChildByName("hand").opacity = 0;
-        //console.log("movement fix start : ",this.dropZones.getChildByName("1"));
-        if (!this.isFirstClick) {
-            this.isFirstClick = true;
-            console.log("firstClick--" + globalVariables_1.default.Instance.currentLevel);
-        }
-        var deltax = _event.touch.getLocationX();
-        var deltay = _event.touch.getLocationY();
-        this.collider.setPosition(deltax - 640, deltay - 400);
-        this.touches.length = 0;
-        this.touches.push(_event.touch.getLocation());
-        if (_node.getParent() == this.optionsNode) {
-            this.canMove = true;
-        }
-        else {
-            this.canMove = false;
-        }
-    };
-    gameplay.prototype.TouchMove = function (_node, _event) {
-        this.node.getChildByName("hand").active = false;
-        //console.log("Touch move : ");
-        if (this.canMove) {
-            var delta = _event.touch.getDelta();
-            this.collider.x += delta.x;
-            this.collider.y += delta.y;
-            var touches = this.touches;
-            touches.push(_event.touch.getLocation());
-            var MIN_POINT_DISTANCE = 2;
-            var graphics = _node.getChildByName("line").getComponent(cc.Graphics);
-            graphics.clear();
-            var worldPos = this.node.convertToWorldSpaceAR(cc.v2(_node.getPosition().x, _node.getPosition().y));
-            graphics.moveTo(touches[0].x - worldPos.x, touches[0].y - worldPos.y);
-            var lastIndex = 0;
-            for (var i = 1, l = touches.length; i < l; i++) {
-                if (touches[i].sub(touches[lastIndex]).mag() < MIN_POINT_DISTANCE) {
-                    continue;
-                }
-                lastIndex = i;
-            }
-            graphics.lineTo(touches[lastIndex].x - worldPos.x, touches[lastIndex].y - worldPos.y);
-            graphics.stroke();
-            for (var i = 0; i < this.dropZones.children.length; i++) {
-                var _nodeWorldSpacePos = _node.parent.convertToWorldSpaceAR(this.collider.getPosition());
-                var _actualPosition = this.dropZones.children[i].convertToNodeSpaceAR(_nodeWorldSpacePos);
-                if (cc.Intersection.pointInPolygon(new cc.Vec2(_actualPosition.x, _actualPosition.y), this.dropZones.children[i].getComponent(cc.PolygonCollider).points) &&
-                    (!this.droppedBool[i] ||
-                        _node.name == this.dropZones.children[i].name)) {
-                    //console.log("inside touch move @@@@@@@")
-                    this.Feedback(_node, this.dropZones.children[i], i);
-                    this.canMove = false;
-                    break;
-                }
-                // if (this.collider.getBoundingBox().contains(this.dropZones.children[i].getPosition())) {
-                //     this.Feedback(_node, this.dropZones.children[i], i);
-                //     this.canMove = false;
-                //     break;
-                // }
-            }
-        }
-    };
-    gameplay.prototype.TouchEnd = function (_node, _event) {
-        _node.getChildByName("line").getComponent(cc.Graphics).clear();
-    };
-    gameplay.prototype.TouchStart1 = function (_node, _event) {
-        if (!this.canMove) {
-            return;
-        }
-        if (!this.isFirstClick) {
-            this.isFirstClick = true;
-            console.log("firstClick--" + globalVariables_1.default.Instance.currentLevel);
-        }
-        this.node.getChildByName("hand").opacity = 0;
-        var deltax = _event.touch.getLocationX();
-        var deltay = _event.touch.getLocationY();
-        this.collider.setPosition(deltax - 640, deltay - 400);
-        this.touches.length = 0;
-        this.touches.push(_event.touch.getLocation());
-        if (_node.getParent() == this.dropZones) {
-            this.canMove = true;
-        }
-        else {
-            this.canMove = false;
-        }
-    };
-    gameplay.prototype.TouchMove1 = function (_node, _event) {
-        if (this.canMove) {
-            var delta = _event.touch.getDelta();
-            this.collider.x += delta.x;
-            this.collider.y += delta.y;
-            var touches = this.touches;
-            touches.push(_event.touch.getLocation());
-            var MIN_POINT_DISTANCE = 2;
-            var graphics = _node.getChildByName("line").getComponent(cc.Graphics);
-            graphics.clear();
-            var worldPos = this.node.convertToWorldSpaceAR(cc.v2(_node.getPosition().x, _node.getPosition().y));
-            graphics.moveTo(touches[0].x - worldPos.x, touches[0].y - worldPos.y);
-            var lastIndex = 0;
-            for (var i = 1, l = touches.length; i < l; i++) {
-                if (touches[i].sub(touches[lastIndex]).mag() < MIN_POINT_DISTANCE) {
-                    continue;
-                }
-                lastIndex = i;
-            }
-            graphics.lineTo(touches[lastIndex].x - worldPos.x, touches[lastIndex].y - worldPos.y);
-            graphics.stroke();
-            for (var i = 0; i < this.optionsNode.children.length; i++) {
-                var _nodeWorldSpacePos = _node.parent.convertToWorldSpaceAR(this.collider.getPosition());
-                var _actualPosition = this.optionsNode.children[i].convertToNodeSpaceAR(_nodeWorldSpacePos);
-                if (cc.Intersection.pointInPolygon(new cc.Vec2(_actualPosition.x, _actualPosition.y), this.optionsNode.children[i].getComponent(cc.PolygonCollider).points) &&
-                    (!this.droppedBool[i] ||
-                        _node.name == this.dropZones.children[i].name)) {
-                    this.Feedback(this.optionsNode.children[i], _node, i);
-                    this.canMove = false;
-                    break;
-                }
-                // if (this.collider.getBoundingBox().contains(this.optionsNode.children[i].getPosition())) {
-                //     this.Feedback(this.optionsNode.children[i], _node, i);
-                //     this.canMove = false;
-                //     break;
-                // }
-            }
-        }
-    };
-    gameplay.prototype.Feedback = function (_node, _dropNode, number) {
-        console.log("feedback called!!!!!");
-        this.canMove = false;
-        if (_node.name == _dropNode.name) {
-            this.answeredCount++;
-            cc.audioEngine.stopAllEffects();
-            console.log("correctAnswer--" + globalVariables_1.default.Instance.currentLevel);
-            cc.tween(this.node.getChildByName("questionPanel"))
-                .to(1, { y: 1500 }, { easing: "sineInOut" })
-                .start();
-            this.node
-                .getChildByName("questionPanel")
-                .getChildByName("sound")
-                .getComponent(cc.Button).interactable = false;
-            cc.audioEngine.playEffect(this.popSound[0], false);
-            this.callPositiveRection(_dropNode, _node);
-        }
-        else {
-            this.wrongAnswerCount++;
-            console.log("wrongAnswer--" + globalVariables_1.default.Instance.currentLevel);
-            this.callNegativeRection(_node);
         }
     };
     __decorate([

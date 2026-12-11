@@ -1,7 +1,7 @@
 {
   "__type__": "cc.SpriteFrame",
   "content": {
-    "name": "bg",
+    "name": "BG",
     "texture": "be9f42df-7cfb-455d-9f7f-2310c77478d8",
     "atlas": "",
     "rect": [
