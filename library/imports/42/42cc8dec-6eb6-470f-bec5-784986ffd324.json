@@ -1,0 +1,28 @@
+{
+  "__type__": "cc.SpriteFrame",
+  "content": {
+    "name": "cluenew",
+    "texture": "ddfdb3ed-b141-42aa-b7c7-56110e1fcf69",
+    "atlas": "",
+    "rect": [
+      145,
+      0,
+      211,
+      467
+    ],
+    "offset": [
+      0,
+      17
+    ],
+    "originalSize": [
+      501,
+      501
+    ],
+    "capInsets": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

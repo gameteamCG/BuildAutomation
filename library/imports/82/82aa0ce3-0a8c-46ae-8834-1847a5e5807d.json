@@ -1,0 +1,28 @@
+{
+  "__type__": "cc.SpriteFrame",
+  "content": {
+    "name": "tienew",
+    "texture": "142d144a-5f73-4d49-bdea-a6777c49f156",
+    "atlas": "",
+    "rect": [
+      177,
+      49,
+      161,
+      390
+    ],
+    "offset": [
+      7,
+      6.5
+    ],
+    "originalSize": [
+      501,
+      501
+    ],
+    "capInsets": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

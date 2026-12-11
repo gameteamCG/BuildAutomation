@@ -1,0 +1,28 @@
+{
+  "__type__": "cc.SpriteFrame",
+  "content": {
+    "name": "sealnew",
+    "texture": "d5d80bf7-bbfc-45e7-b9ff-ccefcf6570d0",
+    "atlas": "",
+    "rect": [
+      47,
+      35,
+      395,
+      413
+    ],
+    "offset": [
+      -6,
+      9
+    ],
+    "originalSize": [
+      501,
+      501
+    ],
+    "capInsets": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

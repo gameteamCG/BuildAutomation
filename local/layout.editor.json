@@ -13,13 +13,13 @@
         "type": "dock-h",
         "children": [
           {
-            "width": 265.28125,
+            "width": 265,
             "height": 602,
             "type": "dock-v",
             "children": [
               {
-                "width": 265.28125,
-                "height": 302.03125,
+                "width": 265,
+                "height": 302,
                 "type": "panel",
                 "active": 0,
                 "children": [
@@ -27,8 +27,8 @@
                 ]
               },
               {
-                "width": 265.28125,
-                "height": 296.96875,
+                "width": 265,
+                "height": 297,
                 "type": "panel",
                 "active": 0,
                 "children": [
@@ -38,13 +38,13 @@
             ]
           },
           {
-            "width": 690.453125,
+            "width": 691,
             "height": 602,
             "type": "dock-v",
             "children": [
               {
-                "width": 690.453125,
-                "height": 302.03125,
+                "width": 691,
+                "height": 302,
                 "type": "panel",
                 "active": 0,
                 "children": [
@@ -52,8 +52,8 @@
                 ]
               },
               {
-                "width": 690.453125,
-                "height": 296.96875,
+                "width": 691,
+                "height": 297,
                 "type": "panel",
                 "active": 2,
                 "children": [
@@ -65,7 +65,7 @@
             ]
           },
           {
-            "width": 388.265625,
+            "width": 388,
             "height": 602,
             "type": "panel",
             "active": 0,
@@ -107,8 +107,8 @@
     "builder": {
       "x": -8,
       "y": -8,
-      "width": 1552,
-      "height": 832
+      "width": 1382,
+      "height": 736
     }
   },
   "panelLabelWidth": {}

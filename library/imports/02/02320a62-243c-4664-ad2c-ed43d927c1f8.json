@@ -1,0 +1,28 @@
+{
+  "__type__": "cc.SpriteFrame",
+  "content": {
+    "name": "pienew",
+    "texture": "19fe678d-0e27-476a-8852-c8186e8046f9",
+    "atlas": "",
+    "rect": [
+      81,
+      95,
+      345,
+      387
+    ],
+    "offset": [
+      3,
+      -38
+    ],
+    "originalSize": [
+      501,
+      501
+    ],
+    "capInsets": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

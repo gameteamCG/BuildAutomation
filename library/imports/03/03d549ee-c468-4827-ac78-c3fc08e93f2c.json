@@ -1,0 +1,28 @@
+{
+  "__type__": "cc.SpriteFrame",
+  "content": {
+    "name": "rainnew",
+    "texture": "a742a14b-aadb-4fbb-8231-83bfbb4717d1",
+    "atlas": "",
+    "rect": [
+      68,
+      0,
+      424,
+      464
+    ],
+    "offset": [
+      29.5,
+      18.5
+    ],
+    "originalSize": [
+      501,
+      501
+    ],
+    "capInsets": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

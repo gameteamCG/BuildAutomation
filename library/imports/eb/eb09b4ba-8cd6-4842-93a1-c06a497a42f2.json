@@ -1,0 +1,28 @@
+{
+  "__type__": "cc.SpriteFrame",
+  "content": {
+    "name": "beachnew",
+    "texture": "76c679fa-bd90-442a-bfa7-416d298eb643",
+    "atlas": "",
+    "rect": [
+      90,
+      11,
+      330,
+      448
+    ],
+    "offset": [
+      4.5,
+      15.5
+    ],
+    "originalSize": [
+      501,
+      501
+    ],
+    "capInsets": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}
