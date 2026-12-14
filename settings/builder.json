@@ -1,5 +1,5 @@
 {
-  "title": "CocosGamesCG",
+  "title": "Jaipuria_Letter_Ww_Nursery_Jan_week30_day1",
   "packageName": "org.cocos2d.demo",
   "startScene": "ebbfd67d-8bd5-4775-bed9-f5fe9f32faef",
   "excludeScenes": [
@@ -54,5 +54,10 @@
     "recordPath": ""
   },
   "appBundle": false,
-  "agreements": {}
+  "agreements": {},
+  "harmonyos-next": {
+    "packageName": "org.cocos2d.demo",
+    "REMOTE_SERVER_ROOT": "",
+    "jsEngine": "JSVM"
+  }
 }
