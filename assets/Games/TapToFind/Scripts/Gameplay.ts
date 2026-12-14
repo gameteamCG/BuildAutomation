@@ -300,12 +300,12 @@ export default class Gameplay extends cc.Component {
             let _laypout1posX: number[] = [-395.5, -110.5, 174.5, 459.5, 459.5];
             let _laypout1posY: number[] = [-200, 50, -150, 50, 0];
             for (let i = 0; i < _optionParent.children.length; i++) {
-                _optionParent.children[i].setPosition(_laypout1posX[i], _laypout1posY[i]);
+                _optionParent.children[i].setPosition(_laypout1posX[i], -100);
                 if (startGame.Instance.currentLevel == 5) {
                     _optionParent.children[i].scale = 0.7;
                 }
                 else {
-                    _optionParent.children[i].scale = 1;
+                    _optionParent.children[i].scale = 0.9;
                 }
             }
         }

@@ -323,12 +323,12 @@ var Gameplay = /** @class */ (function (_super) {
             var _laypout1posX = [-395.5, -110.5, 174.5, 459.5, 459.5];
             var _laypout1posY = [-200, 50, -150, 50, 0];
             for (var i = 0; i < _optionParent.children.length; i++) {
-                _optionParent.children[i].setPosition(_laypout1posX[i], _laypout1posY[i]);
+                _optionParent.children[i].setPosition(_laypout1posX[i], -100);
                 if (StartGame_1.default.Instance.currentLevel == 5) {
                     _optionParent.children[i].scale = 0.7;
                 }
                 else {
-                    _optionParent.children[i].scale = 1;
+                    _optionParent.children[i].scale = 0.9;
                 }
             }
         }
