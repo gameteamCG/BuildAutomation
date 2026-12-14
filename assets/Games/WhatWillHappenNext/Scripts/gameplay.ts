@@ -100,6 +100,7 @@ export default class NewClass extends cc.Component {
   currentJcokey: cc.Node = null;
 
   correctAudio: cc.AudioClip = null;
+  reiterationAudio: cc.AudioClip = null;
 
   private optionsNode: cc.Node = null;
 
@@ -178,6 +179,16 @@ export default class NewClass extends cc.Component {
         this.correctAudio = audioClip;
       });
 
+      if (q.reiterationAudioName) {
+        cc.loader.load(q.reiterationAudioName, (err, audioClip) => {
+          if (err) {
+            console.error("Failed to load audio clip:", err);
+            return;
+          }
+          this.reiterationAudio = audioClip;
+        });
+      }
+
       if (q.commonOptionImageName != "") {
         cc.loader.load(q.commonOptionImageName, (err, texture) => {
           if (err) {
@@ -247,6 +258,12 @@ export default class NewClass extends cc.Component {
       this.loadAudioClip(q.correctAudioName, (AudioClip) => {
         this.correctAudio = AudioClip;
       });
+
+      if (q.reiterationAudioName) {
+        this.loadAudioClip(q.reiterationAudioName, (AudioClip) => {
+          this.reiterationAudio = AudioClip;
+        });
+      }
 
       if (q.commonOptionImageName != "") {
         this.loadSpriteFrame(q.commonOptionImageName, (spriteFrame) => {
@@ -625,30 +642,41 @@ export default class NewClass extends cc.Component {
     cc.tween(_node).to(0.5, { y: 0 }, { easing: "sineInOut" }).start();
 
     this.scheduleOnce(() => {
-      this.node.getChildByName("QuestionBox").active = false;
-      this.node.getChildByName("Option").active = false;
-
-      this.setNextScreen();
-      this.node.getChildByName("nextScreen").active = true;
-      cc.audioEngine.playEffect(this.correctAudio, false);
+      let wait = 0;
+      if (this.reiterationAudio) {
+        cc.audioEngine.playEffect(this.reiterationAudio, false);
+        wait = this.reiterationAudio.duration + 0.3;
+      }
 
       this.scheduleOnce(() => {
-        this.node.getChildByName("confetti").setPosition(0, 0);
-        this.node.getChildByName("confetti").getComponent(cc.Animation).play();
-        cc.audioEngine.playEffect(this.positiveSound[0], false);
+        this.node.getChildByName("QuestionBox").active = false;
+        this.node.getChildByName("Option").active = false;
+
+        this.setNextScreen();
+        this.node.getChildByName("nextScreen").active = true;
+        cc.audioEngine.playEffect(this.correctAudio, false);
 
         this.scheduleOnce(() => {
-          ProgressBar.Instance.createStarTrails(6, this.node);
+          this.node.getChildByName("confetti").setPosition(0, 0);
+          this.node
+            .getChildByName("confetti")
+            .getComponent(cc.Animation)
+            .play();
+          cc.audioEngine.playEffect(this.positiveSound[0], false);
+
           this.scheduleOnce(() => {
-            ProgressBar.Instance.ProgressFill(
-              globalVariables.Instance.currentLevel
-            );
+            ProgressBar.Instance.createStarTrails(6, this.node);
             this.scheduleOnce(() => {
-              this.callJockey();
-            }, 1);
-          }, 1.5);
-        }, 0.7);
-      }, this.correctAudio.duration);
+              ProgressBar.Instance.ProgressFill(
+                globalVariables.Instance.currentLevel
+              );
+              this.scheduleOnce(() => {
+                this.callJockey();
+              }, 1);
+            }, 1.5);
+          }, 0.7);
+        }, this.correctAudio.duration);
+      }, wait);
     }, 1);
   }
 

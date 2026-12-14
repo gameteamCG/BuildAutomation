@@ -12,7 +12,7 @@
     {
       "questionText": "Animal: horse",
       "questionImageName": "t41.png",
-      "questionBoxImageName": "qbox.png",
+      "reiterationAudioName": "r1.mp3",
       "questionAudioName": "tensnson.mp3",
       "shouldPlayQuestionAudio": true,
       "commonOptionImageName": "sm2.png",
@@ -25,7 +25,7 @@
     {
       "questionText": "Animal: horse",
       "questionImageName": "t42.png",
-      "questionBoxImageName": "qbox.png",
+      "reiterationAudioName": "r2.mp3",
       "questionAudioName": "tensnson.mp3",
       "shouldPlayQuestionAudio": true,
       "commonOptionImageName": "sm2.png",
@@ -38,7 +38,7 @@
     {
       "questionText": "Animal: horse",
       "questionImageName": "t43.png",
-      "questionBoxImageName": "qbox.png",
+      "reiterationAudioName": "r3.mp3",
       "questionAudioName": "tensnson.mp3",
       "shouldPlayQuestionAudio": true,
       "commonOptionImageName": "sm2.png",
@@ -51,7 +51,7 @@
     {
       "questionText": "Animal: horse",
       "questionImageName": "t44.png",
-      "questionBoxImageName": "qbox.png",
+      "reiterationAudioName": "r4.mp3",
       "questionAudioName": "tensnson.mp3",
       "shouldPlayQuestionAudio": true,
       "commonOptionImageName": "sm2.png",
@@ -64,7 +64,7 @@
     {
       "questionText": "Animal: horse",
       "questionImageName": "t45.png",
-      "questionBoxImageName": "qbox.png",
+      "reiterationAudioName": "r5.mp3",
       "questionAudioName": "tensnson.mp3",
       "shouldPlayQuestionAudio": true,
       "commonOptionImageName": "sm2.png",

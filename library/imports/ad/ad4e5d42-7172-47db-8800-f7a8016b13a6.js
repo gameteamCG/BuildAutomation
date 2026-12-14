@@ -71,6 +71,7 @@ var NewClass = /** @class */ (function (_super) {
         _this.star3Log = false;
         _this.currentJcokey = null;
         _this.correctAudio = null;
+        _this.reiterationAudio = null;
         _this.optionsNode = null;
         _this.questionBoxPosY = 0;
         return _this;
@@ -144,6 +145,15 @@ var NewClass = /** @class */ (function (_super) {
                 }
                 _this.correctAudio = audioClip;
             });
+            if (q.reiterationAudioName) {
+                cc.loader.load(q.reiterationAudioName, function (err, audioClip) {
+                    if (err) {
+                        console.error("Failed to load audio clip:", err);
+                        return;
+                    }
+                    _this.reiterationAudio = audioClip;
+                });
+            }
             if (q.commonOptionImageName != "") {
                 cc.loader.load(q.commonOptionImageName, function (err, texture) {
                     if (err) {
@@ -216,6 +226,11 @@ var NewClass = /** @class */ (function (_super) {
             this.loadAudioClip(q.correctAudioName, function (AudioClip) {
                 _this.correctAudio = AudioClip;
             });
+            if (q.reiterationAudioName) {
+                this.loadAudioClip(q.reiterationAudioName, function (AudioClip) {
+                    _this.reiterationAudio = AudioClip;
+                });
+            }
             if (q.commonOptionImageName != "") {
                 this.loadSpriteFrame(q.commonOptionImageName, function (spriteFrame) {
                     for (var i = 0; i < q.numberOfOptions; i++) {
@@ -565,25 +580,35 @@ var NewClass = /** @class */ (function (_super) {
         var _this = this;
         cc.tween(_node).to(0.5, { y: 0 }, { easing: "sineInOut" }).start();
         this.scheduleOnce(function () {
-            _this.node.getChildByName("QuestionBox").active = false;
-            _this.node.getChildByName("Option").active = false;
-            _this.setNextScreen();
-            _this.node.getChildByName("nextScreen").active = true;
-            cc.audioEngine.playEffect(_this.correctAudio, false);
+            var wait = 0;
+            if (_this.reiterationAudio) {
+                cc.audioEngine.playEffect(_this.reiterationAudio, false);
+                wait = _this.reiterationAudio.duration + 0.3;
+            }
             _this.scheduleOnce(function () {
-                _this.node.getChildByName("confetti").setPosition(0, 0);
-                _this.node.getChildByName("confetti").getComponent(cc.Animation).play();
-                cc.audioEngine.playEffect(_this.positiveSound[0], false);
+                _this.node.getChildByName("QuestionBox").active = false;
+                _this.node.getChildByName("Option").active = false;
+                _this.setNextScreen();
+                _this.node.getChildByName("nextScreen").active = true;
+                cc.audioEngine.playEffect(_this.correctAudio, false);
                 _this.scheduleOnce(function () {
-                    ProgressBar_1.default.Instance.createStarTrails(6, _this.node);
+                    _this.node.getChildByName("confetti").setPosition(0, 0);
+                    _this.node
+                        .getChildByName("confetti")
+                        .getComponent(cc.Animation)
+                        .play();
+                    cc.audioEngine.playEffect(_this.positiveSound[0], false);
                     _this.scheduleOnce(function () {
-                        ProgressBar_1.default.Instance.ProgressFill(globalVariables_1.default.Instance.currentLevel);
+                        ProgressBar_1.default.Instance.createStarTrails(6, _this.node);
                         _this.scheduleOnce(function () {
-                            _this.callJockey();
-                        }, 1);
-                    }, 1.5);
-                }, 0.7);
-            }, _this.correctAudio.duration);
+                            ProgressBar_1.default.Instance.ProgressFill(globalVariables_1.default.Instance.currentLevel);
+                            _this.scheduleOnce(function () {
+                                _this.callJockey();
+                            }, 1);
+                        }, 1.5);
+                    }, 0.7);
+                }, _this.correctAudio.duration);
+            }, wait);
         }, 1);
     };
     NewClass.prototype.callJockey = function () {
