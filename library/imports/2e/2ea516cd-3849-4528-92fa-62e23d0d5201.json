@@ -1,0 +1,28 @@
+{
+  "__type__": "cc.SpriteFrame",
+  "content": {
+    "name": "community-helpers",
+    "texture": "eb511e18-602f-4cf7-ba2a-482ac793fb4a",
+    "atlas": "",
+    "rect": [
+      0,
+      0,
+      712,
+      335
+    ],
+    "offset": [
+      -4,
+      2.5
+    ],
+    "originalSize": [
+      720,
+      340
+    ],
+    "capInsets": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}
