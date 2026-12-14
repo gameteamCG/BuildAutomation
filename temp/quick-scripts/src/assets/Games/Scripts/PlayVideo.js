@@ -60,18 +60,26 @@ var NewClass = /** @class */ (function (_super) {
     };
     NewClass.prototype.playAnimation = function () {
         var _this = this;
-        cc.tween(this.node.children[0]).to(0.5, { x: 0 }, { easing: "backInOut" }).start();
+        cc.tween(this.node.children[0])
+            .to(0.5, { x: 0 }, { easing: "backInOut" })
+            .start();
         var jockeyNode = this.node.children[0].getChildByName(this.jockeyName);
         jockeyNode.active = true;
         this.scheduleOnce(function () {
-            jockeyNode.getComponent(sp.Skeleton).setAnimation(0, _this.anim1Name, false);
+            jockeyNode
+                .getComponent(sp.Skeleton)
+                .setAnimation(0, _this.anim1Name, false);
             cc.audioEngine.playEffect(StartGame_1.default.Instance.introAudio1, false);
             _this.scheduleOnce(function () {
-                jockeyNode.getComponent(sp.Skeleton).setAnimation(0, _this.anim2Name, true);
+                jockeyNode
+                    .getComponent(sp.Skeleton)
+                    .setAnimation(0, _this.anim2Name, true);
                 cc.audioEngine.playEffect(StartGame_1.default.Instance.introAudio2, false);
                 _this.scheduleOnce(function () {
                     jockeyNode.getComponent(sp.Skeleton).setAnimation(0, "idle", true);
-                    cc.tween(_this.node.children[0]).to(0.5, { opacity: 0 }, { easing: "sineInOut" }).start();
+                    cc.tween(_this.node.children[0])
+                        .to(0.5, { opacity: 0 }, { easing: "sineInOut" })
+                        .start();
                     _this.scheduleOnce(function () {
                         _this.curtain.getComponent(cc.Animation).play();
                         _this.videoPlayerNode.active = true;
@@ -99,15 +107,21 @@ var NewClass = /** @class */ (function (_super) {
     // }
     NewClass.prototype.Play = function () {
         var _this = this;
-        this.videoPlayerNode.getComponent(cc.VideoPlayer).remoteURL = StartGame_1.default.Instance.videoLink;
+        this.videoPlayerNode.getComponent(cc.VideoPlayer).remoteURL =
+            StartGame_1.default.Instance.videoLink;
         this.jockeyName = StartGame_1.default.Instance.jockeyName;
         if (StartGame_1.default.Instance.jockeyName == "tlc") {
             this.node.getChildByName("tlc").active = false;
         }
         cc.audioEngine.playEffect(this.btnClick, false);
-        this.node.getChildByName("play").getComponent(cc.Button).interactable = false;
-        cc.tween(this.node.getChildByName("title")).to(1, { y: 800 }, { easing: "backInOut" }).start();
-        cc.tween(this.node.getChildByName("play")).to(1, { y: -800 }, { easing: "backInOut" }).start();
+        this.node.getChildByName("play").getComponent(cc.Button).interactable =
+            false;
+        cc.tween(this.node.getChildByName("title"))
+            .to(1, { y: 800 }, { easing: "backInOut" })
+            .start();
+        cc.tween(this.node.getChildByName("play"))
+            .to(1, { y: -800 }, { easing: "backInOut" })
+            .start();
         if (StartGame_1.default.Instance.introAudio1 && StartGame_1.default.Instance.introAudio2) {
             this.scheduleOnce(function () {
                 _this.playAnimation();

@@ -1,0 +1,28 @@
+{
+  "__type__": "cc.SpriteFrame",
+  "content": {
+    "name": "Q_L2",
+    "texture": "6b77eb9a-9133-4b79-a362-0a61e7e293da",
+    "atlas": "",
+    "rect": [
+      41,
+      96,
+      218,
+      91
+    ],
+    "offset": [
+      -0.5,
+      9
+    ],
+    "originalSize": [
+      301,
+      301
+    ],
+    "capInsets": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

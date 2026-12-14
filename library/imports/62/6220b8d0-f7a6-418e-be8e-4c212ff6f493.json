@@ -1,0 +1,28 @@
+{
+  "__type__": "cc.SpriteFrame",
+  "content": {
+    "name": "OPT1_L1",
+    "texture": "309b421b-ef1d-455d-8580-309ced99bcc9",
+    "atlas": "",
+    "rect": [
+      44,
+      96,
+      218,
+      91
+    ],
+    "offset": [
+      2.5,
+      9
+    ],
+    "originalSize": [
+      301,
+      301
+    ],
+    "capInsets": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}
