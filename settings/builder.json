@@ -1,5 +1,5 @@
 {
-  "title": "RevisedBooks_LKG_SB5_Language_15_Spot_the_Letters",
+  "title": "Spot_the_Letters_NUR_SB5_PG15_SmartTV",
   "packageName": "org.cocos2d.demo",
   "startScene": "6fd4a4d4-7d0f-41b1-8df8-284df5d08a0a",
   "excludeScenes": [
@@ -54,5 +54,10 @@
     "recordPath": ""
   },
   "appBundle": false,
-  "agreements": {}
+  "agreements": {},
+  "harmonyos-next": {
+    "packageName": "org.cocos2d.demo",
+    "REMOTE_SERVER_ROOT": "",
+    "jsEngine": "JSVM"
+  }
 }

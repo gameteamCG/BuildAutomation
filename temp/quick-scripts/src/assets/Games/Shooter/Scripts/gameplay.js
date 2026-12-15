@@ -22,9 +22,17 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
     else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
     return c > 3 && r && Object.defineProperty(target, key, r), r;
 };
+var __spreadArrays = (this && this.__spreadArrays) || function () {
+    for (var s = 0, i = 0, il = arguments.length; i < il; i++) s += arguments[i].length;
+    for (var r = Array(s), k = 0, i = 0; i < il; i++)
+        for (var a = arguments[i], j = 0, jl = a.length; j < jl; j++, k++)
+            r[k] = a[j];
+    return r;
+};
 Object.defineProperty(exports, "__esModule", { value: true });
 var ProgressBar_1 = require("../../../Framework/Prefabs/ProgressBar/Scripts/ProgressBar");
 var StartGame_1 = require("../../../Framework/Scripts/StartGame");
+var TVInputManager_1 = require("../../../Framework/Scripts/TVInputManager");
 var globalVariables_1 = require("./globalVariables");
 var _a = cc._decorator, ccclass = _a.ccclass, property = _a.property;
 var NewClass = /** @class */ (function (_super) {
@@ -40,12 +48,7 @@ var NewClass = /** @class */ (function (_super) {
         _this.HorizntalOptionNode = null;
         _this.VerticalOptionNode = null;
         _this.extraImg = null;
-        _this.optionsimg = [];
         _this.popSound = [];
-        _this.honeyFilling = null;
-        _this.honeyprogressFilling = null;
-        _this.beeFlying = null;
-        _this.popSound2 = [];
         _this.questionSound = [];
         _this.positiveSound = [];
         _this.negativeSound = [];
@@ -91,6 +94,7 @@ var NewClass = /** @class */ (function (_super) {
         _this.positionArray = [];
         _this.isDone = [];
         _this.isLastTween = false;
+        _this.isVisied = false;
         return _this;
     }
     NewClass.prototype.onLoad = function () {
@@ -105,29 +109,45 @@ var NewClass = /** @class */ (function (_super) {
         // this.optionsNode.children[2].children[0].active = false;
         if (StartGame_1.default.Instance.jockeyName == "Podar") {
             this.optionsNode.children.forEach(function (element) {
-                element.getChildByName("text").getComponent(cc.Label).font = _this.podar_font;
+                element.getChildByName("text").getComponent(cc.Label).font =
+                    _this.podar_font;
             });
-            this.node.getChildByName("questionPanel").getChildByName("text").getComponent(cc.Label).font = this.podar_font;
+            this.node
+                .getChildByName("questionPanel")
+                .getChildByName("text")
+                .getComponent(cc.Label).font = this.podar_font;
         }
-        else if (StartGame_1.default.Instance.jockeyName == "bag" || StartGame_1.default.Instance.jockeyName == "cryon") {
+        else if (StartGame_1.default.Instance.jockeyName == "bag" ||
+            StartGame_1.default.Instance.jockeyName == "cryon") {
             this.optionsNode.children.forEach(function (element) {
-                element.getChildByName("text").getComponent(cc.Label).font = _this.jaipuria_font;
+                element.getChildByName("text").getComponent(cc.Label).font =
+                    _this.jaipuria_font;
             });
-            this.node.getChildByName("questionPanel").getChildByName("text").getComponent(cc.Label).font = this.jaipuria_font;
+            this.node
+                .getChildByName("questionPanel")
+                .getChildByName("text")
+                .getComponent(cc.Label).font = this.jaipuria_font;
         }
         this.TotalOptions = 4;
         this.optionsNode = this.node.getChildByName("Option");
+        this.optionsNode.children.forEach(function (elem) {
+            elem.on("tv-select", function () { return _this.OnButtonClick({ target: elem }); }, _this);
+        });
         this.maxLevel = StartGame_1.default.Instance.totalLevels;
         if (globalVariables_1.default.Instance.currentLevel == this.maxLevel) {
             cc.director.preloadScene("endScreen");
         }
         console.log("levelStarted--" + globalVariables_1.default.Instance.currentLevel);
         //this.node.getChildByName("bg").getComponent(cc.Sprite).spriteFrame = startGame.Instance.mainBg;
-        for (var i = 0; i < StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1].correctAnswerNum.length; i++) {
-            this.answerArray[i] = StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1].correctAnswerNum[i];
+        for (var i = 0; i <
+            StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1]
+                .correctAnswerNum.length; i++) {
+            this.answerArray[i] =
+                StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1].correctAnswerNum[i];
         }
         if (StartGame_1.default.Instance.isDemoGame) {
-            cc.loader.load(StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1].questionAudioName, function (err, audioClip) {
+            cc.loader.load(StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1]
+                .questionAudioName, function (err, audioClip) {
                 if (err) {
                     console.error("Failed to load audio clip:", err);
                     return;
@@ -142,11 +162,20 @@ var NewClass = /** @class */ (function (_super) {
                             return;
                         }
                         var spriteFrame = new cc.SpriteFrame(texture);
-                        _this.node.getChildByName("Option").getChildByName((i + 1).toString()).getChildByName("img").getComponent(cc.Sprite).spriteFrame = spriteFrame;
+                        _this.node
+                            .getChildByName("Option")
+                            .getChildByName((i + 1).toString())
+                            .getChildByName("img")
+                            .getComponent(cc.Sprite).spriteFrame = spriteFrame;
                     });
                 }
                 else {
-                    this_1.node.getChildByName("Option").getChildByName((i + 1).toString()).getChildByName("text").getComponent(cc.Label).string = StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1].options[i];
+                    this_1.node
+                        .getChildByName("Option")
+                        .getChildByName((i + 1).toString())
+                        .getChildByName("text")
+                        .getComponent(cc.Label).string =
+                        StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1].options[i];
                 }
             };
             var this_1 = this;
@@ -162,22 +191,34 @@ var NewClass = /** @class */ (function (_super) {
                     _this.correctAudio[i] = audioClip;
                 });
             };
-            for (var i = 0; i < StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1].correctAudios.length; i++) {
+            for (var i = 0; i <
+                StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1]
+                    .correctAudios.length; i++) {
                 _loop_2(i);
             }
         }
         else {
-            this.loadAudioClip(StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1].questionAudioName, function (AudioClip) {
+            this.loadAudioClip(StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1]
+                .questionAudioName, function (AudioClip) {
                 _this.questionSound[0] = AudioClip;
             });
             var _loop_3 = function (i) {
                 if (!StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1].isOptionText) {
                     this_2.loadSpriteFrame(StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1].options[i], function (spriteFrame) {
-                        _this.node.getChildByName("Option").getChildByName((i + 1).toString()).getChildByName("img").getComponent(cc.Sprite).spriteFrame = spriteFrame;
+                        _this.node
+                            .getChildByName("Option")
+                            .getChildByName((i + 1).toString())
+                            .getChildByName("img")
+                            .getComponent(cc.Sprite).spriteFrame = spriteFrame;
                     });
                 }
                 else {
-                    this_2.node.getChildByName("Option").getChildByName((i + 1).toString()).getChildByName("text").getComponent(cc.Label).string = StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1].options[i];
+                    this_2.node
+                        .getChildByName("Option")
+                        .getChildByName((i + 1).toString())
+                        .getChildByName("text")
+                        .getComponent(cc.Label).string =
+                        StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1].options[i];
                 }
             };
             var this_2 = this;
@@ -190,17 +231,20 @@ var NewClass = /** @class */ (function (_super) {
                 });
             };
             var this_3 = this;
-            for (var i = 0; i < StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1].correctAudios.length; i++) {
+            for (var i = 0; i <
+                StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1]
+                    .correctAudios.length; i++) {
                 _loop_4(i);
             }
         }
         this.currentJcokey = StartGame_1.default.Instance.jockey.getChildByName(StartGame_1.default.Instance.jockeyName);
     };
     NewClass.prototype.start = function () {
-        this.canTouch = true;
+        this.enableInput();
         ProgressBar_1.default.Instance.ProgressFill(globalVariables_1.default.Instance.currentLevel - 1);
         StartGame_1.default.Instance.node.getChildByName("progress").opacity = 255;
-        this.totalAnswers = StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1].correctAnswerNum.length;
+        this.totalAnswers =
+            StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1].correctAnswerNum.length;
         this.callQuestionBar();
         if (StartGame_1.default.Instance.jockeyName == "bag") {
             this.positiveAudio = this.bagPositive;
@@ -231,18 +275,81 @@ var NewClass = /** @class */ (function (_super) {
     };
     NewClass.prototype.callQuestionBar = function () {
         var _this = this;
-        this.questionBoxPosY = this.node.getChildByName("questionPanel").y;
+        this.questionBoxPosY = 357;
         this.node.getChildByName("questionPanel").setPosition(cc.v2(0, 1500));
-        cc.tween(this.node.getChildByName("questionPanel")).to(1, { y: this.questionBoxPosY }, { easing: 'sineInOut' }).start();
-        this.node.getChildByName("questionPanel").getChildByName("text").getComponent(cc.Label).string = StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1].questionText;
+        cc.tween(this.node.getChildByName("questionPanel"))
+            .to(1, { y: this.questionBoxPosY }, { easing: "sineInOut" })
+            .start();
+        this.node
+            .getChildByName("questionPanel")
+            .getChildByName("text")
+            .getComponent(cc.Label).string =
+            StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1].questionText;
         this.scheduleOnce(function () {
             _this.callOptionIn();
         }, 1);
     };
-    NewClass.prototype.OnVOButton = function () {
+    NewClass.prototype.OnVOButton = function (_event) {
+        var _this = this;
         cc.audioEngine.stopAllEffects();
-        if (this.questionSound[0])
-            cc.audioEngine.playEffect(this.questionSound[0], false);
+        cc.audioEngine.playEffect(this.questionSound[0], false);
+        _event.target.getComponent(cc.Button).interactable = false;
+        this.scheduleOnce(function () {
+            _event.target.getComponent(cc.Button).interactable = true;
+            _event.target.scale = 1;
+            _this.setupTVFocus("Option");
+        }, this.questionSound[0].duration);
+    };
+    NewClass.prototype.setupTVFocus = function (activeContainerName) {
+        var _this = this;
+        if (this.isLastTween) {
+            this.setupTVFocus2();
+            return;
+        }
+        var backBtn = StartGame_1.default.Instance.node.getChildByName("back");
+        var musicBtn = StartGame_1.default.Instance.node.getChildByName("music");
+        var soundBtn = this.node
+            .getChildByName("questionPanel")
+            .getChildByName("sound");
+        backBtn.scale = 1;
+        musicBtn.scale = 1;
+        var optionButtons = this.node
+            .getChildByName(activeContainerName)
+            .children.filter(function (node) {
+            var btn = node.getComponent(cc.Button);
+            return (node.active &&
+                node.opacity > 0 &&
+                !_this.isDone[parseInt(node.name) - 1] &&
+                (!btn || btn.interactable !== false));
+        });
+        var nodes = __spreadArrays(optionButtons, [backBtn, soundBtn, musicBtn]).filter(function (n) { return !!n; });
+        if (globalVariables_1.default.Instance.currentLevel == 1 && !this.isVisied) {
+            this.isVisied = true;
+            TVInputManager_1.default.Instance.init(nodes, 1);
+        }
+        else {
+            TVInputManager_1.default.Instance.init(nodes, -1);
+        }
+        TVInputManager_1.default.Instance.setCanSelect(this.canTouch);
+    };
+    NewClass.prototype.enableInput = function () {
+        this.canTouch = true;
+        TVInputManager_1.default.Instance.setCanSelect(this.canTouch);
+        this.setupTVFocus("Option");
+    };
+    NewClass.prototype.lockInput = function () {
+        this.canTouch = false;
+        TVInputManager_1.default.Instance.setCanSelect(false);
+    };
+    NewClass.prototype.setupTVFocus2 = function () {
+        TVInputManager_1.default.Instance.callEnd();
+        var backBtn = StartGame_1.default.Instance.node.getChildByName("back");
+        var musicBtn = StartGame_1.default.Instance.node.getChildByName("music");
+        backBtn.scale = 1;
+        musicBtn.scale = 1;
+        var nodes = [backBtn, musicBtn].filter(function (n) { return !!n; });
+        TVInputManager_1.default.Instance.init(nodes, -1);
+        TVInputManager_1.default.Instance.setCanSelect(false);
     };
     NewClass.prototype.callOptionIn = function () {
         var _this = this;
@@ -251,9 +358,11 @@ var NewClass = /** @class */ (function (_super) {
             elem.children[2].opacity = 255;
             cc.audioEngine.playEffect(_this.popSound[0], false);
             cc.tween(elem.children[1])
-                .to(0.5, { scale: 1 }, { easing: "sineInOut" }).start();
+                .to(0.5, { scale: 1 }, { easing: "sineInOut" })
+                .start();
             cc.tween(elem.children[2])
-                .to(0.5, { scale: 1 }, { easing: "sineInOut" }).start();
+                .to(0.5, { scale: 1 }, { easing: "sineInOut" })
+                .start();
         });
         this.scheduleOnce(function () {
             _this.PlayQuestionAudio();
@@ -261,22 +370,25 @@ var NewClass = /** @class */ (function (_super) {
     };
     NewClass.prototype.PlayQuestionAudio = function () {
         var _this = this;
-        this.canTouch = false;
+        this.lockInput();
         this.currentJcokey.active = true;
-        if (StartGame_1.default.Instance.jockeyName != "tlc" && StartGame_1.default.Instance.jockeyName != "supercub") {
-            if (StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1].shouldPlayQuestionAudio) {
+        if (StartGame_1.default.Instance.jockeyName != "tlc" &&
+            StartGame_1.default.Instance.jockeyName != "supercub") {
+            if (StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1]
+                .shouldPlayQuestionAudio) {
                 cc.audioEngine.playEffect(this.questionSound[0], false);
             }
-            this.canTouch = true;
+            this.enableInput();
             if (globalVariables_1.default.Instance.currentLevel == 1) {
                 var hand = this.node.getChildByName("hand");
                 hand.setParent(this.node.getChildByName("Option").getChildByName(this.answerArray[0]));
-                hand.setPosition(0, -70);
+                hand.setPosition(0, -20);
                 hand.setParentWithSamePos(this.node);
                 hand.getComponent(cc.Animation).play();
             }
         }
-        else if (StartGame_1.default.Instance.jockeyName == "tlc" || StartGame_1.default.Instance.jockeyName == "supercub") {
+        else if (StartGame_1.default.Instance.jockeyName == "tlc" ||
+            StartGame_1.default.Instance.jockeyName == "supercub") {
             var intoAnim = "intro";
             this.currentJcokey.setPosition(450, -370);
             if (StartGame_1.default.Instance.jockeyName == "supercub") {
@@ -286,30 +398,42 @@ var NewClass = /** @class */ (function (_super) {
             if (StartGame_1.default.Instance.jockeyName == "tlc") {
                 cc.audioEngine.playEffect(this.tlc_birdFlying, false);
             }
-            this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, intoAnim, false);
+            this.currentJcokey
+                .getComponent(sp.Skeleton)
+                .setAnimation(0, intoAnim, false);
             this.scheduleOnce(function () {
                 if (!StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1].shouldPlayQuestionAudio) {
-                    _this.canTouch = true;
+                    _this.enableInput();
                     if (globalVariables_1.default.Instance.currentLevel == 1) {
                         var hand = _this.node.getChildByName("hand");
-                        hand.setParent(_this.node.getChildByName("Option").getChildByName(_this.answerArray[0]));
-                        hand.setPosition(0, -70);
+                        hand.setParent(_this.node
+                            .getChildByName("Option")
+                            .getChildByName(_this.answerArray[0]));
+                        hand.setPosition(0, -20);
                         hand.setParentWithSamePos(_this.node);
                         hand.getComponent(cc.Animation).play();
                     }
                 }
                 else {
                     cc.audioEngine.playEffect(_this.questionSound[0], false);
-                    _this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, "intro_loop", true);
+                    _this.currentJcokey
+                        .getComponent(sp.Skeleton)
+                        .setAnimation(0, "intro_loop", true);
                     _this.scheduleOnce(function () {
-                        _this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, "intro_end", false);
+                        _this.currentJcokey
+                            .getComponent(sp.Skeleton)
+                            .setAnimation(0, "intro_end", false);
                         _this.scheduleOnce(function () {
-                            _this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, "idle", true);
-                            _this.canTouch = true;
+                            _this.currentJcokey
+                                .getComponent(sp.Skeleton)
+                                .setAnimation(0, "idle", true);
+                            _this.enableInput();
                             if (globalVariables_1.default.Instance.currentLevel == 1) {
                                 var hand = _this.node.getChildByName("hand");
-                                hand.setParent(_this.node.getChildByName("Option").getChildByName(_this.answerArray[0]));
-                                hand.setPosition(0, -70);
+                                hand.setParent(_this.node
+                                    .getChildByName("Option")
+                                    .getChildByName(_this.answerArray[0]));
+                                hand.setPosition(0, -20);
                                 hand.setParentWithSamePos(_this.node);
                                 hand.getComponent(cc.Animation).play();
                             }
@@ -320,6 +444,9 @@ var NewClass = /** @class */ (function (_super) {
         }
     };
     NewClass.prototype.OnButtonClick = function (_event) {
+        if (!this.canTouch) {
+            return;
+        }
         console.log("canTouch--" + this.canTouch);
         if (!this.canTouch) {
             return;
@@ -344,7 +471,7 @@ var NewClass = /** @class */ (function (_super) {
             }
         }
         if (iscorrect) {
-            this.canTouch = false;
+            this.lockInput();
             cc.audioEngine.stopAllEffects();
             console.log("correctAnswer--" + globalVariables_1.default.Instance.currentLevel);
             cc.audioEngine.playEffect(this.popSound[0], false);
@@ -378,12 +505,21 @@ var NewClass = /** @class */ (function (_super) {
             //play player walk
             this.scheduleOnce(function () {
                 cc.audioEngine.playEffect(_this.walkSFX, false);
-                _this.node.getChildByName("bg").children[0].getComponent(cc.Animation).play();
+                _this.node
+                    .getChildByName("bg")
+                    .children[0].getComponent(cc.Animation)
+                    .play();
                 _this.playerNode.getChildByName("idle").active = true;
                 _this.playerNode.getChildByName("correct").active = false;
                 cc.tween(_this.playerNode).to(0.7, { x: 0 }).start();
-                cc.tween(_this.playerNode).to(0.116, { angle: -8 }, { easing: "sineInOut" }).to(0.116, { angle: 0 }, { easing: "sineInOut" }).to(0.116, { angle: 8 }, { easing: "sineInOut" })
-                    .to(0.116, { angle: 0 }, { easing: "sineInOut" }).to(0.116, { angle: -8 }, { easing: "sineInOut" }).to(0.116, { angle: 0 }, { easing: "sineInOut" }).start();
+                cc.tween(_this.playerNode)
+                    .to(0.116, { angle: -8 }, { easing: "sineInOut" })
+                    .to(0.116, { angle: 0 }, { easing: "sineInOut" })
+                    .to(0.116, { angle: 8 }, { easing: "sineInOut" })
+                    .to(0.116, { angle: 0 }, { easing: "sineInOut" })
+                    .to(0.116, { angle: -8 }, { easing: "sineInOut" })
+                    .to(0.116, { angle: 0 }, { easing: "sineInOut" })
+                    .start();
                 _this.scheduleOnce(function () {
                     globalVariables_1.default.Instance.currentLevel++;
                     cc.director.loadScene("1");
@@ -400,18 +536,26 @@ var NewClass = /** @class */ (function (_super) {
             this.star2Log = true;
             console.log("starsEarned--2");
         }
-        if (!this.star3Log && globalVariables_1.default.Instance.currentLevel == this.maxLevel) {
+        if (!this.star3Log &&
+            globalVariables_1.default.Instance.currentLevel == this.maxLevel) {
             this.star3Log = true;
             console.log("starsEarned--3");
         }
     };
     NewClass.prototype.callPositiveRection = function (_node) {
         var _this = this;
-        _node.getChildByName("bg").getComponent(cc.Sprite).spriteFrame = this.extraImg;
+        _node.getChildByName("bg").getComponent(cc.Sprite).spriteFrame =
+            this.extraImg;
         cc.audioEngine.playEffect(this.correctAudio[parseInt(_node.name) - 1], false);
-        cc.tween(_node).to(0.5, { width: 400, height: 400 }, { easing: "sineInOut" }).start();
-        cc.tween(_node.children[0]).to(0.5, { width: 320, height: 320 }, { easing: "sineInOut" }).start();
-        cc.tween(_node.children[0]).to(0.5, { scale: 1 }, { easing: "sineInOut" }).start();
+        cc.tween(_node)
+            .to(0.5, { width: 400, height: 400 }, { easing: "sineInOut" })
+            .start();
+        cc.tween(_node.children[0])
+            .to(0.5, { width: 320, height: 320 }, { easing: "sineInOut" })
+            .start();
+        cc.tween(_node.children[0])
+            .to(0.5, { scale: 1 }, { easing: "sineInOut" })
+            .start();
         cc.tween(_node).to(0.5, { y: 0 }, { easing: "sineInOut" }).start();
         this.scheduleOnce(function () {
             _this.node.getChildByName("confetti").setPosition(_node.x, _node.y);
@@ -437,28 +581,35 @@ var NewClass = /** @class */ (function (_super) {
             _this.node.getChildByName("confetti").getComponent(cc.Animation).play();
             cc.audioEngine.playEffect(_this.positiveSound[0], false);
             _this.scheduleOnce(function () {
-                _this.canTouch = true;
                 _this.correctAnswerCount++;
-                if (_this.correctAnswerCount == _this.totalAnswers) {
-                    for (var i = 0; i < _this.node.getChildByName("Option").children.length; i++) {
-                        if (_this.isDone[i] == false) {
-                            _this.node.getChildByName("Option").children[i].destroy();
-                        }
-                    }
-                    _this.scheduleOnce(function () {
-                        _this.node.getChildByName("Option").children.forEach(function (elem) {
-                            elem.getChildByName("img").color = cc.Color.WHITE;
-                        });
-                        _this.isLastTween = true;
-                        _this.canTouch = false;
-                        _this.callPositiveReaction(_node);
-                        _this.scheduleOnce(function () {
-                            cc.tween(_this.node.getChildByName("questionPanel")).to(1, { y: 1500 }, { easing: 'sineInOut' }).start();
-                            _this.node.getChildByName("questionPanel").getChildByName("sound").getComponent(cc.Button).interactable = false;
-                            _this.callJockey();
-                        }, 3.5);
-                    }, 1);
+                if (_this.correctAnswerCount < _this.totalAnswers) {
+                    _this.enableInput();
+                    return;
                 }
+                _this.isLastTween = true;
+                _this.canTouch = false;
+                _this.setupTVFocus2();
+                for (var i = 0; i < _this.node.getChildByName("Option").children.length; i++) {
+                    if (_this.isDone[i] == false) {
+                        _this.node.getChildByName("Option").children[i].destroy();
+                    }
+                }
+                _this.scheduleOnce(function () {
+                    _this.node.getChildByName("Option").children.forEach(function (elem) {
+                        elem.getChildByName("img").color = cc.Color.WHITE;
+                    });
+                    _this.callPositiveReaction(_node);
+                    _this.scheduleOnce(function () {
+                        cc.tween(_this.node.getChildByName("questionPanel"))
+                            .to(1, { y: 1500 }, { easing: "sineInOut" })
+                            .start();
+                        _this.node
+                            .getChildByName("questionPanel")
+                            .getChildByName("sound")
+                            .getComponent(cc.Button).interactable = false;
+                        _this.callJockey();
+                    }, 3.5);
+                }, 1);
             }, 0.5);
         }, this.correctAudio[voIndex].duration);
     };
@@ -466,19 +617,51 @@ var NewClass = /** @class */ (function (_super) {
         var _this = this;
         var anim = [];
         if (StartGame_1.default.Instance.jockeyName == "Podar") {
-            anim = ["possitive", "possitive2", "possitive3", "possitive4", "possitive5", "possitive6"];
+            anim = [
+                "possitive",
+                "possitive2",
+                "possitive3",
+                "possitive4",
+                "possitive5",
+                "possitive6",
+            ];
         }
         else if (StartGame_1.default.Instance.jockeyName == "tlc") {
-            anim = ["positive_1", "positive_2", "positive_3", "positive_4", "positive_5", "positive_6"];
+            anim = [
+                "positive_1",
+                "positive_2",
+                "positive_3",
+                "positive_4",
+                "positive_5",
+                "positive_6",
+            ];
         }
         else if (StartGame_1.default.Instance.jockeyName == "supercub") {
-            anim = ["positive_1", "positive_2", "positive_3", "positive_4", "positive_5"];
+            anim = [
+                "positive_1",
+                "positive_2",
+                "positive_3",
+                "positive_4",
+                "positive_5",
+            ];
         }
         else if (StartGame_1.default.Instance.jockeyName == "bag") {
-            anim = ["positive_1", "positive_2", "positive_3", "positive_4", "positive_5"];
+            anim = [
+                "positive_1",
+                "positive_2",
+                "positive_3",
+                "positive_4",
+                "positive_5",
+            ];
         }
         else if (StartGame_1.default.Instance.jockeyName == "cryon") {
-            anim = ["positive_1", "positive_2", "positive_3", "positive_4", "positive_5"];
+            anim = [
+                "positive_1",
+                "positive_2",
+                "positive_3",
+                "positive_4",
+                "positive_5",
+            ];
         }
         else if (StartGame_1.default.Instance.jockeyName == "Singham") {
             anim = ["dance", "thumbs_up"];
@@ -492,35 +675,54 @@ var NewClass = /** @class */ (function (_super) {
         var currentClipNum = this.getRandomNumber(0, anim.length - 1);
         var pos = [-1200, 1200];
         var jockeytween = [-450, 450];
-        if (globalVariables_1.default.Instance.currentLevel % 2 == 0 && StartGame_1.default.Instance.jockeyName == "stallion") {
+        if (globalVariables_1.default.Instance.currentLevel % 2 == 0 &&
+            StartGame_1.default.Instance.jockeyName == "stallion") {
             this.currentJcokey.scaleX = -0.65;
         }
         else if (StartGame_1.default.Instance.jockeyName == "stallion") {
             this.currentJcokey.scaleX = 0.65;
-            this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, anim[currentClipNum], false);
+            this.currentJcokey
+                .getComponent(sp.Skeleton)
+                .setAnimation(0, anim[currentClipNum], false);
         }
-        else if (StartGame_1.default.Instance.jockeyName != "tlc" && StartGame_1.default.Instance.jockeyName != "supercub") {
+        else if (StartGame_1.default.Instance.jockeyName != "tlc" &&
+            StartGame_1.default.Instance.jockeyName != "supercub") {
             if (StartGame_1.default.Instance.jockeyName == "Podar") {
-                this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, "idel", true);
+                this.currentJcokey
+                    .getComponent(sp.Skeleton)
+                    .setAnimation(0, "idel", true);
             }
             else {
-                this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, "idle", true);
+                this.currentJcokey
+                    .getComponent(sp.Skeleton)
+                    .setAnimation(0, "idle", true);
             }
         }
-        if (StartGame_1.default.Instance.jockeyName != "tlc" && StartGame_1.default.Instance.jockeyName != "supercub") {
+        if (StartGame_1.default.Instance.jockeyName != "tlc" &&
+            StartGame_1.default.Instance.jockeyName != "supercub") {
             this.currentJcokey.setPosition(pos[globalVariables_1.default.Instance.currentLevel % 2], -350);
-            cc.tween(this.currentJcokey).to(0.5, { x: jockeytween[globalVariables_1.default.Instance.currentLevel % 2] }, { easing: "quartInOut" }).start();
+            cc.tween(this.currentJcokey)
+                .to(0.5, { x: jockeytween[globalVariables_1.default.Instance.currentLevel % 2] }, { easing: "quartInOut" })
+                .start();
             this.scheduleOnce(function () {
-                _this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, anim[currentClipNum], false);
+                _this.currentJcokey
+                    .getComponent(sp.Skeleton)
+                    .setAnimation(0, anim[currentClipNum], false);
                 cc.audioEngine.playEffect(_this.positiveAudio[currentClipNum], false);
                 _this.scheduleOnce(function () {
-                    cc.tween(_this.currentJcokey).to(0.5, { x: pos[globalVariables_1.default.Instance.currentLevel % 2] }, { easing: "quartInOut" }).start();
+                    cc.tween(_this.currentJcokey)
+                        .to(0.5, { x: pos[globalVariables_1.default.Instance.currentLevel % 2] }, { easing: "quartInOut" })
+                        .start();
                     if (StartGame_1.default.Instance.jockeyName != "stallion") {
                         if (StartGame_1.default.Instance.jockeyName == "Podar") {
-                            _this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, "idel", true);
+                            _this.currentJcokey
+                                .getComponent(sp.Skeleton)
+                                .setAnimation(0, "idel", true);
                         }
                         else {
-                            _this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, "idle", true);
+                            _this.currentJcokey
+                                .getComponent(sp.Skeleton)
+                                .setAnimation(0, "idle", true);
                         }
                     }
                     _this.callNextLevel();
@@ -528,10 +730,14 @@ var NewClass = /** @class */ (function (_super) {
             }, 0.5);
         }
         else if (StartGame_1.default.Instance.jockeyName == "tlc") {
-            this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, anim[currentClipNum], false);
+            this.currentJcokey
+                .getComponent(sp.Skeleton)
+                .setAnimation(0, anim[currentClipNum], false);
             cc.audioEngine.playEffect(this.positiveAudio[currentClipNum], false);
             this.scheduleOnce(function () {
-                _this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, "intro_out", false);
+                _this.currentJcokey
+                    .getComponent(sp.Skeleton)
+                    .setAnimation(0, "intro_out", false);
                 cc.audioEngine.playEffect(_this.tlc_birdFlying, false);
                 _this.scheduleOnce(function () {
                     _this.currentJcokey.active = false;
@@ -540,10 +746,15 @@ var NewClass = /** @class */ (function (_super) {
             }, this.positiveAudio[currentClipNum].duration);
         }
         else if (StartGame_1.default.Instance.jockeyName == "supercub") {
-            if (anim[currentClipNum] == "positive_1" || anim[currentClipNum] == "positive_2") {
-                this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, anim[currentClipNum] + "_start", false);
+            if (anim[currentClipNum] == "positive_1" ||
+                anim[currentClipNum] == "positive_2") {
+                this.currentJcokey
+                    .getComponent(sp.Skeleton)
+                    .setAnimation(0, anim[currentClipNum] + "_start", false);
                 this.scheduleOnce(function () {
-                    _this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, anim[currentClipNum] + "_loop", true);
+                    _this.currentJcokey
+                        .getComponent(sp.Skeleton)
+                        .setAnimation(0, anim[currentClipNum] + "_loop", true);
                     cc.audioEngine.playEffect(_this.positiveAudio[currentClipNum], false);
                     _this.scheduleOnce(function () {
                         if (anim[currentClipNum] == "positive_1") {
@@ -552,9 +763,13 @@ var NewClass = /** @class */ (function (_super) {
                         else if (anim[currentClipNum] == "positive_2") {
                             cc.audioEngine.playEffect(_this.supercub_Pos2, false);
                         }
-                        _this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, anim[currentClipNum] + "_end", false);
+                        _this.currentJcokey
+                            .getComponent(sp.Skeleton)
+                            .setAnimation(0, anim[currentClipNum] + "_end", false);
                         _this.scheduleOnce(function () {
-                            _this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, "run", false);
+                            _this.currentJcokey
+                                .getComponent(sp.Skeleton)
+                                .setAnimation(0, "run", false);
                             cc.tween(_this.currentJcokey).to(2, { x: -1000 }).start();
                             _this.callNextLevel();
                         }, _this.currentJcokey.getComponent(sp.Skeleton).findAnimation(anim[currentClipNum] + "_end").duration);
@@ -562,10 +777,14 @@ var NewClass = /** @class */ (function (_super) {
                 }, this.currentJcokey.getComponent(sp.Skeleton).findAnimation(anim[currentClipNum] + "_start").duration);
             }
             else {
-                this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, anim[currentClipNum], false);
+                this.currentJcokey
+                    .getComponent(sp.Skeleton)
+                    .setAnimation(0, anim[currentClipNum], false);
                 cc.audioEngine.playEffect(this.positiveAudio[currentClipNum], false);
                 this.scheduleOnce(function () {
-                    _this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, "run", false);
+                    _this.currentJcokey
+                        .getComponent(sp.Skeleton)
+                        .setAnimation(0, "run", false);
                     cc.tween(_this.currentJcokey).to(2, { x: -1000 }).start();
                     _this.callNextLevel();
                 }, this.positiveAudio[currentClipNum].duration);
@@ -574,7 +793,7 @@ var NewClass = /** @class */ (function (_super) {
     };
     NewClass.prototype.callNegativeRection = function (_node, _event) {
         var _this = this;
-        this.canTouch = false;
+        this.lockInput();
         cc.audioEngine.playEffect(this.negativeSound[0], false);
         if (this.wrongAnswerCount >= 6) {
             this.wrongAnswerCount = 1;
@@ -589,7 +808,14 @@ var NewClass = /** @class */ (function (_super) {
         this.scheduleOnce(function () {
             var anim = [];
             if (StartGame_1.default.Instance.jockeyName == "Podar") {
-                anim = ["negetive", "negetive2", "negetive3", "negetive4", "negetive5", "negetive6"];
+                anim = [
+                    "negetive",
+                    "negetive2",
+                    "negetive3",
+                    "negetive4",
+                    "negetive5",
+                    "negetive6",
+                ];
             }
             else if (StartGame_1.default.Instance.jockeyName == "tlc") {
                 anim = ["negative_1", "negative_2", "negative_3"];
@@ -615,39 +841,62 @@ var NewClass = /** @class */ (function (_super) {
             var currentClipNum = _this.getRandomNumber(0, anim.length - 1);
             if (StartGame_1.default.Instance.jockeyName == "stallion") {
                 _this.currentJcokey.scaleX = 0.65;
-                _this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, anim[currentClipNum], false);
+                _this.currentJcokey
+                    .getComponent(sp.Skeleton)
+                    .setAnimation(0, anim[currentClipNum], false);
             }
-            else if (StartGame_1.default.Instance.jockeyName != "tlc" && StartGame_1.default.Instance.jockeyName != "supercub") {
-                _this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, "idle", true);
+            else if (StartGame_1.default.Instance.jockeyName != "tlc" &&
+                StartGame_1.default.Instance.jockeyName != "supercub") {
+                _this.currentJcokey
+                    .getComponent(sp.Skeleton)
+                    .setAnimation(0, "idle", true);
             }
-            if (StartGame_1.default.Instance.jockeyName != "tlc" && StartGame_1.default.Instance.jockeyName != "supercub") {
+            if (StartGame_1.default.Instance.jockeyName != "tlc" &&
+                StartGame_1.default.Instance.jockeyName != "supercub") {
                 _this.currentJcokey.setPosition(1200, -350);
-                cc.tween(_this.currentJcokey).to(0.5, { x: 400 }, { easing: "quartInOut" }).start();
+                cc.tween(_this.currentJcokey)
+                    .to(0.5, { x: 400 }, { easing: "quartInOut" })
+                    .start();
                 _this.scheduleOnce(function () {
-                    _this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, anim[currentClipNum], false);
+                    _this.currentJcokey
+                        .getComponent(sp.Skeleton)
+                        .setAnimation(0, anim[currentClipNum], false);
                     cc.audioEngine.playEffect(_this.negativeAudio[currentClipNum], false);
                     _this.scheduleOnce(function () {
-                        cc.tween(_this.currentJcokey).to(0.5, { x: 1200 }, { easing: "quartInOut" }).start();
+                        cc.tween(_this.currentJcokey)
+                            .to(0.5, { x: 1200 }, { easing: "quartInOut" })
+                            .start();
                         if (StartGame_1.default.Instance.jockeyName != "stallion") {
-                            _this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, "idle", true);
+                            _this.currentJcokey
+                                .getComponent(sp.Skeleton)
+                                .setAnimation(0, "idle", true);
                         }
-                        _this.canTouch = true;
+                        _this.enableInput();
                     }, _this.negativeAudio[currentClipNum].duration);
                 }, 0.5);
             }
             else if (StartGame_1.default.Instance.jockeyName == "tlc") {
-                _this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, anim[currentClipNum], false);
+                _this.currentJcokey
+                    .getComponent(sp.Skeleton)
+                    .setAnimation(0, anim[currentClipNum], false);
                 cc.audioEngine.playEffect(_this.negativeAudio[currentClipNum], false);
                 _this.scheduleOnce(function () {
-                    _this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, "idle", true);
-                    _this.canTouch = true;
+                    _this.currentJcokey
+                        .getComponent(sp.Skeleton)
+                        .setAnimation(0, "idle", true);
+                    _this.enableInput();
                 }, _this.negativeAudio[currentClipNum].duration);
             }
             else if (StartGame_1.default.Instance.jockeyName == "supercub") {
-                if (anim[currentClipNum] == "negative_1" || anim[currentClipNum] == "negative_2") {
-                    _this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, anim[currentClipNum] + "_start", false);
+                if (anim[currentClipNum] == "negative_1" ||
+                    anim[currentClipNum] == "negative_2") {
+                    _this.currentJcokey
+                        .getComponent(sp.Skeleton)
+                        .setAnimation(0, anim[currentClipNum] + "_start", false);
                     _this.scheduleOnce(function () {
-                        _this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, anim[currentClipNum] + "_loop", true);
+                        _this.currentJcokey
+                            .getComponent(sp.Skeleton)
+                            .setAnimation(0, anim[currentClipNum] + "_loop", true);
                         cc.audioEngine.playEffect(_this.negativeAudio[currentClipNum], false);
                         _this.scheduleOnce(function () {
                             if (anim[currentClipNum] == "negative_1") {
@@ -656,20 +905,28 @@ var NewClass = /** @class */ (function (_super) {
                             else if (anim[currentClipNum] == "negative_2") {
                                 cc.audioEngine.playEffect(_this.supercub_Neg2, false);
                             }
-                            _this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, anim[currentClipNum] + "_end", false);
-                            _this.canTouch = true;
+                            _this.currentJcokey
+                                .getComponent(sp.Skeleton)
+                                .setAnimation(0, anim[currentClipNum] + "_end", false);
+                            _this.enableInput();
                             _this.scheduleOnce(function () {
-                                _this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, "idle", true);
+                                _this.currentJcokey
+                                    .getComponent(sp.Skeleton)
+                                    .setAnimation(0, "idle", true);
                             }, _this.currentJcokey.getComponent(sp.Skeleton).findAnimation(anim[currentClipNum] + "_end").duration);
                         }, _this.negativeAudio[currentClipNum].duration);
                     }, _this.currentJcokey.getComponent(sp.Skeleton).findAnimation(anim[currentClipNum] + "_start").duration);
                 }
                 else {
-                    _this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, anim[currentClipNum], false);
+                    _this.currentJcokey
+                        .getComponent(sp.Skeleton)
+                        .setAnimation(0, anim[currentClipNum], false);
                     cc.audioEngine.playEffect(_this.negativeAudio[currentClipNum], false);
                     _this.scheduleOnce(function () {
-                        _this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, "idle", true);
-                        _this.canTouch = true;
+                        _this.currentJcokey
+                            .getComponent(sp.Skeleton)
+                            .setAnimation(0, "idle", true);
+                        _this.enableInput();
                     }, _this.negativeAudio[currentClipNum].duration);
                 }
             }
@@ -684,26 +941,46 @@ var NewClass = /** @class */ (function (_super) {
     };
     NewClass.prototype.callNegativeReaction = function (_node) {
         var _this = this;
-        var _player = this.node.getChildByName("player");
-        _player.setParentWithSamePos(this.node.getChildByName("Hole").getChildByName(_node.name).getChildByName("node"));
+        var _player = this.playerNode || this.node.getChildByName("player");
+        if (!_player) {
+            console.error("player node not found");
+            return;
+        }
+        _player.setParentWithSamePos(this.node
+            .getChildByName("Hole")
+            .getChildByName(_node.name)
+            .getChildByName("node"));
         var _currentPosition = _player.getPosition();
         cc.tween(_player).to(0.5, { x: 0 }, { easing: "quartInOut" }).start();
         this.scheduleOnce(function () {
             cc.audioEngine.playEffect(_this.jumpSFX, false);
-            cc.tween(_player).to(0.5, { scale: 1.1 }, { easing: "quartInOut" }).to(0.5, { scale: 1 }, { easing: "quartInOut" }).start();
+            cc.tween(_player)
+                .to(0.5, { scale: 1.1 }, { easing: "quartInOut" })
+                .to(0.5, { scale: 1 }, { easing: "quartInOut" })
+                .start();
             cc.tween(_player).to(1, { y: -250 }, { easing: "quartInOut" }).start();
             _this.scheduleOnce(function () {
                 cc.audioEngine.playEffect(_this.wrongSFX, false);
                 _player.getChildByName("idle").active = false;
                 _player.getChildByName("leg").active = false;
                 _player.getChildByName("wrong").active = true;
-                cc.tween(_player).to(0.5, { scale: 1.1 }, { easing: "quartInOut" }).to(0.5, { scale: 1 }, { easing: "quartInOut" }).start();
-                cc.tween(_player).to(1, { y: _currentPosition.y }, { easing: "quartInOut" }).start();
+                cc.tween(_player)
+                    .to(0.5, { scale: 1.1 }, { easing: "quartInOut" })
+                    .to(0.5, { scale: 1 }, { easing: "quartInOut" })
+                    .start();
+                cc.tween(_player)
+                    .to(1, { y: _currentPosition.y }, { easing: "quartInOut" })
+                    .start();
                 _this.scheduleOnce(function () {
                     cc.audioEngine.playEffect(_this.blinkSFX, false);
-                    cc.tween(_player).to(0.2, { scale: 1.2 }, { easing: "quartInOut" }).to(0.2, { scale: 1 }, { easing: "quartInOut" })
-                        .to(0.2, { scale: 1.2 }, { easing: "quartInOut" }).to(0.2, { scale: 1 }, { easing: "quartInOut" })
-                        .to(0.2, { scale: 1.2 }, { easing: "quartInOut" }).to(0.2, { scale: 1 }, { easing: "quartInOut" }).start();
+                    cc.tween(_player)
+                        .to(0.2, { scale: 1.2 }, { easing: "quartInOut" })
+                        .to(0.2, { scale: 1 }, { easing: "quartInOut" })
+                        .to(0.2, { scale: 1.2 }, { easing: "quartInOut" })
+                        .to(0.2, { scale: 1 }, { easing: "quartInOut" })
+                        .to(0.2, { scale: 1.2 }, { easing: "quartInOut" })
+                        .to(0.2, { scale: 1 }, { easing: "quartInOut" })
+                        .start();
                     _this.scheduleOnce(function () {
                         _player.getChildByName("idle").active = true;
                         _player.getChildByName("leg").active = true;
@@ -716,20 +993,35 @@ var NewClass = /** @class */ (function (_super) {
     };
     NewClass.prototype.callPositiveReaction = function (_node) {
         var _this = this;
-        var _player = this.node.getChildByName("player");
-        _player.setParentWithSamePos(this.node.getChildByName("Hole").getChildByName(_node.name).getChildByName("node"));
+        var _player = this.playerNode || this.node.getChildByName("player");
+        if (!_player) {
+            console.error("player node not found");
+            return;
+        }
+        _player.setParentWithSamePos(this.node
+            .getChildByName("Hole")
+            .getChildByName(_node.name)
+            .getChildByName("node"));
         var _currentPosition = _player.getPosition();
         cc.tween(_player).to(0.5, { x: 0 }, { easing: "quartInOut" }).start();
         this.scheduleOnce(function () {
             cc.audioEngine.playEffect(_this.jumpSFX, false);
-            cc.tween(_player).to(0.5, { scale: 1.1 }, { easing: "quartInOut" }).to(0.5, { scale: 1 }, { easing: "quartInOut" }).start();
+            cc.tween(_player)
+                .to(0.5, { scale: 1.1 }, { easing: "quartInOut" })
+                .to(0.5, { scale: 1 }, { easing: "quartInOut" })
+                .start();
             cc.tween(_player).to(1, { y: -250 }, { easing: "quartInOut" }).start();
             _this.scheduleOnce(function () {
                 cc.audioEngine.playEffect(_this.correctSFX, false);
                 _player.getChildByName("idle").active = false;
                 _player.getChildByName("correct").active = true;
-                cc.tween(_player).to(0.5, { scale: 1.1 }, { easing: "quartInOut" }).to(0.5, { scale: 1 }, { easing: "quartInOut" }).start();
-                cc.tween(_player).to(1, { y: _currentPosition.y }, { easing: "quartInOut" }).start();
+                cc.tween(_player)
+                    .to(0.5, { scale: 1.1 }, { easing: "quartInOut" })
+                    .to(0.5, { scale: 1 }, { easing: "quartInOut" })
+                    .start();
+                cc.tween(_player)
+                    .to(1, { y: _currentPosition.y }, { easing: "quartInOut" })
+                    .start();
                 _this.scheduleOnce(function () {
                     _player.setParentWithSamePos(_this.node);
                     ProgressBar_1.default.Instance.ProgressFill(globalVariables_1.default.Instance.currentLevel);
@@ -737,81 +1029,12 @@ var NewClass = /** @class */ (function (_super) {
             }, 1);
         }, 0.5);
     };
-    NewClass.prototype.OldcallBeeNegativeReaction = function (_node) {
-        // let honeyBee: cc.Node = this.node.getChildByName("honeybee");
-        // //let beeId = cc.audioEngine.playEffect(this.beeFlying, true);
-        // if (_node.name == "1") {
-        //     cc.tween(honeyBee).to(0.5, { x: -320, y: -360 }, { easing: "quartInOut" }).start();
-        //     this.scheduleOnce(() => {
-        //         //cc.audioEngine.stopEffect(beeId);
-        //         this.optionsNode.children[0].children[1].opacity = 0;
-        //         this.optionsNode.children[0].children[2].opacity = 0;
-        //         this.optionsNode.children[0].children[0].getComponent(sp.Skeleton).setAnimation(0, "red Flower close", false);
-        //         honeyBee.getComponent(sp.Skeleton).setAnimation(0, "Bee fly_sad", true);
-        //     }, 0.5);
-        // }
-        // else if (_node.name == "2") {
-        //     cc.tween(honeyBee).to(0.5, { x: 30, y: -360 }, { easing: "quartInOut" }).start();
-        //     this.scheduleOnce(() => {
-        //         //cc.audioEngine.stopEffect(beeId);
-        //         this.optionsNode.children[1].children[1].opacity = 0;
-        //         this.optionsNode.children[1].children[2].opacity = 0;
-        //         this.optionsNode.children[1].children[0].getComponent(sp.Skeleton).setAnimation(0, "blue Flower close", false);
-        //         honeyBee.getComponent(sp.Skeleton).setAnimation(0, "Bee fly_sad", true);
-        //     }, 0.5);
-        // }
-        // else if (_node.name == "3") {
-        //     cc.tween(honeyBee).to(0.5, { x: 320, y: -360 }, { easing: "quartInOut" }).start();
-        //     this.scheduleOnce(() => {
-        //         //cc.audioEngine.stopEffect(beeId);
-        //         this.optionsNode.children[2].children[1].opacity = 0;
-        //         this.optionsNode.children[2].children[2].opacity = 0;
-        //         this.optionsNode.children[2].children[0].getComponent(sp.Skeleton).setAnimation(0, "yellow Flower close", false);
-        //         honeyBee.getComponent(sp.Skeleton).setAnimation(0, "Bee fly_sad", true);
-        //     }, 0.5);
-        // }
-    };
-    NewClass.prototype.OldcallBeePositiveReaction = function (_node) {
-        // let honeyBee: cc.Node = this.node.getChildByName("honeybee");
-        // //let beeId = cc.audioEngine.playEffect(this.beeFlying, true);
-        // if (_node.name == "1") {
-        //     cc.tween(honeyBee).to(0.5, { x: -320, y: -150 }, { easing: "quartInOut" }).start();
-        // }
-        // else if (_node.name == "2") {
-        //     cc.tween(honeyBee).to(0.5, { x: 30, y: -150 }, { easing: "quartInOut" }).start();
-        // }
-        // else if (_node.name == "3") {
-        //     cc.tween(honeyBee).to(0.5, { x: 420, y: -120 }, { easing: "quartInOut" }).start();
-        // }
-        // this.scheduleOnce(() => {
-        //     //cc.audioEngine.stopEffect(beeId);
-        //     cc.audioEngine.playEffect(this.honeyFilling, false);
-        //     honeyBee.getComponent(sp.Skeleton).setAnimation(0, "Bee fly_Filled bucket", true);
-        //     this.scheduleOnce(() => {
-        //         //let beeId2 = cc.audioEngine.playEffect(this.beeFlying, true);
-        //         cc.tween(honeyBee)
-        //             .to(1, { x: -450, y: -325, scale: 0.3 }, { easing: "quartInOut" })
-        //             .to(0.5, { x: -570, y: -325 }, { easing: "quartInOut" }).start();
-        //         this.scheduleOnce(() => {
-        //             //cc.audioEngine.stopEffect(beeId2);
-        //             cc.audioEngine.playEffect(this.honeyprogressFilling, false);
-        //             ProgressBar.Instance.ProgressFill(globalVariables.Instance.currentLevel);
-        //             this.scheduleOnce(() => {
-        //                 //let beeId3 = cc.audioEngine.playEffect(this.beeFlying, true);
-        //                 honeyBee.getComponent(sp.Skeleton).setAnimation(0, "Bee fly_empty bucket", true);
-        //                 cc.tween(honeyBee)
-        //                     .to(0.5, { x: 0, y: -500, scale: 0.7 }, { easing: "quartInOut" }).start();
-        //                 this.scheduleOnce(() => {
-        //                     //cc.audioEngine.stopEffect(beeId3);
-        //                 }, 0.5);
-        //             }, 0.5);
-        //         }, 1.5);
-        //     }, 0.5);
-        // }, 0.5);
-    };
+    NewClass.prototype.OldcallBeeNegativeReaction = function (_node) { };
+    NewClass.prototype.OldcallBeePositiveReaction = function (_node) { };
     NewClass.prototype.destroyOption = function () {
         for (var i = 0; i < this.node.getChildByName("Option").children.length; i++) {
-            if (this.node.getChildByName("Option").children[i].name != this.answerArray[0]) {
+            if (this.node.getChildByName("Option").children[i].name !=
+                this.answerArray[0]) {
                 this.node.getChildByName("Option").children[i].destroy();
             }
         }
@@ -834,8 +1057,7 @@ var NewClass = /** @class */ (function (_super) {
             callback(spriteFrame);
         });
     };
-    NewClass.prototype.update = function () {
-    };
+    NewClass.prototype.update = function () { };
     __decorate([
         property(cc.Node)
     ], NewClass.prototype, "playerNode", void 0);
@@ -864,23 +1086,8 @@ var NewClass = /** @class */ (function (_super) {
         property(cc.SpriteFrame)
     ], NewClass.prototype, "extraImg", void 0);
     __decorate([
-        property(cc.SpriteFrame)
-    ], NewClass.prototype, "optionsimg", void 0);
-    __decorate([
         property(cc.AudioClip)
     ], NewClass.prototype, "popSound", void 0);
-    __decorate([
-        property(cc.AudioClip)
-    ], NewClass.prototype, "honeyFilling", void 0);
-    __decorate([
-        property(cc.AudioClip)
-    ], NewClass.prototype, "honeyprogressFilling", void 0);
-    __decorate([
-        property(cc.AudioClip)
-    ], NewClass.prototype, "beeFlying", void 0);
-    __decorate([
-        property(cc.AudioClip)
-    ], NewClass.prototype, "popSound2", void 0);
     __decorate([
         property(cc.AudioClip)
     ], NewClass.prototype, "questionSound", void 0);

@@ -1,0 +1,28 @@
+{
+  "__type__": "cc.SpriteFrame",
+  "content": {
+    "name": "soundBtn-min",
+    "texture": "51ab00ab-bee2-44bf-bf67-d1b37892617d",
+    "atlas": "",
+    "rect": [
+      59,
+      80,
+      382,
+      358
+    ],
+    "offset": [
+      0,
+      -9
+    ],
+    "originalSize": [
+      500,
+      500
+    ],
+    "capInsets": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

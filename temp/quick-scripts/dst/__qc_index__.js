@@ -16,6 +16,7 @@ require('./assets/Framework/Scripts/CustomWidget');
 require('./assets/Framework/Scripts/CustomWidget2');
 require('./assets/Framework/Scripts/Progress');
 require('./assets/Framework/Scripts/StartGame');
+require('./assets/Framework/Scripts/TVInputManager');
 require('./assets/Framework/Scripts/Utilities/TextLoader');
 require('./assets/Framework/Scripts/Utilities/Utility');
 require('./assets/Framework/Scripts/Utils');

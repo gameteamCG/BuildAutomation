@@ -757,8 +757,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 523,
-      "height": 329
+      "width": 399,
+      "height": 250
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -770,7 +770,7 @@
       "ctor": "Float64Array",
       "array": [
         0,
-        389.094,
+        357,
         0,
         0,
         0,
@@ -812,9 +812,9 @@
     "_opacity": 255,
     "_color": {
       "__type__": "cc.Color",
-      "r": 124,
-      "g": 60,
-      "b": 0,
+      "r": 66,
+      "g": 34,
+      "b": 16,
       "a": 255
     },
     "_contentSize": {
@@ -832,7 +832,7 @@
       "ctor": "Float64Array",
       "array": [
         0,
-        -90,
+        -50,
         0,
         0,
         0,
@@ -877,7 +877,7 @@
     "_lineHeight": 110,
     "_enableWrapText": true,
     "_N$file": {
-      "__uuid__": "d9348f57-e185-484c-b22d-019c41022ac4"
+      "__uuid__": "6795b445-4fd0-4392-8493-13f74fb29721"
     },
     "_isSystemFontUsed": false,
     "_spacingX": 0,
@@ -919,8 +919,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 70,
-      "height": 70
+      "width": 80,
+      "height": 80
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -931,8 +931,8 @@
       "__type__": "TypedArray",
       "ctor": "Float64Array",
       "array": [
-        240,
-        -145,
+        178.436,
+        -95.791,
         0,
         0,
         0,
@@ -972,7 +972,7 @@
     "_srcBlendFactor": 770,
     "_dstBlendFactor": 771,
     "_spriteFrame": {
-      "__uuid__": "084840f0-dea1-4c20-9009-fc623ae3be8c"
+      "__uuid__": "900628db-7c1e-4be6-8a07-ef2f374c7aea"
     },
     "_type": 0,
     "_sizeMode": 0,
@@ -1007,8 +1007,8 @@
     ],
     "_N$interactable": true,
     "_N$enableAutoGrayEffect": false,
-    "_N$transition": 3,
-    "transition": 3,
+    "_N$transition": 1,
+    "transition": 1,
     "_N$normalColor": {
       "__type__": "cc.Color",
       "r": 255,
@@ -1088,7 +1088,7 @@
     "_srcBlendFactor": 770,
     "_dstBlendFactor": 771,
     "_spriteFrame": {
-      "__uuid__": "db6770da-67ca-4ace-9b5e-3026127b3fe3"
+      "__uuid__": "5b029168-d7fb-46ee-bb27-2327bfaa25f7"
     },
     "_type": 0,
     "_sizeMode": 1,
@@ -1530,7 +1530,7 @@
     "_lineHeight": 80,
     "_enableWrapText": false,
     "_N$file": {
-      "__uuid__": "748b06a6-f018-4183-bfd1-4df1d55a7c7a"
+      "__uuid__": "6795b445-4fd0-4392-8493-13f74fb29721"
     },
     "_isSystemFontUsed": false,
     "_spacingX": 0,
@@ -1969,7 +1969,7 @@
     "_lineHeight": 80,
     "_enableWrapText": false,
     "_N$file": {
-      "__uuid__": "748b06a6-f018-4183-bfd1-4df1d55a7c7a"
+      "__uuid__": "6795b445-4fd0-4392-8493-13f74fb29721"
     },
     "_isSystemFontUsed": false,
     "_spacingX": 0,
@@ -2408,7 +2408,7 @@
     "_lineHeight": 80,
     "_enableWrapText": false,
     "_N$file": {
-      "__uuid__": "748b06a6-f018-4183-bfd1-4df1d55a7c7a"
+      "__uuid__": "6795b445-4fd0-4392-8493-13f74fb29721"
     },
     "_isSystemFontUsed": false,
     "_spacingX": 0,
@@ -2847,7 +2847,7 @@
     "_lineHeight": 80,
     "_enableWrapText": false,
     "_N$file": {
-      "__uuid__": "748b06a6-f018-4183-bfd1-4df1d55a7c7a"
+      "__uuid__": "6795b445-4fd0-4392-8493-13f74fb29721"
     },
     "_isSystemFontUsed": false,
     "_spacingX": 0,
@@ -3102,14 +3102,14 @@
       "ctor": "Float64Array",
       "array": [
         240.012,
-        90,
+        100,
         0,
         0,
         0,
         0,
         1,
-        0.4,
-        0.4,
+        0.3,
+        0.3,
         1
       ]
     },
@@ -4450,24 +4450,9 @@
     "extraImg": {
       "__uuid__": "fe7bee84-c27e-4e2c-bfe9-4452ad2d6dae"
     },
-    "optionsimg": [],
     "popSound": [
       {
         "__uuid__": "34f9d273-9dff-4094-bcdb-4e79ee69dcbf"
-      }
-    ],
-    "honeyFilling": {
-      "__uuid__": "5c568eb9-b9e7-439d-9a1a-ea35289a2611"
-    },
-    "honeyprogressFilling": {
-      "__uuid__": "5336e7cf-f40b-40f2-b171-50d2f54c7050"
-    },
-    "beeFlying": {
-      "__uuid__": "3f95b32f-6208-4b55-bced-db2ad074d82a"
-    },
-    "popSound2": [
-      {
-        "__uuid__": "e6008246-c683-4a2e-98ed-55c5032d805c"
       }
     ],
     "questionSound": [
@@ -4536,7 +4521,7 @@
     },
     "podar_font": null,
     "jaipuria_font": {
-      "__uuid__": "748b06a6-f018-4183-bfd1-4df1d55a7c7a"
+      "__uuid__": "6795b445-4fd0-4392-8493-13f74fb29721"
     },
     "tlc_font": null,
     "supercub_font": null,
