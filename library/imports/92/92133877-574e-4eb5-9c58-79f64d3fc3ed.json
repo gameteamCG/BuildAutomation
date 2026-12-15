@@ -435,7 +435,7 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 496,
+      "width": 536,
       "height": 113
     },
     "_anchorPoint": {
@@ -488,7 +488,7 @@
     "_srcBlendFactor": 770,
     "_dstBlendFactor": 771,
     "_spriteFrame": {
-      "__uuid__": "3d1d13f1-bb5d-474a-b446-e857d6326bfe"
+      "__uuid__": "7a763e0c-1ecd-4534-ad1a-03dc4ab45e25"
     },
     "_type": 0,
     "_sizeMode": 2,

@@ -5,14 +5,14 @@
     "texture": "90986d6b-9d0f-4fee-a7ae-4c4cbd6992fa",
     "atlas": "",
     "rect": [
-      107,
-      32,
-      287,
-      450
+      141,
+      3,
+      219,
+      494
     ],
     "offset": [
       0,
-      -6.5
+      0.5
     ],
     "originalSize": [
       501,

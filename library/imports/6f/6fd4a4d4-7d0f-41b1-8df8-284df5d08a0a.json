@@ -869,7 +869,7 @@
       "__uuid__": "ffbec7d9-7df0-4ca6-a32d-985629ca8ecb"
     },
     "_type": 0,
-    "_sizeMode": 1,
+    "_sizeMode": 2,
     "_fillType": 0,
     "_fillCenter": {
       "__type__": "cc.Vec2",
@@ -878,7 +878,7 @@
     },
     "_fillStart": 0,
     "_fillRange": 0,
-    "_isTrimmedMode": true,
+    "_isTrimmedMode": false,
     "_atlas": null,
     "_id": "a3CHy7PwlEQ6hc3jvHcdNR"
   },
