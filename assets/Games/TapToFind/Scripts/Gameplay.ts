@@ -5,8 +5,9 @@
 // Learn life-cycle callbacks:
 //  - https://docs.cocos.com/creator/manual/en/scripting/life-cycle-callbacks.html
 
-import ProgressBar from "../../../Framework/Prefabs/ProgressBar/Scripts/ProgressBar";
+import ProgressBar from "../../../Framework/Prefabs/Progressbar/Scripts/ProgressBar";
 import startGame from "../../../Framework/Scripts/StartGame";
+import TVInputManager from "./TVInputManager";
 
 const { ccclass, property } = cc._decorator;
 
@@ -222,13 +223,15 @@ export default class Gameplay extends cc.Component {
                         element.setPosition(pos.x, pos.y - 850);
                         element.active = true;
                         cc.audioEngine.playEffect(this.pop_audio, false);
-                        cc.tween(element).to(0.65, { y: pos.y }, { easing: "sineInOut" }).start();
+                        let t = cc.tween(element).to(0.65, { y: pos.y }, { easing: "sineInOut" });
+                        if (i === this.options.children.length - 1) {
+                            t = t.call(() => { this.setupTVFocus(this.getInitialTVIndex()); });
+                        }
+                        t.start();
                     }, delay);
                     delay += 0.35;
                 }
-                this.options.children.forEach(element => {
-                    element.on(cc.Node.EventType.TOUCH_START, this.onTouchStart_layout1, this);
-                });
+                this.bindOptionEvents();
             }
 
             else if (this.optionsLayout == "layout2") {
@@ -240,26 +243,30 @@ export default class Gameplay extends cc.Component {
                 for (let i = 0; i < this.options.children.length; i++) {
                     this.scheduleOnce(() => {
                         cc.audioEngine.playEffect(this.pop_audio, false);
-                        cc.tween(this.options.children[i]).to(0.5, { opacity: 255 }, { easing: "sineInOut" }).start();
+                        let t = cc.tween(this.options.children[i]).to(0.5, { opacity: 255 }, { easing: "sineInOut" });
+                        if (i === this.options.children.length - 1) {
+                            t = t.call(() => { this.setupTVFocus(this.getInitialTVIndex()); });
+                        }
+                        t.start();
                     }, delay);
                     delay += 0.25;
                 }
-                this.options.children.forEach(element => {
-                    element.on(cc.Node.EventType.TOUCH_START, this.onTouchStart_layout2, this);
-                });
+                this.bindOptionEvents();
             }
             else if (this.optionsLayout == "layout3") {
                 let delay = 0;
                 for (let i = 0; i < this.options.children.length; i++) {
                     this.scheduleOnce(() => {
                         cc.audioEngine.playEffect(this.pop_audio, false);
-                        cc.tween(this.options.children[i]).to(0.5, { opacity: 255 }, { easing: "sineInOut" }).start();
+                        let t = cc.tween(this.options.children[i]).to(0.5, { opacity: 255 }, { easing: "sineInOut" });
+                        if (i === this.options.children.length - 1) {
+                            t = t.call(() => { this.setupTVFocus(this.getInitialTVIndex()); });
+                        }
+                        t.start();
                     }, delay);
                     delay += 0.25;
                 }
-                this.options.children.forEach(element => {
-                    element.on(cc.Node.EventType.TOUCH_START, this.onTouchStart_layout3, this);
-                });
+                this.bindOptionEvents();
             }
             this.scheduleOnce(() => {
                 if (startGame.Instance.currentLevel == 1) {
@@ -274,6 +281,78 @@ export default class Gameplay extends cc.Component {
             }, 1);
         }, 1);
     }
+
+    // ---------------- SmartTV helpers ----------------
+
+    /** Single place to change canTouch so TVInputManager always stays in sync. */
+    private setCanTouch(value: boolean) {
+        this.canTouch = value;
+        if (TVInputManager.Instance) {
+            TVInputManager.Instance.setCanSelect(value);
+        }
+    }
+
+    /** Level 1 shows the tutorial hand on the correct option, so TV focus starts there. Other levels: no default focus. */
+    private getInitialTVIndex(): number {
+        if (startGame.Instance.currentLevel == 1 && this.correctAnswer.length > 0) {
+            return this.correctAnswer[0] - 1;
+        }
+        return -1;
+    }
+
+    /** (Re)registers touch + TV-select listeners on every option. targetOff first so they are never doubled. */
+    private bindOptionEvents() {
+        let handler: Function = this.onTouchStart_layout3;
+        if (this.optionsLayout == "layout1") handler = this.onTouchStart_layout1;
+        else if (this.optionsLayout == "layout2") handler = this.onTouchStart_layout2;
+        this.options.children.forEach(element => {
+            element.targetOff(this);
+            element.on(cc.Node.EventType.TOUCH_START, handler, this);
+            element.on("tv-select", () => { handler.call(this, { target: element }); }, this); // SmartTV
+        });
+    }
+
+    /**
+     * After a correct answer when more answers are still pending:
+     * rebuild the focus list WITH a default focus on the first remaining option
+     * (TVInputManager.trigger() ignores OK/Enter while currentIndex == -1),
+     * re-bind listeners, and unlock input. Input is always unlocked, even if something throws.
+     */
+    private resumeTVAfterCorrect() {
+        try {
+            this.setupTVFocus(0);      // index 0 = first remaining (visible) option
+            this.bindOptionEvents();
+        } catch (e) {
+            console.error("resumeTVAfterCorrect error:", e);
+        }
+        this.setCanTouch(true);        // unlock LAST, after init
+        console.log("resumeTVAfterCorrect -> options re-enabled, canTouch = " + this.canTouch);
+    }
+
+    /** Builds the focusable node list (visible options + back + music) and hands it to TVInputManager. */
+    private setupTVFocus(defaultIndex: number = -1) {
+        if (!TVInputManager.Instance || !this.options) {
+            return;
+        }
+        let backBtn = startGame.Instance.node.getChildByName("back");
+        let musicBtn = startGame.Instance.node.getChildByName("music");
+        if (backBtn) backBtn.scale = 1;
+        if (musicBtn) musicBtn.scale = 1;
+
+        let optionButtons = this.options.children.filter(node => {
+            let btn = node.getComponent(cc.Button);
+            return node.active && node.opacity > 0 && (!btn || btn.interactable !== false);
+        });
+
+        let nodes = [...optionButtons, backBtn, musicBtn].filter(n => !!n);
+        if (defaultIndex >= nodes.length) {
+            defaultIndex = -1;
+        }
+        TVInputManager.Instance.init(nodes, defaultIndex);
+        TVInputManager.Instance.setCanSelect(this.canTouch);
+    }
+
+    // -------------------------------------------------
 
     generateOptions(_template: cc.Node, _optionParent: cc.Node, _optionCount: number) {
         for (let i = 0; i < _optionCount; i++) {
@@ -306,7 +385,7 @@ export default class Gameplay extends cc.Component {
             return;
         }
         this.node.getChildByName("hand").active = false;
-        this.canTouch = false;
+        this.setCanTouch(false);
         let node = event.target;
         let correct: boolean = false;
         let audioNum: number = 0;
@@ -321,6 +400,10 @@ export default class Gameplay extends cc.Component {
             cc.audioEngine.playEffect(this.positive_audio, false);
             console.log("correctAnswer--" + startGame.Instance.currentLevel);
             this.correctCounter++;
+            TVInputManager.Instance.ismove = false;
+            this.scheduleOnce(() => {
+                TVInputManager.Instance.ismove = true;
+            }, 1);
             cc.tween(node)
                 .to(1, { y: 1200 }, { easing: "sineInOut" })
                 .call(() => {
@@ -337,7 +420,7 @@ export default class Gameplay extends cc.Component {
                         this.LoadNextQuestion();
                     }
                     else {
-                        this.canTouch = true;
+                        this.resumeTVAfterCorrect();
                     }
                 }).start();
         }
@@ -363,7 +446,7 @@ export default class Gameplay extends cc.Component {
             return;
         }
         this.node.getChildByName("hand").active = false;
-        this.canTouch = false;
+        this.setCanTouch(false);
         let node: cc.Node = event.target;
         let correct: boolean = false;
         let audioNum: number = 0;
@@ -407,7 +490,7 @@ export default class Gameplay extends cc.Component {
                     // cc.tween(this.options).bezierTo(1, cc.v2(-100, 300), cc.v2(0, 0), cc.v2(100, -1200)).start();
                 }
                 else {
-                    this.canTouch = true;
+                    this.resumeTVAfterCorrect();
                 }
             }, 1);
             // cc.tween(_clone)
@@ -437,7 +520,7 @@ export default class Gameplay extends cc.Component {
             return;
         }
         this.node.getChildByName("hand").active = false;
-        this.canTouch = false;
+        this.setCanTouch(false);
         let node = event.target;
         let correct: boolean = false;
         let audioNum: number = 0;
@@ -474,7 +557,7 @@ export default class Gameplay extends cc.Component {
                         // cc.tween(this.options).bezierTo(1, cc.v2(-100, 300), cc.v2(0, 0), cc.v2(100, -1200)).start();
                     }
                     else {
-                        this.canTouch = true;
+                        this.resumeTVAfterCorrect();
                     }
                 }).start();
         }
@@ -666,7 +749,7 @@ export default class Gameplay extends cc.Component {
                         }
                     }
                     //console.log("characterDisappear--Podar_Jumbo");
-                    this.canTouch = true;
+                    this.setCanTouch(true);
                     if (this.questionAudio) {
                         cc.audioEngine.playEffect(this.questionAudio, false);
                     }

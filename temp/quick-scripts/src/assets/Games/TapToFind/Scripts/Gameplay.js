@@ -28,9 +28,17 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
     else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
     return c > 3 && r && Object.defineProperty(target, key, r), r;
 };
+var __spreadArrays = (this && this.__spreadArrays) || function () {
+    for (var s = 0, i = 0, il = arguments.length; i < il; i++) s += arguments[i].length;
+    for (var r = Array(s), k = 0, i = 0; i < il; i++)
+        for (var a = arguments[i], j = 0, jl = a.length; j < jl; j++, k++)
+            r[k] = a[j];
+    return r;
+};
 Object.defineProperty(exports, "__esModule", { value: true });
-var ProgressBar_1 = require("../../../Framework/Prefabs/ProgressBar/Scripts/ProgressBar");
+var ProgressBar_1 = require("../../../Framework/Prefabs/Progressbar/Scripts/ProgressBar");
 var StartGame_1 = require("../../../Framework/Scripts/StartGame");
+var TVInputManager_1 = require("./TVInputManager");
 var _a = cc._decorator, ccclass = _a.ccclass, property = _a.property;
 var Gameplay = /** @class */ (function (_super) {
     __extends(Gameplay, _super);
@@ -236,16 +244,18 @@ var Gameplay = /** @class */ (function (_super) {
                         element.setPosition(pos.x, pos.y - 850);
                         element.active = true;
                         cc.audioEngine.playEffect(_this.pop_audio, false);
-                        cc.tween(element).to(0.65, { y: pos.y }, { easing: "sineInOut" }).start();
+                        var t = cc.tween(element).to(0.65, { y: pos.y }, { easing: "sineInOut" });
+                        if (i === _this.options.children.length - 1) {
+                            t = t.call(function () { _this.setupTVFocus(_this.getInitialTVIndex()); });
+                        }
+                        t.start();
                     }, delay);
                     delay += 0.35;
                 };
                 for (var i = 0; i < _this.options.children.length; i++) {
                     _loop_5(i);
                 }
-                _this.options.children.forEach(function (element) {
-                    element.on(cc.Node.EventType.TOUCH_START, _this.onTouchStart_layout1, _this);
-                });
+                _this.bindOptionEvents();
             }
             else if (_this.optionsLayout == "layout2") {
                 // this.OptionsLayout();
@@ -256,32 +266,36 @@ var Gameplay = /** @class */ (function (_super) {
                 var _loop_6 = function (i) {
                     _this.scheduleOnce(function () {
                         cc.audioEngine.playEffect(_this.pop_audio, false);
-                        cc.tween(_this.options.children[i]).to(0.5, { opacity: 255 }, { easing: "sineInOut" }).start();
+                        var t = cc.tween(_this.options.children[i]).to(0.5, { opacity: 255 }, { easing: "sineInOut" });
+                        if (i === _this.options.children.length - 1) {
+                            t = t.call(function () { _this.setupTVFocus(_this.getInitialTVIndex()); });
+                        }
+                        t.start();
                     }, delay);
                     delay += 0.25;
                 };
                 for (var i = 0; i < _this.options.children.length; i++) {
                     _loop_6(i);
                 }
-                _this.options.children.forEach(function (element) {
-                    element.on(cc.Node.EventType.TOUCH_START, _this.onTouchStart_layout2, _this);
-                });
+                _this.bindOptionEvents();
             }
             else if (_this.optionsLayout == "layout3") {
                 var delay = 0;
                 var _loop_7 = function (i) {
                     _this.scheduleOnce(function () {
                         cc.audioEngine.playEffect(_this.pop_audio, false);
-                        cc.tween(_this.options.children[i]).to(0.5, { opacity: 255 }, { easing: "sineInOut" }).start();
+                        var t = cc.tween(_this.options.children[i]).to(0.5, { opacity: 255 }, { easing: "sineInOut" });
+                        if (i === _this.options.children.length - 1) {
+                            t = t.call(function () { _this.setupTVFocus(_this.getInitialTVIndex()); });
+                        }
+                        t.start();
                     }, delay);
                     delay += 0.25;
                 };
                 for (var i = 0; i < _this.options.children.length; i++) {
                     _loop_7(i);
                 }
-                _this.options.children.forEach(function (element) {
-                    element.on(cc.Node.EventType.TOUCH_START, _this.onTouchStart_layout3, _this);
-                });
+                _this.bindOptionEvents();
             }
             _this.scheduleOnce(function () {
                 if (StartGame_1.default.Instance.currentLevel == 1) {
@@ -296,6 +310,76 @@ var Gameplay = /** @class */ (function (_super) {
             }, 1);
         }, 1);
     };
+    // ---------------- SmartTV helpers ----------------
+    /** Single place to change canTouch so TVInputManager always stays in sync. */
+    Gameplay.prototype.setCanTouch = function (value) {
+        this.canTouch = value;
+        if (TVInputManager_1.default.Instance) {
+            TVInputManager_1.default.Instance.setCanSelect(value);
+        }
+    };
+    /** Level 1 shows the tutorial hand on the correct option, so TV focus starts there. Other levels: no default focus. */
+    Gameplay.prototype.getInitialTVIndex = function () {
+        if (StartGame_1.default.Instance.currentLevel == 1 && this.correctAnswer.length > 0) {
+            return this.correctAnswer[0] - 1;
+        }
+        return -1;
+    };
+    /** (Re)registers touch + TV-select listeners on every option. targetOff first so they are never doubled. */
+    Gameplay.prototype.bindOptionEvents = function () {
+        var _this = this;
+        var handler = this.onTouchStart_layout3;
+        if (this.optionsLayout == "layout1")
+            handler = this.onTouchStart_layout1;
+        else if (this.optionsLayout == "layout2")
+            handler = this.onTouchStart_layout2;
+        this.options.children.forEach(function (element) {
+            element.targetOff(_this);
+            element.on(cc.Node.EventType.TOUCH_START, handler, _this);
+            element.on("tv-select", function () { handler.call(_this, { target: element }); }, _this); // SmartTV
+        });
+    };
+    /**
+     * After a correct answer when more answers are still pending:
+     * rebuild the focus list WITH a default focus on the first remaining option
+     * (TVInputManager.trigger() ignores OK/Enter while currentIndex == -1),
+     * re-bind listeners, and unlock input. Input is always unlocked, even if something throws.
+     */
+    Gameplay.prototype.resumeTVAfterCorrect = function () {
+        try {
+            this.setupTVFocus(0); // index 0 = first remaining (visible) option
+            this.bindOptionEvents();
+        }
+        catch (e) {
+            console.error("resumeTVAfterCorrect error:", e);
+        }
+        this.setCanTouch(true); // unlock LAST, after init
+        console.log("resumeTVAfterCorrect -> options re-enabled, canTouch = " + this.canTouch);
+    };
+    /** Builds the focusable node list (visible options + back + music) and hands it to TVInputManager. */
+    Gameplay.prototype.setupTVFocus = function (defaultIndex) {
+        if (defaultIndex === void 0) { defaultIndex = -1; }
+        if (!TVInputManager_1.default.Instance || !this.options) {
+            return;
+        }
+        var backBtn = StartGame_1.default.Instance.node.getChildByName("back");
+        var musicBtn = StartGame_1.default.Instance.node.getChildByName("music");
+        if (backBtn)
+            backBtn.scale = 1;
+        if (musicBtn)
+            musicBtn.scale = 1;
+        var optionButtons = this.options.children.filter(function (node) {
+            var btn = node.getComponent(cc.Button);
+            return node.active && node.opacity > 0 && (!btn || btn.interactable !== false);
+        });
+        var nodes = __spreadArrays(optionButtons, [backBtn, musicBtn]).filter(function (n) { return !!n; });
+        if (defaultIndex >= nodes.length) {
+            defaultIndex = -1;
+        }
+        TVInputManager_1.default.Instance.init(nodes, defaultIndex);
+        TVInputManager_1.default.Instance.setCanSelect(this.canTouch);
+    };
+    // -------------------------------------------------
     Gameplay.prototype.generateOptions = function (_template, _optionParent, _optionCount) {
         for (var i = 0; i < _optionCount; i++) {
             var _option = cc.instantiate(_template);
@@ -325,7 +409,7 @@ var Gameplay = /** @class */ (function (_super) {
             return;
         }
         this.node.getChildByName("hand").active = false;
-        this.canTouch = false;
+        this.setCanTouch(false);
         var node = event.target;
         var correct = false;
         var audioNum = 0;
@@ -340,6 +424,10 @@ var Gameplay = /** @class */ (function (_super) {
             cc.audioEngine.playEffect(this.positive_audio, false);
             console.log("correctAnswer--" + StartGame_1.default.Instance.currentLevel);
             this.correctCounter++;
+            TVInputManager_1.default.Instance.ismove = false;
+            this.scheduleOnce(function () {
+                TVInputManager_1.default.Instance.ismove = true;
+            }, 1);
             cc.tween(node)
                 .to(1, { y: 1200 }, { easing: "sineInOut" })
                 .call(function () {
@@ -356,7 +444,7 @@ var Gameplay = /** @class */ (function (_super) {
                     _this.LoadNextQuestion();
                 }
                 else {
-                    _this.canTouch = true;
+                    _this.resumeTVAfterCorrect();
                 }
             }).start();
         }
@@ -381,7 +469,7 @@ var Gameplay = /** @class */ (function (_super) {
             return;
         }
         this.node.getChildByName("hand").active = false;
-        this.canTouch = false;
+        this.setCanTouch(false);
         var node = event.target;
         var correct = false;
         var audioNum = 0;
@@ -424,7 +512,7 @@ var Gameplay = /** @class */ (function (_super) {
                     // cc.tween(this.options).bezierTo(1, cc.v2(-100, 300), cc.v2(0, 0), cc.v2(100, -1200)).start();
                 }
                 else {
-                    _this.canTouch = true;
+                    _this.resumeTVAfterCorrect();
                 }
             }, 1);
             // cc.tween(_clone)
@@ -453,7 +541,7 @@ var Gameplay = /** @class */ (function (_super) {
             return;
         }
         this.node.getChildByName("hand").active = false;
-        this.canTouch = false;
+        this.setCanTouch(false);
         var node = event.target;
         var correct = false;
         var audioNum = 0;
@@ -490,7 +578,7 @@ var Gameplay = /** @class */ (function (_super) {
                     // cc.tween(this.options).bezierTo(1, cc.v2(-100, 300), cc.v2(0, 0), cc.v2(100, -1200)).start();
                 }
                 else {
-                    _this.canTouch = true;
+                    _this.resumeTVAfterCorrect();
                 }
             }).start();
         }
@@ -677,7 +765,7 @@ var Gameplay = /** @class */ (function (_super) {
                         }
                     }
                     //console.log("characterDisappear--Podar_Jumbo");
-                    _this.canTouch = true;
+                    _this.setCanTouch(true);
                     if (_this.questionAudio) {
                         cc.audioEngine.playEffect(_this.questionAudio, false);
                     }
