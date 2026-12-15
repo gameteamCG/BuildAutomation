@@ -235,86 +235,49 @@ var Gameplay = /** @class */ (function (_super) {
         StartGame_1.default.Instance.node.getChildByName("progress").opacity = 255;
         this.scheduleOnce(function () {
             if (_this.optionsLayout == "layout1") {
-                var delay = 0;
-                var _loop_5 = function (i) {
-                    _this.options.children[i].active = false;
-                    _this.options.children[i].opacity = 255;
-                    _this.options.setPosition(0, 0);
-                    _this.scheduleOnce(function () {
-                        var element = _this.options.children[i];
-                        var pos = element.getPosition();
-                        element.setPosition(pos.x, pos.y - 850);
-                        element.active = true;
-                        cc.audioEngine.playEffect(_this.pop_audio, false);
-                        cc.tween(element)
-                            .to(0.65, { y: pos.y }, { easing: "sineInOut" })
-                            .start();
-                    }, delay);
-                    delay += 0.35;
-                };
-                for (var i = 0; i < _this.options.children.length; i++) {
-                    _loop_5(i);
-                }
-                _this.playQuestionVO((_this.options.children.length - 1) * 0.35 + 0.65);
-                _this.scheduleOnce(function () {
-                    _this.setupTVFocus(_this.optionsLayout);
-                }, 1);
+                _this.options.setPosition(0, 0);
+                cc.audioEngine.playEffect(_this.pop_audio, false);
                 _this.options.children.forEach(function (element) {
+                    var pos = element.getPosition();
+                    element.setPosition(pos.x, pos.y - 850);
+                    element.opacity = 255;
+                    element.active = true;
+                    cc.tween(element)
+                        .to(0.65, { y: pos.y }, { easing: "sineInOut" })
+                        .start();
                     element.on(cc.Node.EventType.TOUCH_START, _this.onTouchStart_layout1, _this);
                     element.on("tv-select", _this.onTouchStart_layout1, _this);
                 });
+                _this.playQuestionVO(0.65);
             }
             else if (_this.optionsLayout == "layout2") {
                 _this.node.getChildByName("basket").active = true;
-                _this.node.getChildByName("rope").active = true;
-                var delay = 0;
-                var _loop_6 = function (i) {
-                    _this.scheduleOnce(function () {
-                        cc.audioEngine.playEffect(_this.pop_audio, false);
-                        cc.tween(_this.options.children[i])
-                            .to(0.5, { opacity: 255 }, { easing: "sineInOut" })
-                            .start();
-                    }, delay);
-                    delay += 0.25;
-                };
-                for (var i = 0; i < _this.options.children.length; i++) {
-                    _loop_6(i);
-                }
-                _this.playQuestionVO((_this.options.children.length - 1) * 0.25 + 0.5);
-                _this.scheduleOnce(function () {
-                    _this.setupTVFocus(_this.optionsLayout);
-                }, 1);
+                cc.audioEngine.playEffect(_this.pop_audio, false);
                 _this.options.children.forEach(function (element) {
+                    cc.tween(element)
+                        .to(0.5, { opacity: 255 }, { easing: "sineInOut" })
+                        .start();
                     element.on(cc.Node.EventType.TOUCH_START, _this.onTouchStart_layout2, _this);
                     element.on("tv-select", _this.onTouchStart_layout2, _this);
                 });
+                _this.playQuestionVO(0.5);
             }
             else if (_this.optionsLayout == "layout3") {
-                var delay = 0;
-                var _loop_7 = function (i) {
-                    _this.scheduleOnce(function () {
-                        cc.audioEngine.playEffect(_this.pop_audio, false);
-                        cc.tween(_this.options.children[i])
-                            .to(0.5, { opacity: 255 }, { easing: "sineInOut" })
-                            .start();
-                    }, delay);
-                    delay += 0.25;
-                };
-                for (var i = 0; i < _this.options.children.length; i++) {
-                    _loop_7(i);
-                }
-                _this.playQuestionVO((_this.options.children.length - 1) * 0.25 + 0.5);
-                _this.scheduleOnce(function () {
-                    _this.setupTVFocus(_this.optionsLayout);
-                }, 1);
+                cc.audioEngine.playEffect(_this.pop_audio, false);
                 _this.options.children.forEach(function (element) {
+                    cc.tween(element)
+                        .to(0.5, { opacity: 255 }, { easing: "sineInOut" })
+                        .start();
                     element.on(cc.Node.EventType.TOUCH_START, _this.onTouchStart_layout3, _this);
                     element.on("tv-select", _this.onTouchStart_layout3, _this);
                 });
+                _this.playQuestionVO(0.5);
             }
             _this.scheduleOnce(function () {
+                _this.setupTVFocus(_this.optionsLayout);
+            }, 1);
+            _this.scheduleOnce(function () {
                 if (StartGame_1.default.Instance.currentLevel == 1) {
-                    console.log(_this.options.getChildByName(_this.correctAnswer[0].toString()).name);
                     var hand_1 = _this.node.getChildByName("hand");
                     hand_1.setParent(_this.options.getChildByName(_this.correctAnswer[0].toString()));
                     hand_1.setPosition(50, -50);

@@ -268,28 +268,16 @@ export default class Gameplay extends cc.Component {
     startGame.Instance.node.getChildByName("progress").opacity = 255;
     this.scheduleOnce(() => {
       if (this.optionsLayout == "layout1") {
-        let delay = 0;
-        for (let i = 0; i < this.options.children.length; i++) {
-          this.options.children[i].active = false;
-          this.options.children[i].opacity = 255;
-          this.options.setPosition(0, 0);
-          this.scheduleOnce(() => {
-            let element = this.options.children[i];
-            let pos = element.getPosition();
-            element.setPosition(pos.x, pos.y - 850);
-            element.active = true;
-            cc.audioEngine.playEffect(this.pop_audio, false);
-            cc.tween(element)
-              .to(0.65, { y: pos.y }, { easing: "sineInOut" })
-              .start();
-          }, delay);
-          delay += 0.35;
-        }
-        this.playQuestionVO((this.options.children.length - 1) * 0.35 + 0.65);
-        this.scheduleOnce(() => {
-          this.setupTVFocus(this.optionsLayout);
-        }, 1);
+        this.options.setPosition(0, 0);
+        cc.audioEngine.playEffect(this.pop_audio, false);
         this.options.children.forEach((element) => {
+          let pos = element.getPosition();
+          element.setPosition(pos.x, pos.y - 850);
+          element.opacity = 255;
+          element.active = true;
+          cc.tween(element)
+            .to(0.65, { y: pos.y }, { easing: "sineInOut" })
+            .start();
           element.on(
             cc.Node.EventType.TOUCH_START,
             this.onTouchStart_layout1,
@@ -297,24 +285,14 @@ export default class Gameplay extends cc.Component {
           );
           element.on("tv-select", this.onTouchStart_layout1, this);
         });
+        this.playQuestionVO(0.65);
       } else if (this.optionsLayout == "layout2") {
         this.node.getChildByName("basket").active = true;
-        this.node.getChildByName("rope").active = true;
-        let delay = 0;
-        for (let i = 0; i < this.options.children.length; i++) {
-          this.scheduleOnce(() => {
-            cc.audioEngine.playEffect(this.pop_audio, false);
-            cc.tween(this.options.children[i])
-              .to(0.5, { opacity: 255 }, { easing: "sineInOut" })
-              .start();
-          }, delay);
-          delay += 0.25;
-        }
-        this.playQuestionVO((this.options.children.length - 1) * 0.25 + 0.5);
-        this.scheduleOnce(() => {
-          this.setupTVFocus(this.optionsLayout);
-        }, 1);
+        cc.audioEngine.playEffect(this.pop_audio, false);
         this.options.children.forEach((element) => {
+          cc.tween(element)
+            .to(0.5, { opacity: 255 }, { easing: "sineInOut" })
+            .start();
           element.on(
             cc.Node.EventType.TOUCH_START,
             this.onTouchStart_layout2,
@@ -322,22 +300,13 @@ export default class Gameplay extends cc.Component {
           );
           element.on("tv-select", this.onTouchStart_layout2, this);
         });
+        this.playQuestionVO(0.5);
       } else if (this.optionsLayout == "layout3") {
-        let delay = 0;
-        for (let i = 0; i < this.options.children.length; i++) {
-          this.scheduleOnce(() => {
-            cc.audioEngine.playEffect(this.pop_audio, false);
-            cc.tween(this.options.children[i])
-              .to(0.5, { opacity: 255 }, { easing: "sineInOut" })
-              .start();
-          }, delay);
-          delay += 0.25;
-        }
-        this.playQuestionVO((this.options.children.length - 1) * 0.25 + 0.5);
-        this.scheduleOnce(() => {
-          this.setupTVFocus(this.optionsLayout);
-        }, 1);
+        cc.audioEngine.playEffect(this.pop_audio, false);
         this.options.children.forEach((element) => {
+          cc.tween(element)
+            .to(0.5, { opacity: 255 }, { easing: "sineInOut" })
+            .start();
           element.on(
             cc.Node.EventType.TOUCH_START,
             this.onTouchStart_layout3,
@@ -345,12 +314,15 @@ export default class Gameplay extends cc.Component {
           );
           element.on("tv-select", this.onTouchStart_layout3, this);
         });
+        this.playQuestionVO(0.5);
       }
+
+      this.scheduleOnce(() => {
+        this.setupTVFocus(this.optionsLayout);
+      }, 1);
+
       this.scheduleOnce(() => {
         if (startGame.Instance.currentLevel == 1) {
-          console.log(
-            this.options.getChildByName(this.correctAnswer[0].toString()).name
-          );
           let hand = this.node.getChildByName("hand");
           hand.setParent(
             this.options.getChildByName(this.correctAnswer[0].toString())
