@@ -277,8 +277,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 1920,
-      "height": 1080
+      "width": 1921,
+      "height": 1081
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -392,7 +392,7 @@
     "_srcBlendFactor": 770,
     "_dstBlendFactor": 771,
     "_spriteFrame": {
-      "__uuid__": "345c8e11-69eb-412a-95ce-da879b8894e6"
+      "__uuid__": "620169cd-0df4-4cdb-b2ff-00b609d0986b"
     },
     "_type": 0,
     "_sizeMode": 1,
