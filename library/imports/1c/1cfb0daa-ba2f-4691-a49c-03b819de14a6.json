@@ -1,0 +1,28 @@
+{
+  "__type__": "cc.SpriteFrame",
+  "content": {
+    "name": "think",
+    "texture": "3a5ca952-c391-4e1f-924d-bb5f0f50a262",
+    "atlas": "",
+    "rect": [
+      21,
+      49,
+      460,
+      402
+    ],
+    "offset": [
+      0.5,
+      0.5
+    ],
+    "originalSize": [
+      501,
+      501
+    ],
+    "capInsets": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

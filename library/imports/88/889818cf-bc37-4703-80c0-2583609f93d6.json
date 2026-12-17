@@ -1,0 +1,28 @@
+{
+  "__type__": "cc.SpriteFrame",
+  "content": {
+    "name": "drink",
+    "texture": "39aba341-295d-4e79-bc7b-0b18acd77c2b",
+    "atlas": "",
+    "rect": [
+      41,
+      20,
+      420,
+      460
+    ],
+    "offset": [
+      0.5,
+      0.5
+    ],
+    "originalSize": [
+      501,
+      501
+    ],
+    "capInsets": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

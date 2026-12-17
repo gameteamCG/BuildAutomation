@@ -1,0 +1,28 @@
+{
+  "__type__": "cc.SpriteFrame",
+  "content": {
+    "name": "tank",
+    "texture": "5869935e-839d-4d78-a0fe-a65bf8d578a3",
+    "atlas": "",
+    "rect": [
+      20,
+      111,
+      460,
+      277
+    ],
+    "offset": [
+      -0.5,
+      1
+    ],
+    "originalSize": [
+      501,
+      501
+    ],
+    "capInsets": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

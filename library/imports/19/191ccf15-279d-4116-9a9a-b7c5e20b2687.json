@@ -1,0 +1,28 @@
+{
+  "__type__": "cc.SpriteFrame",
+  "content": {
+    "name": "honk",
+    "texture": "50ae4d7c-71ec-41d8-a7d4-53e0a64c95ff",
+    "atlas": "",
+    "rect": [
+      21,
+      133,
+      460,
+      233
+    ],
+    "offset": [
+      0.5,
+      1
+    ],
+    "originalSize": [
+      501,
+      501
+    ],
+    "capInsets": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

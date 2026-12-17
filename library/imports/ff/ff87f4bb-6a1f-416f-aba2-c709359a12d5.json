@@ -1,0 +1,28 @@
+{
+  "__type__": "cc.SpriteFrame",
+  "content": {
+    "name": "nk_Q",
+    "texture": "75121477-b8f8-4043-af4c-3960b9942bde",
+    "atlas": "",
+    "rect": [
+      4,
+      83,
+      295,
+      137
+    ],
+    "offset": [
+      0.5,
+      -0.5
+    ],
+    "originalSize": [
+      302,
+      302
+    ],
+    "capInsets": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}
