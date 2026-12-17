@@ -1,0 +1,28 @@
+{
+  "__type__": "cc.SpriteFrame",
+  "content": {
+    "name": "Artboard 1 copy 2",
+    "texture": "00f6c3cf-ba81-4a6f-9d71-d171ed7e6acb",
+    "atlas": "",
+    "rect": [
+      12,
+      42,
+      976,
+      916
+    ],
+    "offset": [
+      0,
+      0
+    ],
+    "originalSize": [
+      1000,
+      1000
+    ],
+    "capInsets": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}
