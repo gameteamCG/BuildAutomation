@@ -10,7 +10,7 @@
       "TitleImageName": "3ds.png",
       "introBgName": "UKG.png",
       "bgmMusicName": "bgm3.mp3",
-      "mainBgName": "BG.png",
+      "mainBgName": "Asset 670.png",
       "JockeyName": "Puzzle"
     },
     "questionData": [
@@ -32,7 +32,7 @@
         "interactionType": "1",
         "questionText2": "",
         "questionAudioName2": "idqvo.mp3",
-        "commonOptionImageName": "UI.png",
+        "commonOptionImageName": "",
         "isOptionText": false,
         "numberOfOptions": 3,
         "options": [
@@ -61,7 +61,7 @@
         "interactionType": "1",
         "questionText2": "",
         "questionAudioName2": "idqvo.mp3",
-        "commonOptionImageName": "UI.png",
+        "commonOptionImageName": "",
         "isOptionText": false,
         "numberOfOptions": 3,
         "options": [
@@ -90,7 +90,7 @@
         "interactionType": "1",
         "questionText2": "",
         "questionAudioName2": "idqvo.mp3",
-        "commonOptionImageName": "UI.png",
+        "commonOptionImageName": "",
         "isOptionText": false,
         "numberOfOptions": 3,
         "options": [
@@ -119,7 +119,7 @@
         "interactionType": "1",
         "questionText2": "",
         "questionAudioName2": "idqvo.mp3",
-        "commonOptionImageName": "UI.png",
+        "commonOptionImageName": "",
         "isOptionText": false,
         "numberOfOptions": 3,
         "options": [
@@ -148,7 +148,7 @@
         "interactionType": "1",
         "questionText2": "",
         "questionAudioName2": "idqvo.mp3",
-        "commonOptionImageName": "UI.png",
+        "commonOptionImageName": "",
         "isOptionText": false,
         "numberOfOptions": 3,
         "options": [
@@ -177,7 +177,7 @@
         "interactionType": "1",
         "questionText2": "",
         "questionAudioName2": "idqvo.mp3",
-        "commonOptionImageName": "UI.png",
+        "commonOptionImageName": "",
         "isOptionText": false,
         "numberOfOptions": 3,
         "options": [
@@ -206,7 +206,7 @@
         "interactionType": "1",
         "questionText2": "",
         "questionAudioName2": "idqvo.mp3",
-        "commonOptionImageName": "UI.png",
+        "commonOptionImageName": "",
         "isOptionText": false,
         "numberOfOptions": 3,
         "options": [
@@ -235,7 +235,7 @@
         "interactionType": "1",
         "questionText2": "",
         "questionAudioName2": "idqvo.mp3",
-        "commonOptionImageName": "UI.png",
+        "commonOptionImageName": "",
         "isOptionText": false,
         "numberOfOptions": 3,
         "options": [

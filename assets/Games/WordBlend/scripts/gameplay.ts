@@ -1,4 +1,4 @@
-import ProgressBar from "../../../Framework/Prefabs/ProgressBar/ProgressBar/Scripts/ProgressBar";
+import ProgressBar from "../../../Framework/Prefabs/Progressbar/ProgressBar/Scripts/ProgressBar";
 import startGame from "../../../Framework/Scripts/StartGame";
 
 const { ccclass, property } = cc._decorator;
@@ -20,6 +20,16 @@ export default class NewClass extends cc.Component {
   wordsNode: cc.Node = null;
   @property(cc.Node)
   myOptions: cc.Node = null;
+  // Drag the "Optionpanel" node here (if left empty it is found by name)
+  @property(cc.Node)
+  optionPanel: cc.Node = null;
+
+  // ---- Option panel layout settings (tweak if needed) ----
+  private panelPadX: number = 30; // space between panel sides and the options
+  private panelPadY: number = 40; // space between panel top/bottom and the options
+  private optionGap: number = 12; // vertical gap between two options
+  private panelBaseScaleX: number = 1;
+  private panelBaseScaleY: number = 1;
 
   correctAnswer: string = "1";
 
@@ -114,6 +124,14 @@ export default class NewClass extends cc.Component {
     //     this.node.getChildByName("template").getChildByName("text").getComponent(cc.Label).font = this.jaipuria_font;
     //     this.node.getChildByName("questionPanel").getChildByName("text").getComponent(cc.Label).font = this.jaipuria_font;
     // }
+
+    // Option panel must be hidden when the level starts
+    let panel = this.getOptionPanel();
+    if (panel) {
+      this.panelBaseScaleX = panel.scaleX;
+      this.panelBaseScaleY = panel.scaleY;
+      panel.active = false;
+    }
 
     this.isSecondInteraction =
       startGame.Instance.questions[
@@ -802,7 +820,7 @@ export default class NewClass extends cc.Component {
             if (this.currScene <= 3) {
               handNode.active = true;
               handNode.getComponent(cc.Animation).play();
-              handNode.getComponent(cc.Animation).on("finished", () => {});
+              handNode.getComponent(cc.Animation).on("finished", () => { });
             }
             this.scheduleOnce(() => {
               this.scheduleOnce(() => {
@@ -920,11 +938,11 @@ export default class NewClass extends cc.Component {
         "positive_3",
         "positive_4",
         "positive_5",
-        "positive_6",
-        "positive_7",
-        "positive_8",
-        "positive_9",
-        "positive_10",
+        "positive_1",
+        "positive_2",
+        "positive_3",
+        "positive_4",
+        "positive_5",
       ];
     } else if (startGame.Instance.jockeyName == "tlc") {
       anim = [
@@ -1048,9 +1066,9 @@ export default class NewClass extends cc.Component {
           "negative_2",
           "negative_3",
           "negative_4",
-          "negative_5",
-          "negative_6",
-          "negative_7",
+          "negative_1",
+          "negative_2",
+          "negative_3",
         ];
       } else if (startGame.Instance.jockeyName == "tlc") {
         anim = ["negative_1", "negative_2", "negative_3"];
@@ -1128,9 +1146,26 @@ export default class NewClass extends cc.Component {
       .to(0.3, { x: this.options.x - 200, y: 0, scaleX: 1, scaleY: 1 })
       .start();
 
-    cc.tween(this.myOptions).to(0.3, { y: 0 }).start();
+    // 1) put the option column on the panel and fit the options inside it
+    this.placeOptionsOnPanel();
+    this.fitOptionsInsidePanel();
+
+    // 2) show the option panel (pop)
+    this.showOptionPanel();
+
+    // 3) show the options one after another
     this.scheduleOnce(() => {
       this.myOptions.active = true;
+      this.myOptions.children.forEach((_child, index) => {
+        let sx = _child.scaleX;
+        let sy = _child.scaleY;
+        _child.scaleX = 0;
+        _child.scaleY = 0;
+        cc.tween(_child)
+          .delay(0.2 * index)
+          .to(0.4, { scaleX: sx, scaleY: sy }, { easing: "backOut" })
+          .start();
+      });
     }, 0.5);
 
     this.wordsNode.children.forEach((_child, index) => {
@@ -1150,7 +1185,21 @@ export default class NewClass extends cc.Component {
         }
       });
 
-      cc.tween(_node).to(1, { y: 0 }, { easing: "sineInOut" }).start();
+      // correct answer -> option panel disappears
+      this.hideOptionPanel();
+
+      // move the chosen option to the centre (by its visible centre)
+      let _bounds = this.getVisualBounds(_node);
+      cc.tween(_node)
+        .to(
+          1,
+          {
+            x: -(_bounds.minX + _bounds.maxX) / 2,
+            y: -(_bounds.minY + _bounds.maxY) / 2,
+          },
+          { easing: "sineInOut" },
+        )
+        .start();
 
       console.log("correctAnswer--" + this.currScene);
       // console.log("correctAnswer--" + this.currScene);
@@ -1439,15 +1488,9 @@ export default class NewClass extends cc.Component {
     }
     this.node.getChildByName(_template).destroy();
     if (_template == "template1") {
-      this.OptionsLayoutVertical();
-      this.reverseOptionsLayout();
-      if (
-        startGame.Instance.questions[startGame.Instance.currentLevel - 1]
-          .numberOfOptions == 2
-      ) {
-        this.myOptions.children[0].setPosition(0, 120);
-        this.myOptions.children[1].setPosition(0, -120);
-      }
+      // Layout is done in OptionsAppear() -> fitOptionsInsidePanel(),
+      // after the option images are loaded, so every option stays inside
+      // the option panel.
     } else {
       this.scheduleOnce(() => {
         this.OptionsLayout();
@@ -1530,78 +1573,196 @@ export default class NewClass extends cc.Component {
     }
   }
 
-  OptionsLayoutVertical() {
-    let optionsLayout = this.myOptions;
-    let optionNodes = optionsLayout.children;
-
-    const paddingBetweenOptions = 10;
-
-    let totalHeight = 0;
-    let maxWidth = 0;
-
-    // Calculate the total height and the maximum width of the options
-    for (let i = 0; i < optionNodes.length; i++) {
-      let option = optionNodes[i];
-      let optionWidth = option.width;
-      let optionHeight = option.height;
-
-      totalHeight += optionHeight + paddingBetweenOptions;
-      if (optionWidth > maxWidth) {
-        maxWidth = optionWidth;
-      }
+  // ---------------------------------------------------------------------
+  // OPTION PANEL
+  // ---------------------------------------------------------------------
+  private getOptionPanel(): cc.Node {
+    if (!this.optionPanel) {
+      this.optionPanel = this.node.getChildByName("Optionpanel");
     }
-
-    let availableHeight = optionsLayout.height;
-    let totalHeightWithPadding =
-      totalHeight + (optionNodes.length - 1) * paddingBetweenOptions;
-    let scaleFactor = Math.min(1, availableHeight / totalHeightWithPadding);
-
-    let accumulatedHeight = 0;
-
-    // Position each option node vertically
-    for (let i = 0; i < optionNodes.length; i++) {
-      let option = optionNodes[i];
-
-      // Calculate the scale factor for the option
-      let optionScaleFactor = scaleFactor;
-
-      // Scale the option
-      option.width *= optionScaleFactor;
-      option.height *= optionScaleFactor;
-
-      // Calculate position based on anchor and scaled size
-      let posY = accumulatedHeight + option.height * option.anchorY;
-      option.y = posY - optionsLayout.height * optionsLayout.anchorY;
-
-      accumulatedHeight += option.height + paddingBetweenOptions;
-
-      // Scale and position children nodes proportionally
-      for (let subChild of option.children) {
-        subChild.x *= optionScaleFactor;
-        subChild.y *= optionScaleFactor;
-        subChild.width *= optionScaleFactor;
-        subChild.height *= optionScaleFactor;
-      }
-    }
-
-    optionsLayout.width = maxWidth * scaleFactor;
+    return this.optionPanel;
   }
 
-  reverseOptionsLayout() {
-    let optionsLayout = this.myOptions;
-    let optionNodes = optionsLayout.children;
-
-    // Create an array to hold the new positions
-    let newPositions = [];
-
-    // Calculate new positions in reverse order
-    for (let i = optionNodes.length - 1; i >= 0; i--) {
-      newPositions.push(optionNodes[i].y);
+  private showOptionPanel() {
+    let panel = this.getOptionPanel();
+    if (!panel) {
+      return;
     }
 
-    // Update the positions of the options
-    for (let i = 0; i < optionNodes.length; i++) {
-      optionNodes[i].y = newPositions[i];
+    // The panel must be drawn BEHIND the options
+    if (
+      this.myOptions &&
+      panel.parent === this.myOptions.parent &&
+      panel.getSiblingIndex() > this.myOptions.getSiblingIndex()
+    ) {
+      panel.setSiblingIndex(this.myOptions.getSiblingIndex());
     }
+
+    panel.stopAllActions();
+    panel.active = true;
+    panel.opacity = 255;
+    panel.scaleX = 0;
+    panel.scaleY = 0;
+    cc.tween(panel)
+      .to(
+        0.4,
+        { scaleX: this.panelBaseScaleX, scaleY: this.panelBaseScaleY },
+        { easing: "backOut" },
+      )
+      .start();
+  }
+
+  private hideOptionPanel() {
+    let panel = this.getOptionPanel();
+    if (!panel || !panel.active) {
+      return;
+    }
+    panel.stopAllActions();
+    cc.tween(panel)
+      .to(0.3, { opacity: 0 })
+      .call(() => {
+        panel.active = false;
+        panel.opacity = 255;
+      })
+      .start();
+  }
+
+  // Moves the option column so that its centre is the centre of the panel
+  private placeOptionsOnPanel() {
+    let panel = this.getOptionPanel();
+    if (!panel || !this.myOptions || !this.myOptions.parent) {
+      return;
+    }
+    // centre of the panel in the panel's own space (works for any anchor)
+    let localCentre = cc.v2(
+      (0.5 - panel.anchorX) * panel.width,
+      (0.5 - panel.anchorY) * panel.height,
+    );
+    let worldCentre = panel.convertToWorldSpaceAR(localCentre);
+    let target = this.myOptions.parent.convertToNodeSpaceAR(worldCentre);
+    this.myOptions.setPosition(target);
+  }
+
+  // Visible area of an option (relative to the option's anchor point)
+  private getVisualBounds(node: cc.Node) {
+    let minX = Infinity;
+    let maxX = -Infinity;
+    let minY = Infinity;
+    let maxY = -Infinity;
+
+    let add = (
+      cx: number,
+      cy: number,
+      w: number,
+      h: number,
+      ax: number,
+      ay: number,
+    ) => {
+      minX = Math.min(minX, cx - w * ax);
+      maxX = Math.max(maxX, cx + w * (1 - ax));
+      minY = Math.min(minY, cy - h * ay);
+      maxY = Math.max(maxY, cy + h * (1 - ay));
+    };
+
+    // the option's own background image (only if it really has one)
+    let ownSprite = node.getComponent(cc.Sprite);
+    if (ownSprite && ownSprite.spriteFrame) {
+      add(0, 0, node.width, node.height, node.anchorX, node.anchorY);
+    }
+
+    // visible children (image / text)
+    node.children.forEach((child) => {
+      if (!child.active || child.opacity === 0) {
+        return;
+      }
+      let label = child.getComponent(cc.Label);
+      if (label && !label.string) {
+        return;
+      }
+      let w = child.width * Math.abs(child.scaleX);
+      let h = child.height * Math.abs(child.scaleY);
+      if (w <= 0 || h <= 0) {
+        return;
+      }
+      add(child.x, child.y, w, h, child.anchorX, child.anchorY);
+    });
+
+    // nothing found -> use the option's own size
+    if (minX === Infinity) {
+      add(0, 0, node.width, node.height, node.anchorX, node.anchorY);
+    }
+
+    return { minX: minX, maxX: maxX, minY: minY, maxY: maxY };
+  }
+
+  private scaleOptionNode(option: cc.Node, f: number) {
+    if (f === 1) {
+      return;
+    }
+    option.width *= f;
+    option.height *= f;
+    option.children.forEach((sub) => {
+      sub.x *= f;
+      sub.y *= f;
+      sub.width *= f;
+      sub.height *= f;
+      let label = sub.getComponent(cc.Label);
+      if (label) {
+        label.fontSize = Math.max(1, Math.floor(label.fontSize * f));
+        label.lineHeight = Math.max(1, Math.floor(label.lineHeight * f));
+      }
+    });
+  }
+
+  // Shrinks the options (only if needed) and stacks them top -> bottom,
+  // centred inside the option panel, never touching its sides.
+  private fitOptionsInsidePanel() {
+    let panel = this.getOptionPanel();
+    let options = this.myOptions ? this.myOptions.children : [];
+    if (!panel || options.length === 0) {
+      return;
+    }
+
+    let parentScaleX = Math.abs(this.myOptions.scaleX) || 1;
+    let parentScaleY = Math.abs(this.myOptions.scaleY) || 1;
+
+    // free area inside the panel
+    let innerW =
+      (panel.width * this.panelBaseScaleX) / parentScaleX - 2 * this.panelPadX;
+    let innerH =
+      (panel.height * this.panelBaseScaleY) / parentScaleY - 2 * this.panelPadY;
+
+    // measure
+    let maxW = 0;
+    let sumH = 0;
+    options.forEach((o) => {
+      let b = this.getVisualBounds(o);
+      maxW = Math.max(maxW, b.maxX - b.minX);
+      sumH += b.maxY - b.minY;
+    });
+    let gaps = this.optionGap * (options.length - 1);
+
+    // one scale factor for all options (never bigger than 1)
+    let f = 1;
+    if (maxW > 0) {
+      f = Math.min(f, innerW / maxW);
+    }
+    if (sumH > 0) {
+      f = Math.min(f, (innerH - gaps) / sumH);
+    }
+    f = Math.max(0.05, f);
+
+    options.forEach((o) => this.scaleOptionNode(o, f));
+
+    // stack from the top, centred on the panel
+    let total = sumH * f + gaps;
+    let cursor = total / 2;
+    options.forEach((o) => {
+      let b = this.getVisualBounds(o);
+      let h = b.maxY - b.minY;
+      o.x = -(b.minX + b.maxX) / 2;
+      o.y = cursor - h / 2 - (b.minY + b.maxY) / 2;
+      cursor -= h + this.optionGap;
+    });
   }
 }
