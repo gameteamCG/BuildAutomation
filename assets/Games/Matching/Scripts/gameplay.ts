@@ -1236,7 +1236,7 @@ export default class gameplay extends cc.Component {
       .to(0.2, { x: _node.x - 10 }, { easing: "sineInOut" })
       .to(0.2, { x: _node.x + 10 }, { easing: "sineInOut" })
       .to(0.2, { x: _node.x }, { easing: "sineInOut" })
-      .call(() => {})
+      .call(() => { })
       .start();
   }
 

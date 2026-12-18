@@ -152,37 +152,19 @@ export default class startGame extends cc.Component {
         // Remove .png extension
         return audioName.replace(/\.mp3$/g, '');
     }
-
     updateJSONdata() {
-        // this.scheduleOnce(() => {
-        //     cc.loader.load("https://s3.ap-south-1.amazonaws.com/cgv2-prod-images.creativegalileo.com/HybridLZAssets/BTN-bg-orange.png", (err, texture) => {
-        //         if (err) {
-        //             console.error("Failed to load image:", err);
-        //             return;
-        //         }
-        //         const spriteFrame = new cc.SpriteFrame(texture);
-        //         cc.find("Canvas").getChildByName("bg").getChildByName("Title").getComponent(cc.Sprite).spriteFrame = spriteFrame;
-        //     });
-        // }, 1);
         if (this.isDemoGame) {
             const urlParams = new URLSearchParams(window.location.search);
-
-            // Get the 'json' parameter value from the URL
             const encodedJson = urlParams.get('json');
-
-            // Decode the URL-encoded JSON data
             const decodedJsonString = decodeURIComponent(encodedJson);
-
-            // Parse the JSON string into a JavaScript object
             const jsonData = JSON.parse(decodedJsonString);
-            // Assign additional data to variables
+
             this.gameID = jsonData.additionalData.GameID;
             let levelCount = jsonData.additionalData.totalLevel;
             this.totalLevels = parseInt(levelCount);
             this.titleImageName = jsonData.additionalData.TitleImageName;
             this.jockeyName = jsonData.additionalData.JockeyName;
 
-            // Assign question data to the variable
             this.questions = jsonData.questionData;
 
             console.log("BGM music name = ", jsonData.additionalData.bgmMusicName);
@@ -193,8 +175,14 @@ export default class startGame extends cc.Component {
                     return;
                 }
                 const spriteFrame = new cc.SpriteFrame(texture);
-                cc.find("Canvas").getChildByName("bg").getChildByName("Title").getComponent(cc.Sprite).spriteFrame = spriteFrame;
+                const titleNode = cc.find("Canvas").getChildByName("bg").getChildByName("Title");
+                titleNode.getComponent(cc.Sprite).spriteFrame = spriteFrame;
+
+                // 👇 Yahan add kiya hai:
+                titleNode.scale = 1.3;   // Size bada karne ke liye (1.2, 1.3, 1.4 try karein)
+                titleNode.angle = -5;    // Thoda aada/tedha (rotate) karne ke liye (0 rakhein agar seedha chahiye)
             });
+
             cc.loader.load(jsonData.additionalData.bgmMusicName, (err, audioClip) => {
                 if (err) {
                     console.error("Failed to load audio clip:", err);
@@ -204,6 +192,7 @@ export default class startGame extends cc.Component {
                 let id = cc.audioEngine.playMusic(this.BGM_audio, true);
                 cc.audioEngine.setVolume(id, this.volume);
             });
+
             cc.loader.load(jsonData.additionalData.introBgName, (err, texture) => {
                 if (err) {
                     console.error("Failed to load image:", err);
@@ -213,6 +202,7 @@ export default class startGame extends cc.Component {
                 cc.find("Canvas").getChildByName("bg").getComponent(cc.Sprite).spriteFrame = spriteFrame;
                 this.introBG = spriteFrame;
             });
+
             cc.loader.load(jsonData.additionalData.mainBgName, (err, texture) => {
                 if (err) {
                     console.error("Failed to load image:", err);
@@ -221,14 +211,6 @@ export default class startGame extends cc.Component {
                 const spriteFrame = new cc.SpriteFrame(texture);
                 this.mainBg = spriteFrame;
             });
-
-            this.questions.forEach(question => {
-                // question.questionImageName = question.questionImageName
-                // question.option1ImageName = question.option1ImageName
-                // question.option2ImageName = question.option2ImageName
-            });
-            // Now you can use these variables within this script
-            // this.logData();
         }
         else {
             cc.loader.loadRes('game_data', cc.JsonAsset, (err, jsonAsset) => {
@@ -239,46 +221,46 @@ export default class startGame extends cc.Component {
 
                 const jsonData: MyJSONData = jsonAsset.json as MyJSONData;
 
-                // Assign additional data to variables
                 this.gameID = jsonData.additionalData.GameID;
                 let levelCount = jsonData.additionalData.totalLevel;
                 this.totalLevels = parseInt(levelCount);
                 this.titleImageName = jsonData.additionalData.TitleImageName;
                 this.jockeyName = jsonData.additionalData.JockeyName;
 
-                // Assign question data to the variable
                 this.questions = jsonData.questionData;
-                // this.titleImageName = this.removeExtension(this.titleImageName);
+
                 this.loadSpriteFrame(this.removeExtension(jsonData.additionalData.TitleImageName), (spriteFrame) => {
-                    cc.find("Canvas").getChildByName("bg").getChildByName("Title").getComponent(cc.Sprite).spriteFrame = spriteFrame;
+                    const titleNode = cc.find("Canvas").getChildByName("bg").getChildByName("Title");
+                    titleNode.getComponent(cc.Sprite).spriteFrame = spriteFrame;
+
+                    titleNode.scale = 0.7;   // Size bada karne ke liye (1.2, 1.3, 1.4 try karein)
+                    titleNode.angle = 0;    // Thoda aada/tedha (rotate) karne ke liye (0 rakhein agar seedha chahiye)
                 });
+
                 this.loadSpriteFrame(this.removeExtension(jsonData.additionalData.introBgName), (spriteFrame) => {
                     cc.find("Canvas").getChildByName("bg").getComponent(cc.Sprite).spriteFrame = spriteFrame;
                     this.introBG = spriteFrame;
                 });
+
                 this.loadAudioClip(this.removeAudioExtension(jsonData.additionalData.bgmMusicName), (AudioClip) => {
                     this.BGM_audio = AudioClip;
                     let id = cc.audioEngine.playMusic(this.BGM_audio, true);
                     cc.audioEngine.setVolume(id, this.volume);
                 });
+
                 this.loadSpriteFrame(this.removeExtension(jsonData.additionalData.mainBgName), (spriteFrame) => {
                     this.mainBg = spriteFrame;
                 });
+
                 this.questions.forEach(question => {
                     question.commonLeftOptionImageName = this.removeExtension(question.commonLeftOptionImageName);
                     question.commonRightOptionImageName = this.removeExtension(question.commonRightOptionImageName);
                     question.rightoptions = question.rightoptions.map(option => this.removeExtension(option));
                     question.reiterations = question.reiterations.map(audio => this.removeAudioExtension(audio));
-                    // question.option1ImageName = this.removeExtension(question.option1ImageName);
-                    // question.option2ImageName = this.removeExtension(question.option2ImageName);
                 });
-                // Now you can use these variables within this script
-                // this.logData(); // You can call a function to log the data or use it in other functions
             });
-
         }
     }
-
     start() {
         var url_string = window.location.href;
         var url = new URL(url_string);
