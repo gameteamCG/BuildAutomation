@@ -16,8 +16,9 @@ export default class Gameplay extends cc.Component {
   positive_audio: cc.AudioClip = null;
   @property(cc.AudioClip)
   negative_audio: cc.AudioClip = null;
-
+  @property(cc.AudioClip)
   private questionAudio: cc.AudioClip = null;
+
   private correctAudio: cc.AudioClip = null;
   private wrongAudio: cc.AudioClip = null;
   private reiterationAudio: cc.AudioClip[] = [];
@@ -31,7 +32,7 @@ export default class Gameplay extends cc.Component {
   currentJockey: cc.Node = null;
   maxLevel: number = 0;
 
-  onLoad() {}
+  onLoad() { }
 
   LoadQuestion() {
     let str =
@@ -68,16 +69,6 @@ export default class Gameplay extends cc.Component {
           const spriteFrame = new cc.SpriteFrame(texture);
           this.node.getChildByName("bg").getComponent(cc.Sprite).spriteFrame =
             spriteFrame;
-        }
-      );
-      cc.loader.load(
-        startGame.Instance.questions[startGame.Instance.currentLevel - 1]
-          .questionAudioName,
-        (err, audioClip) => {
-          if (err) {
-            return;
-          }
-          this.questionAudio = audioClip;
         }
       );
       cc.loader.load(
@@ -174,13 +165,6 @@ export default class Gameplay extends cc.Component {
         (spriteFrame) => {
           this.node.getChildByName("bg").getComponent(cc.Sprite).spriteFrame =
             spriteFrame;
-        }
-      );
-      this.loadAudioClip(
-        startGame.Instance.questions[startGame.Instance.currentLevel - 1]
-          .questionAudioName,
-        (AudioClip) => {
-          this.questionAudio = AudioClip;
         }
       );
       this.loadAudioClip(
@@ -619,7 +603,7 @@ export default class Gameplay extends cc.Component {
         .to(0.1, { x: posX })
         .to(0.1, { x: posX + 20 })
         .to(0.1, { x: posX })
-        .call(() => {})
+        .call(() => { })
         .start();
     }
   }
@@ -651,6 +635,8 @@ export default class Gameplay extends cc.Component {
       cc.tween(_node.children[1])
         .to(1, { opacity: 255 }, { easing: "sineInOut" })
         .call(() => {
+          cc.tween(_node)
+            .to(0.4, { x: 0 }, { easing: "sineInOut" }).start();
           if (this.correctCounter == this.correctAnswer.length) {
             this.node.getChildByName("layout3").children.forEach((elem) => {
               if (elem.name != _node.name) {
@@ -689,7 +675,7 @@ export default class Gameplay extends cc.Component {
         .to(0.1, { x: posX })
         .to(0.1, { x: posX + 20 })
         .to(0.1, { x: posX })
-        .call(() => {})
+        .call(() => { })
         .start();
     }
   }
@@ -903,15 +889,7 @@ export default class Gameplay extends cc.Component {
   }
 
   private playQuestionVO(delay: number) {
-    this.scheduleOnce(() => {
-      if (
-        this.questionAudio &&
-        startGame.Instance.questions[startGame.Instance.currentLevel - 1]
-          .shouldPlayQuestionAudio
-      ) {
-        cc.audioEngine.playEffect(this.questionAudio, false);
-      }
-    }, delay);
+    cc.audioEngine.playEffect(this.questionAudio, false);
   }
 
   loadSpriteFrame(

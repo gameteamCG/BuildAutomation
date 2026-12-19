@@ -17,11 +17,21 @@
       "shouldPlayQuestionAudio": true,
       "isOptionText": false,
       "numberOfOptions": 3,
-      "options": ["phone.png", "three.png", "thumb.png"],
-      "optionsBg": ["phoneB.png", "threeB.png", "thumbB.png"],
+      "options": [
+        "phone.png",
+        "three.png",
+        "thumb.png"
+      ],
+      "optionsBg": [
+        "phoneB.png",
+        "threeB.png",
+        "thumbB.png"
+      ],
       "correctAudioName": "empty.mp3",
       "wrongAudioName": "empty.mp3",
-      "reiterationAudioName": ["phone.mp3"],
+      "reiterationAudioName": [
+        "phone.mp3"
+      ],
       "correctAnswerNum": "1"
     },
     {
@@ -33,11 +43,21 @@
       "shouldPlayQuestionAudio": true,
       "isOptionText": false,
       "numberOfOptions": 3,
-      "options": ["whale.png", "trophy.png", "Asset_9.png"],
-      "optionsBg": ["whaleB.png", "trophyB.png", "Asset_3.png"],
+      "options": [
+        "whale.png",
+        "trophy.png",
+        "Asset_9.png"
+      ],
+      "optionsBg": [
+        "whaleB.png",
+        "trophyB.png",
+        "Asset_3.png"
+      ],
       "correctAudioName": "empty.mp3",
       "wrongAudioName": "empty.mp3",
-      "reiterationAudioName": ["trophy.mp3"],
+      "reiterationAudioName": [
+        "trophy.mp3"
+      ],
       "correctAnswerNum": "2"
     },
     {
@@ -49,11 +69,21 @@
       "shouldPlayQuestionAudio": true,
       "isOptionText": false,
       "numberOfOptions": 3,
-      "options": ["Asset_7.png", "Asset_10.png", "whale.png"],
-      "optionsBg": ["Asset_14.png", "Asset_4.png", "whaleB.png"],
+      "options": [
+        "Asset_7.png",
+        "Asset_10.png",
+        "whale.png"
+      ],
+      "optionsBg": [
+        "Asset_14.png",
+        "Asset_4.png",
+        "whaleB.png"
+      ],
       "correctAudioName": "empty.mp3",
       "wrongAudioName": "empty.mp3",
-      "reiterationAudioName": ["whale.mp3"],
+      "reiterationAudioName": [
+        "whale.mp3"
+      ],
       "correctAnswerNum": "3"
     },
     {
@@ -65,11 +95,21 @@
       "shouldPlayQuestionAudio": true,
       "isOptionText": false,
       "numberOfOptions": 3,
-      "options": ["wheel.png", "thumb.png", "Asset_24.png"],
-      "optionsBg": ["wheelB.png", "thumbB.png", "Asset_17.png"],
+      "options": [
+        "wheel.png",
+        "thumb.png",
+        "Asset_24.png"
+      ],
+      "optionsBg": [
+        "wheelB.png",
+        "thumbB.png",
+        "Asset_17.png"
+      ],
       "correctAudioName": "empty.mp3",
       "wrongAudioName": "empty.mp3",
-      "reiterationAudioName": ["wheel.mp3"],
+      "reiterationAudioName": [
+        "wheel.mp3"
+      ],
       "correctAnswerNum": "1"
     },
     {
@@ -81,11 +121,21 @@
       "shouldPlayQuestionAudio": true,
       "isOptionText": false,
       "numberOfOptions": 3,
-      "options": ["trophy.png", "thumb.png", "Asset_38.png"],
-      "optionsBg": ["trophyB.png", "thumbB.png", "Asset_29.png"],
+      "options": [
+        "trophy.png",
+        "thumb.png",
+        "Asset_38.png"
+      ],
+      "optionsBg": [
+        "trophyB.png",
+        "thumbB.png",
+        "Asset_29.png"
+      ],
       "correctAudioName": "empty.mp3",
       "wrongAudioName": "empty.mp3",
-      "reiterationAudioName": ["thumb.mp3"],
+      "reiterationAudioName": [
+        "thumb.mp3"
+      ],
       "correctAnswerNum": "2"
     },
     {
@@ -97,11 +147,21 @@
       "shouldPlayQuestionAudio": true,
       "isOptionText": false,
       "numberOfOptions": 3,
-      "options": ["Asset_21.png", "Asset_26.png", "three.png"],
-      "optionsBg": ["Asset_14.png", "Asset_19.png", "threeB.png"],
+      "options": [
+        "Asset_21.png",
+        "Asset_26.png",
+        "three.png"
+      ],
+      "optionsBg": [
+        "Asset_14.png",
+        "Asset_19.png",
+        "threeB.png"
+      ],
       "correctAudioName": "empty.mp3",
       "wrongAudioName": "empty.mp3",
-      "reiterationAudioName": ["three.mp3"],
+      "reiterationAudioName": [
+        "three.mp3"
+      ],
       "correctAnswerNum": "3"
     },
     {
@@ -113,11 +173,21 @@
       "shouldPlayQuestionAudio": true,
       "isOptionText": false,
       "numberOfOptions": 3,
-      "options": ["Asset_20.png", "Asset_9.png", "Asset_11.png"],
-      "optionsBg": ["Asset_13.png", "Asset_3.png", "Asset_5.png"],
+      "options": [
+        "Asset_20.png",
+        "Asset_9.png",
+        "Asset_11.png"
+      ],
+      "optionsBg": [
+        "Asset_13.png",
+        "Asset_3.png",
+        "Asset_5.png"
+      ],
       "correctAudioName": "empty.mp3",
       "wrongAudioName": "empty.mp3",
-      "reiterationAudioName": ["26259647_9_bush.mp3"],
+      "reiterationAudioName": [
+        "26259647_9_bush.mp3"
+      ],
       "correctAnswerNum": "1"
     },
     {
@@ -129,11 +199,21 @@
       "shouldPlayQuestionAudio": true,
       "isOptionText": false,
       "numberOfOptions": 3,
-      "options": ["trophy.png", "wheel.png", "Asset_25.png"],
-      "optionsBg": ["trophyB.png", "wheelB.png", "Asset_18.png"],
+      "options": [
+        "trophy.png",
+        "wheel.png",
+        "Asset_25.png"
+      ],
+      "optionsBg": [
+        "trophyB.png",
+        "wheelB.png",
+        "Asset_18.png"
+      ],
       "correctAudioName": "empty.mp3",
       "wrongAudioName": "empty.mp3",
-      "reiterationAudioName": ["26259647_11_wash.mp3"],
+      "reiterationAudioName": [
+        "26259647_11_wash.mp3"
+      ],
       "correctAnswerNum": "3"
     },
     {
@@ -145,11 +225,21 @@
       "shouldPlayQuestionAudio": true,
       "isOptionText": false,
       "numberOfOptions": 3,
-      "options": ["Asset_40.png", "Asset_9.png", "Asset_42.png"],
-      "optionsBg": ["Asset_31.png", "Asset_3.png", "Asset_33.png"],
+      "options": [
+        "Asset_40.png",
+        "Asset_9.png",
+        "Asset_42.png"
+      ],
+      "optionsBg": [
+        "Asset_31.png",
+        "Asset_3.png",
+        "Asset_33.png"
+      ],
       "correctAudioName": "empty.mp3",
       "wrongAudioName": "empty.mp3",
-      "reiterationAudioName": ["26259647_3_peach.mp3"],
+      "reiterationAudioName": [
+        "26259647_3_peach.mp3"
+      ],
       "correctAnswerNum": "2"
     }
   ]

@@ -1,6 +1,6 @@
 {
   "ver": "2.3.7",
-  "uuid": "92081459-1ece-4bea-ac3c-380afebb0742",
+  "uuid": "09afeb77-a79c-4858-b995-5f25d2306550",
   "importer": "texture",
   "type": "sprite",
   "wrapMode": "clamp",
@@ -14,9 +14,9 @@
   "subMetas": {
     "three": {
       "ver": "1.0.6",
-      "uuid": "45f76fd2-33c1-4366-9db1-cca463e6a978",
+      "uuid": "509eae3a-6db2-4579-8b3b-0d9538181e00",
       "importer": "sprite-frame",
-      "rawTextureUuid": "92081459-1ece-4bea-ac3c-380afebb0742",
+      "rawTextureUuid": "09afeb77-a79c-4858-b995-5f25d2306550",
       "trimType": "auto",
       "trimThreshold": 1,
       "rotated": false,

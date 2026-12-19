@@ -1329,8 +1329,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 500,
-      "height": 500
+      "width": 400,
+      "height": 400
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -1348,8 +1348,8 @@
         0,
         0,
         1,
-        0.9,
-        0.9,
+        1,
+        1,
         1
       ]
     },
@@ -1391,8 +1391,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 330,
-      "height": 330
+      "width": 400,
+      "height": 400
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -1435,7 +1435,7 @@
     "node": {
       "__id__": 28
     },
-    "_enabled": false,
+    "_enabled": true,
     "_materials": [
       {
         "__uuid__": "eca5d2f2-8ef6-41c2-bbe6-f9c79d09c432"
@@ -1444,7 +1444,7 @@
     "_srcBlendFactor": 770,
     "_dstBlendFactor": 771,
     "_spriteFrame": {
-      "__uuid__": "ca6f7df2-66eb-4578-8c70-2a399d0b0c81"
+      "__uuid__": "28b0e0c7-bc91-42c8-977c-199863ad9add"
     },
     "_type": 0,
     "_sizeMode": 0,
@@ -1456,7 +1456,7 @@
     },
     "_fillStart": 0,
     "_fillRange": 0,
-    "_isTrimmedMode": true,
+    "_isTrimmedMode": false,
     "_atlas": null,
     "_id": "f8+3oqyX5L154sETN7MDcj"
   },
@@ -2850,7 +2850,7 @@
       "__type__": "TypedArray",
       "ctor": "Float64Array",
       "array": [
-        -15,
+        0,
         357,
         0,
         0,
@@ -3238,6 +3238,9 @@
     },
     "negative_audio": {
       "__uuid__": "f85ba194-a1c6-4989-8407-5a0b353d8529"
+    },
+    "questionAudio": {
+      "__uuid__": "6d733281-8be5-4bc3-a425-0ae79006adc1"
     },
     "_id": "1eLb3fv5xBood9rsHUrTmd"
   },

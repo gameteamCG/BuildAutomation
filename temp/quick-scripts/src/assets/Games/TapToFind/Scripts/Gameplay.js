@@ -86,13 +86,6 @@ var Gameplay = /** @class */ (function (_super) {
                     spriteFrame;
             });
             cc.loader.load(StartGame_1.default.Instance.questions[StartGame_1.default.Instance.currentLevel - 1]
-                .questionAudioName, function (err, audioClip) {
-                if (err) {
-                    return;
-                }
-                _this.questionAudio = audioClip;
-            });
-            cc.loader.load(StartGame_1.default.Instance.questions[StartGame_1.default.Instance.currentLevel - 1]
                 .correctAudioName, function (err, audioClip) {
                 if (err) {
                     return;
@@ -166,10 +159,6 @@ var Gameplay = /** @class */ (function (_super) {
                 .questionBgName, function (spriteFrame) {
                 _this.node.getChildByName("bg").getComponent(cc.Sprite).spriteFrame =
                     spriteFrame;
-            });
-            this.loadAudioClip(StartGame_1.default.Instance.questions[StartGame_1.default.Instance.currentLevel - 1]
-                .questionAudioName, function (AudioClip) {
-                _this.questionAudio = AudioClip;
             });
             this.loadAudioClip(StartGame_1.default.Instance.questions[StartGame_1.default.Instance.currentLevel - 1]
                 .correctAudioName, function (AudioClip) {
@@ -574,6 +563,8 @@ var Gameplay = /** @class */ (function (_super) {
             cc.tween(_node.children[1])
                 .to(1, { opacity: 255 }, { easing: "sineInOut" })
                 .call(function () {
+                cc.tween(_node)
+                    .to(0.4, { x: 0 }, { easing: "sineInOut" }).start();
                 if (_this.correctCounter == _this.correctAnswer.length) {
                     _this.node.getChildByName("layout3").children.forEach(function (elem) {
                         if (elem.name != _node.name) {
@@ -799,14 +790,7 @@ var Gameplay = /** @class */ (function (_super) {
         return _number;
     };
     Gameplay.prototype.playQuestionVO = function (delay) {
-        var _this = this;
-        this.scheduleOnce(function () {
-            if (_this.questionAudio &&
-                StartGame_1.default.Instance.questions[StartGame_1.default.Instance.currentLevel - 1]
-                    .shouldPlayQuestionAudio) {
-                cc.audioEngine.playEffect(_this.questionAudio, false);
-            }
-        }, delay);
+        cc.audioEngine.playEffect(this.questionAudio, false);
     };
     Gameplay.prototype.loadSpriteFrame = function (imageName, callback) {
         cc.loader.loadRes("images/" + imageName, cc.SpriteFrame, function (err, spriteFrame) {
@@ -850,6 +834,9 @@ var Gameplay = /** @class */ (function (_super) {
     __decorate([
         property(cc.AudioClip)
     ], Gameplay.prototype, "negative_audio", void 0);
+    __decorate([
+        property(cc.AudioClip)
+    ], Gameplay.prototype, "questionAudio", void 0);
     Gameplay = __decorate([
         ccclass
     ], Gameplay);
