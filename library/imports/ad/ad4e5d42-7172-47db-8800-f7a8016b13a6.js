@@ -31,32 +31,12 @@ var gameplay = /** @class */ (function (_super) {
     __extends(gameplay, _super);
     function gameplay() {
         var _this = _super !== null && _super.apply(this, arguments) || this;
-        _this.podar_font = null;
-        _this.jaipuria_font = null;
-        _this.tlc_font = null;
-        _this.supercub_font = null;
         _this.popSound = [];
-        _this.popSound2 = [];
         _this.questionSound = [];
         _this.positiveSound = [];
         _this.negativeSound = [];
         _this.positiveAudio = [];
         _this.negativeAudio = [];
-        _this.stallionPositive = [];
-        _this.stallionNegative = [];
-        _this.bagPositive = [];
-        _this.bagNegative = [];
-        _this.cryonPositive = [];
-        _this.cryonNegative = [];
-        _this.tlcPositive = [];
-        _this.tlcNegative = [];
-        _this.supercubPositive = [];
-        _this.supercubNegative = [];
-        _this.tlc_birdFlying = null;
-        _this.supercub_Pos1 = null;
-        _this.supercub_Pos2 = null;
-        _this.supercub_Neg1 = null;
-        _this.supercub_Neg2 = null;
         _this.defaultMat = null;
         _this.greyMat = null;
         _this.isFirstClick = false;
@@ -82,47 +62,6 @@ var gameplay = /** @class */ (function (_super) {
     }
     // LIFE-CYCLE CALLBACKS:
     gameplay.prototype.onLoad = function () {
-        if (StartGame_1.default.Instance.jockeyName == "Podar") {
-            this.node
-                .getChildByName("template")
-                .getChildByName("text")
-                .getComponent(cc.Label).font = this.podar_font;
-            this.node
-                .getChildByName("questionPanel")
-                .getChildByName("text")
-                .getComponent(cc.Label).font = this.podar_font;
-        }
-        else if (StartGame_1.default.Instance.jockeyName == "tlc") {
-            this.node
-                .getChildByName("template")
-                .getChildByName("text")
-                .getComponent(cc.Label).font = this.tlc_font;
-            this.node
-                .getChildByName("questionPanel")
-                .getChildByName("text")
-                .getComponent(cc.Label).font = this.tlc_font;
-        }
-        else if (StartGame_1.default.Instance.jockeyName == "supercub") {
-            this.node
-                .getChildByName("template")
-                .getChildByName("text")
-                .getComponent(cc.Label).font = this.supercub_font;
-            this.node
-                .getChildByName("questionPanel")
-                .getChildByName("text")
-                .getComponent(cc.Label).font = this.supercub_font;
-        }
-        else if (StartGame_1.default.Instance.jockeyName == "bag" ||
-            StartGame_1.default.Instance.jockeyName == "cryon") {
-            this.node
-                .getChildByName("template")
-                .getChildByName("text")
-                .getComponent(cc.Label).font = this.jaipuria_font;
-            this.node
-                .getChildByName("questionPanel")
-                .getChildByName("text")
-                .getComponent(cc.Label).font = this.jaipuria_font;
-        }
         // let dropNode: cc.Node = this.node.getChildByName("Option");
         this.GenerateOptions();
         this.maxLevel = StartGame_1.default.Instance.totalLevels;
@@ -348,28 +287,6 @@ var gameplay = /** @class */ (function (_super) {
     gameplay.prototype.start = function () {
         ProgressBar_1.default.Instance.ProgressFill(globalVariables_1.default.Instance.currentLevel - 1);
         StartGame_1.default.Instance.node.getChildByName("progress").opacity = 255;
-        // this.answerArray = [startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].correctAnswerNum];
-        // this.OptionsLayout();
-        if (StartGame_1.default.Instance.jockeyName == "bag") {
-            this.positiveAudio = this.bagPositive;
-            this.negativeAudio = this.bagNegative;
-        }
-        else if (StartGame_1.default.Instance.jockeyName == "cryon") {
-            this.positiveAudio = this.cryonPositive;
-            this.negativeAudio = this.cryonNegative;
-        }
-        else if (StartGame_1.default.Instance.jockeyName == "stallion") {
-            this.positiveAudio = this.stallionPositive;
-            this.negativeAudio = this.stallionNegative;
-        }
-        else if (StartGame_1.default.Instance.jockeyName == "tlc") {
-            this.positiveAudio = this.tlcPositive;
-            this.negativeAudio = this.tlcNegative;
-        }
-        else if (StartGame_1.default.Instance.jockeyName == "supercub") {
-            this.positiveAudio = this.supercubPositive;
-            this.negativeAudio = this.supercubNegative;
-        }
     };
     gameplay.prototype.SubscribeEvents = function () {
         var _this = this;
@@ -554,9 +471,6 @@ var gameplay = /** @class */ (function (_super) {
             if (StartGame_1.default.Instance.jockeyName == "supercub") {
                 intoAnim = "intro_1";
                 this.currentJcokey.setPosition(870, -370);
-            }
-            if (StartGame_1.default.Instance.jockeyName == "tlc") {
-                cc.audioEngine.playEffect(this.tlc_birdFlying, false);
             }
             this.currentJcokey
                 .getComponent(sp.Skeleton)
@@ -817,7 +731,6 @@ var gameplay = /** @class */ (function (_super) {
                     _this.currentJcokey
                         .getComponent(sp.Skeleton)
                         .setAnimation(0, "intro_out", false);
-                    cc.audioEngine.playEffect(_this.tlc_birdFlying, false);
                     _this.scheduleOnce(function () {
                         _this.currentJcokey.active = false;
                         _this.callNextLevel();
@@ -843,12 +756,6 @@ var gameplay = /** @class */ (function (_super) {
                         .setAnimation(0, anim[currentClipNum] + "_loop", true);
                     cc.audioEngine.playEffect(_this.positiveAudio[currentClipNum], false);
                     _this.scheduleOnce(function () {
-                        if (anim[currentClipNum] == "positive_1") {
-                            cc.audioEngine.playEffect(_this.supercub_Pos1, false);
-                        }
-                        else if (anim[currentClipNum] == "positive_2") {
-                            cc.audioEngine.playEffect(_this.supercub_Pos2, false);
-                        }
                         _this.currentJcokey
                             .getComponent(sp.Skeleton)
                             .setAnimation(0, anim[currentClipNum] + "_end", false);
@@ -1012,12 +919,6 @@ var gameplay = /** @class */ (function (_super) {
                             .setAnimation(0, anim[currentClipNum] + "_loop", true);
                         cc.audioEngine.playEffect(_this.negativeAudio[currentClipNum], false);
                         _this.scheduleOnce(function () {
-                            if (anim[currentClipNum] == "negative_1") {
-                                cc.audioEngine.playEffect(_this.supercub_Neg1, false);
-                            }
-                            else if (anim[currentClipNum] == "negative_2") {
-                                cc.audioEngine.playEffect(_this.supercub_Neg2, false);
-                            }
                             _this.currentJcokey
                                 .getComponent(sp.Skeleton)
                                 .setAnimation(0, anim[currentClipNum] + "_end", false);
@@ -1152,23 +1053,8 @@ var gameplay = /** @class */ (function (_super) {
         }
     };
     __decorate([
-        property(cc.Font)
-    ], gameplay.prototype, "podar_font", void 0);
-    __decorate([
-        property(cc.Font)
-    ], gameplay.prototype, "jaipuria_font", void 0);
-    __decorate([
-        property(cc.Font)
-    ], gameplay.prototype, "tlc_font", void 0);
-    __decorate([
-        property(cc.Font)
-    ], gameplay.prototype, "supercub_font", void 0);
-    __decorate([
         property(cc.AudioClip)
     ], gameplay.prototype, "popSound", void 0);
-    __decorate([
-        property(cc.AudioClip)
-    ], gameplay.prototype, "popSound2", void 0);
     __decorate([
         property(cc.AudioClip)
     ], gameplay.prototype, "questionSound", void 0);
@@ -1184,51 +1070,6 @@ var gameplay = /** @class */ (function (_super) {
     __decorate([
         property(cc.AudioClip)
     ], gameplay.prototype, "negativeAudio", void 0);
-    __decorate([
-        property(cc.AudioClip)
-    ], gameplay.prototype, "stallionPositive", void 0);
-    __decorate([
-        property(cc.AudioClip)
-    ], gameplay.prototype, "stallionNegative", void 0);
-    __decorate([
-        property(cc.AudioClip)
-    ], gameplay.prototype, "bagPositive", void 0);
-    __decorate([
-        property(cc.AudioClip)
-    ], gameplay.prototype, "bagNegative", void 0);
-    __decorate([
-        property(cc.AudioClip)
-    ], gameplay.prototype, "cryonPositive", void 0);
-    __decorate([
-        property(cc.AudioClip)
-    ], gameplay.prototype, "cryonNegative", void 0);
-    __decorate([
-        property(cc.AudioClip)
-    ], gameplay.prototype, "tlcPositive", void 0);
-    __decorate([
-        property(cc.AudioClip)
-    ], gameplay.prototype, "tlcNegative", void 0);
-    __decorate([
-        property(cc.AudioClip)
-    ], gameplay.prototype, "supercubPositive", void 0);
-    __decorate([
-        property(cc.AudioClip)
-    ], gameplay.prototype, "supercubNegative", void 0);
-    __decorate([
-        property(cc.AudioClip)
-    ], gameplay.prototype, "tlc_birdFlying", void 0);
-    __decorate([
-        property(cc.AudioClip)
-    ], gameplay.prototype, "supercub_Pos1", void 0);
-    __decorate([
-        property(cc.AudioClip)
-    ], gameplay.prototype, "supercub_Pos2", void 0);
-    __decorate([
-        property(cc.AudioClip)
-    ], gameplay.prototype, "supercub_Neg1", void 0);
-    __decorate([
-        property(cc.AudioClip)
-    ], gameplay.prototype, "supercub_Neg2", void 0);
     __decorate([
         property(cc.Material)
     ], gameplay.prototype, "defaultMat", void 0);

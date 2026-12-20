@@ -7,20 +7,8 @@ const { ccclass, property } = cc._decorator;
 
 @ccclass
 export default class gameplay extends cc.Component {
-  @property(cc.Font)
-  private podar_font: cc.Font = null;
-  @property(cc.Font)
-  private jaipuria_font: cc.Font = null;
-  @property(cc.Font)
-  private tlc_font: cc.Font = null;
-  @property(cc.Font)
-  private supercub_font: cc.Font = null;
-
   @property(cc.AudioClip)
   private popSound: cc.AudioClip[] = [];
-
-  @property(cc.AudioClip)
-  private popSound2: cc.AudioClip[] = [];
 
   @property(cc.AudioClip)
   private questionSound: cc.AudioClip[] = [];
@@ -36,46 +24,6 @@ export default class gameplay extends cc.Component {
 
   @property(cc.AudioClip)
   private negativeAudio: cc.AudioClip[] = [];
-
-  @property(cc.AudioClip)
-  private stallionPositive: cc.AudioClip[] = [];
-
-  @property(cc.AudioClip)
-  private stallionNegative: cc.AudioClip[] = [];
-
-  @property(cc.AudioClip)
-  private bagPositive: cc.AudioClip[] = [];
-
-  @property(cc.AudioClip)
-  private bagNegative: cc.AudioClip[] = [];
-
-  @property(cc.AudioClip)
-  private cryonPositive: cc.AudioClip[] = [];
-
-  @property(cc.AudioClip)
-  private cryonNegative: cc.AudioClip[] = [];
-
-  @property(cc.AudioClip)
-  private tlcPositive: cc.AudioClip[] = [];
-  @property(cc.AudioClip)
-  private tlcNegative: cc.AudioClip[] = [];
-
-  @property(cc.AudioClip)
-  private supercubPositive: cc.AudioClip[] = [];
-  @property(cc.AudioClip)
-  private supercubNegative: cc.AudioClip[] = [];
-
-  @property(cc.AudioClip)
-  private tlc_birdFlying: cc.AudioClip = null;
-
-  @property(cc.AudioClip)
-  private supercub_Pos1: cc.AudioClip = null;
-  @property(cc.AudioClip)
-  private supercub_Pos2: cc.AudioClip = null;
-  @property(cc.AudioClip)
-  private supercub_Neg1: cc.AudioClip = null;
-  @property(cc.AudioClip)
-  private supercub_Neg2: cc.AudioClip = null;
 
   @property(cc.Material)
   defaultMat: cc.Material = null;
@@ -114,46 +62,6 @@ export default class gameplay extends cc.Component {
   // LIFE-CYCLE CALLBACKS:
 
   onLoad() {
-    if (startGame.Instance.jockeyName == "Podar") {
-      this.node
-        .getChildByName("template")
-        .getChildByName("text")
-        .getComponent(cc.Label).font = this.podar_font;
-      this.node
-        .getChildByName("questionPanel")
-        .getChildByName("text")
-        .getComponent(cc.Label).font = this.podar_font;
-    } else if (startGame.Instance.jockeyName == "tlc") {
-      this.node
-        .getChildByName("template")
-        .getChildByName("text")
-        .getComponent(cc.Label).font = this.tlc_font;
-      this.node
-        .getChildByName("questionPanel")
-        .getChildByName("text")
-        .getComponent(cc.Label).font = this.tlc_font;
-    } else if (startGame.Instance.jockeyName == "supercub") {
-      this.node
-        .getChildByName("template")
-        .getChildByName("text")
-        .getComponent(cc.Label).font = this.supercub_font;
-      this.node
-        .getChildByName("questionPanel")
-        .getChildByName("text")
-        .getComponent(cc.Label).font = this.supercub_font;
-    } else if (
-      startGame.Instance.jockeyName == "bag" ||
-      startGame.Instance.jockeyName == "cryon"
-    ) {
-      this.node
-        .getChildByName("template")
-        .getChildByName("text")
-        .getComponent(cc.Label).font = this.jaipuria_font;
-      this.node
-        .getChildByName("questionPanel")
-        .getChildByName("text")
-        .getComponent(cc.Label).font = this.jaipuria_font;
-    }
     // let dropNode: cc.Node = this.node.getChildByName("Option");
     this.GenerateOptions();
     this.maxLevel = startGame.Instance.totalLevels;
@@ -497,25 +405,6 @@ export default class gameplay extends cc.Component {
       globalVariables.Instance.currentLevel - 1
     );
     startGame.Instance.node.getChildByName("progress").opacity = 255;
-    // this.answerArray = [startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].correctAnswerNum];
-    // this.OptionsLayout();
-
-    if (startGame.Instance.jockeyName == "bag") {
-      this.positiveAudio = this.bagPositive;
-      this.negativeAudio = this.bagNegative;
-    } else if (startGame.Instance.jockeyName == "cryon") {
-      this.positiveAudio = this.cryonPositive;
-      this.negativeAudio = this.cryonNegative;
-    } else if (startGame.Instance.jockeyName == "stallion") {
-      this.positiveAudio = this.stallionPositive;
-      this.negativeAudio = this.stallionNegative;
-    } else if (startGame.Instance.jockeyName == "tlc") {
-      this.positiveAudio = this.tlcPositive;
-      this.negativeAudio = this.tlcNegative;
-    } else if (startGame.Instance.jockeyName == "supercub") {
-      this.positiveAudio = this.supercubPositive;
-      this.negativeAudio = this.supercubNegative;
-    }
   }
 
   SubscribeEvents() {
@@ -719,9 +608,6 @@ export default class gameplay extends cc.Component {
       if (startGame.Instance.jockeyName == "supercub") {
         intoAnim = "intro_1";
         this.currentJcokey.setPosition(870, -370);
-      }
-      if (startGame.Instance.jockeyName == "tlc") {
-        cc.audioEngine.playEffect(this.tlc_birdFlying, false);
       }
       this.currentJcokey
         .getComponent(sp.Skeleton)
@@ -1007,7 +893,6 @@ export default class gameplay extends cc.Component {
           this.currentJcokey
             .getComponent(sp.Skeleton)
             .setAnimation(0, "intro_out", false);
-          cc.audioEngine.playEffect(this.tlc_birdFlying, false);
           this.scheduleOnce(() => {
             this.currentJcokey.active = false;
             this.callNextLevel();
@@ -1033,11 +918,6 @@ export default class gameplay extends cc.Component {
             .setAnimation(0, anim[currentClipNum] + "_loop", true);
           cc.audioEngine.playEffect(this.positiveAudio[currentClipNum], false);
           this.scheduleOnce(() => {
-            if (anim[currentClipNum] == "positive_1") {
-              cc.audioEngine.playEffect(this.supercub_Pos1, false);
-            } else if (anim[currentClipNum] == "positive_2") {
-              cc.audioEngine.playEffect(this.supercub_Pos2, false);
-            }
             this.currentJcokey
               .getComponent(sp.Skeleton)
               .setAnimation(0, anim[currentClipNum] + "_end", false);
@@ -1199,11 +1079,6 @@ export default class gameplay extends cc.Component {
               false
             );
             this.scheduleOnce(() => {
-              if (anim[currentClipNum] == "negative_1") {
-                cc.audioEngine.playEffect(this.supercub_Neg1, false);
-              } else if (anim[currentClipNum] == "negative_2") {
-                cc.audioEngine.playEffect(this.supercub_Neg2, false);
-              }
               this.currentJcokey
                 .getComponent(sp.Skeleton)
                 .setAnimation(0, anim[currentClipNum] + "_end", false);
