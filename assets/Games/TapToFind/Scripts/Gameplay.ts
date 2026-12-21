@@ -1,4 +1,5 @@
-import ProgressBar from "../../../Framework/Prefabs/ProgressBar/Scripts/ProgressBar";
+
+import ProgressBar from "../../../Framework/Prefabs/Progressbar/Scripts/ProgressBar";
 import startGame from "../../../Framework/Scripts/StartGame";
 import TVInputManager from "./TVInputManager";
 
@@ -168,7 +169,7 @@ export default class Gameplay extends cc.Component {
                 }
                 this.scheduleOnce(() => {
                     this.setupTVFocus(this.optionsLayout);
-                }, delay + 0.1);
+                }, delay + 0.5);
                 this.options.children.forEach(element => {
                     element.on(cc.Node.EventType.TOUCH_START, this.onTouchStart_layout1, this);
                     element.on("tv-select", this.onTouchStart_layout1, this);
@@ -272,16 +273,15 @@ export default class Gameplay extends cc.Component {
             this.arrangeGridChildren(this.options, 70, _optionCount);
         }
         if (this.optionsLayout == "layout1") {
-            let _laypout1posX: number[] = [-700, -200, 300, 800];
-            let _laypout1posY: number[] = [-150, 100, -150, 250];
+
+            let _laypout1posX: number[] = [-300, 300, -700, 800];
+            let _laypout1posY: number[] = [-100, -100, -150, 250];
+
             for (let i = 0; i < _optionParent.children.length; i++) {
-                _optionParent.children[i].setPosition(_laypout1posX[i], _laypout1posY[i]);
-            }
-            if (startGame.Instance.currentLevel == 5) {
-                let _laypout1posY: number[] = [-150, 100, -100, 150];
-                for (let i = 0; i < _optionParent.children.length; i++) {
-                    _optionParent.children[i].setPosition(_laypout1posX[i], _laypout1posY[i]);
-                }
+                _optionParent.children[i].setPosition(
+                    _laypout1posX[i],
+                    _laypout1posY[i]
+                );
             }
         }
         if (this.optionsLayout == "layout2") {
