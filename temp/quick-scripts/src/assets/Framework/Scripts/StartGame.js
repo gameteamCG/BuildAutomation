@@ -365,8 +365,7 @@ var startGame = /** @class */ (function (_super) {
     startGame.prototype.OnPlayBtn = function (_event) {
         _event.target.getComponent(cc.Button).interactable = false;
         cc.audioEngine.playEffect(this.playBtn_audio, false);
-        this.old.active = false;
-        this.new.active = true;
+        cc.director.loadScene(this.NextSceneName);
     };
     startGame.prototype.OnBack = function () {
         console.log("gameExit--true");
