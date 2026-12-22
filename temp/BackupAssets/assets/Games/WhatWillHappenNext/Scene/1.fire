@@ -1675,8 +1675,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 562,
-      "height": 353
+      "width": 399,
+      "height": 250
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -1688,7 +1688,7 @@
       "ctor": "Float64Array",
       "array": [
         0,
-        388.449,
+        357,
         0,
         0,
         0,
@@ -1730,9 +1730,9 @@
     "_opacity": 255,
     "_color": {
       "__type__": "cc.Color",
-      "r": 124,
-      "g": 60,
-      "b": 0,
+      "r": 66,
+      "g": 34,
+      "b": 16,
       "a": 255
     },
     "_contentSize": {
@@ -1750,7 +1750,7 @@
       "ctor": "Float64Array",
       "array": [
         0,
-        -90,
+        -53,
         0,
         0,
         0,
@@ -1789,13 +1789,13 @@
     ],
     "_srcBlendFactor": 770,
     "_dstBlendFactor": 771,
-    "_string": "",
-    "_N$string": "",
-    "_fontSize": 80,
+    "_string": "Shape: Oval",
+    "_N$string": "Shape: Oval",
+    "_fontSize": 70,
     "_lineHeight": 130,
-    "_enableWrapText": true,
+    "_enableWrapText": false,
     "_N$file": {
-      "__uuid__": "cff63584-90db-4244-9aa3-ba7bb8db0a73"
+      "__uuid__": "6ab3b22a-9b9b-43ca-be6a-b4027e0ca850"
     },
     "_isSystemFontUsed": false,
     "_spacingX": 0,
@@ -1849,8 +1849,8 @@
       "__type__": "TypedArray",
       "ctor": "Float64Array",
       "array": [
-        247.76,
-        -146.64,
+        185.953,
+        -97.734,
         0,
         0,
         0,
@@ -1890,7 +1890,7 @@
     "_srcBlendFactor": 770,
     "_dstBlendFactor": 771,
     "_spriteFrame": {
-      "__uuid__": "084840f0-dea1-4c20-9009-fc623ae3be8c"
+      "__uuid__": "a54684b0-27f3-478d-8f6d-d6dcbb3f1e5d"
     },
     "_type": 0,
     "_sizeMode": 0,
@@ -1925,8 +1925,8 @@
     ],
     "_N$interactable": true,
     "_N$enableAutoGrayEffect": false,
-    "_N$transition": 3,
-    "transition": 3,
+    "_N$transition": 1,
+    "transition": 1,
     "_N$normalColor": {
       "__type__": "cc.Color",
       "r": 255,
@@ -2006,10 +2006,10 @@
     "_srcBlendFactor": 770,
     "_dstBlendFactor": 771,
     "_spriteFrame": {
-      "__uuid__": "5b029168-d7fb-46ee-bb27-2327bfaa25f7"
+      "__uuid__": "6d3ad550-9ff7-4ee1-a718-06834cbb18c9"
     },
     "_type": 0,
-    "_sizeMode": 1,
+    "_sizeMode": 2,
     "_fillType": 0,
     "_fillCenter": {
       "__type__": "cc.Vec2",
@@ -2018,7 +2018,7 @@
     },
     "_fillStart": 0,
     "_fillRange": 0,
-    "_isTrimmedMode": true,
+    "_isTrimmedMode": false,
     "_atlas": null,
     "_id": "77ZJF5LlZAGYMGGkFuEUTn"
   },
@@ -2312,57 +2312,33 @@
     ],
     "positiveAudio": [
       {
-        "__uuid__": "e0d9f6fb-f075-4f14-9342-effd057f68ec"
+        "__uuid__": "8373a0cf-34f3-493a-b384-ee908775b4a3"
       },
       {
-        "__uuid__": "d7f6ddc8-9dff-4cb0-9132-3886f72b5e4b"
+        "__uuid__": "a0c61864-b350-458f-bd42-36dd817d47df"
       },
       {
-        "__uuid__": "6702bcb6-1561-48b8-96bf-e3a05e722fb0"
+        "__uuid__": "c8c17793-c0c2-4462-b37c-fc293437e008"
       },
       {
-        "__uuid__": "f186e8c7-cbe1-4699-8da7-92a1c464d09b"
+        "__uuid__": "b61b26d3-abcd-46a9-9273-fdf1bd4e00dd"
       },
       {
-        "__uuid__": "da16b95f-2850-42ba-b4b3-a1c1d42340b9"
-      },
-      {
-        "__uuid__": "41e04b5f-b821-4709-b6a0-069ed45da528"
-      },
-      {
-        "__uuid__": "d4818062-c1d5-4449-875b-b22b75e46e24"
-      },
-      {
-        "__uuid__": "0451fd4c-9cb5-48f6-97d3-8ef8ecb1297a"
-      },
-      {
-        "__uuid__": "ddff93ee-ab4d-4e5e-9515-0e68ec0a6a5f"
-      },
-      {
-        "__uuid__": "23c6311d-448a-4a60-a912-b3188f8b503d"
+        "__uuid__": "0caf5899-b947-4e91-988d-4e38b0b39c37"
       }
     ],
     "negativeAudio": [
       {
-        "__uuid__": "e6e865ee-cbcf-49fb-aa96-43c85a2bd095"
+        "__uuid__": "d49a06f9-32fa-49d8-8b6f-d5c08dda7931"
       },
       {
-        "__uuid__": "b024bef8-99b4-4d58-8a4a-10f203bf3f4b"
+        "__uuid__": "60a53be2-0435-4719-bd77-11105f57c525"
       },
       {
-        "__uuid__": "dfc6c35d-f5e1-4ca9-89df-3739e1d71b67"
+        "__uuid__": "bcea565e-97bf-4b7e-9c71-2e8dabb65cd8"
       },
       {
-        "__uuid__": "caccd092-a8d6-4f28-8ee1-7e7f1507d467"
-      },
-      {
-        "__uuid__": "32b4734f-f142-4081-b008-95698bc7c7ca"
-      },
-      {
-        "__uuid__": "1f9f9bc6-6174-4231-a38a-3061d4fe0225"
-      },
-      {
-        "__uuid__": "07d88c20-a52c-4c0b-88bc-815947ccfabb"
+        "__uuid__": "e8bd023e-15f8-4473-a5c0-c6b531871623"
       }
     ],
     "stallionPositive": [],

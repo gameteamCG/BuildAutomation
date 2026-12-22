@@ -8,14 +8,14 @@
       "GameID": " Shape- oval",
       "totalLevel": "5",
       "TitleImageName": "Asset_246.png",
-      "introBgName": "tlc_bg.png",
+      "introBgName": "bg1.png",
       "bgmMusicName": "FruitNinja.mp3",
       "mainBgName": "bg.png",
       "JockeyName": "Puzzle"
     },
     "questionData": [
       {
-        "questionText": "oval",
+        "questionText": "Shape: Oval",
         "questionImageName": "Artboard_15.png",
         "questionAudioName": "que.mp3",
         "shouldPlayQuestionAudio": true,
@@ -35,7 +35,7 @@
         "correctAnswerNum": "12"
       },
       {
-        "questionText": "oval",
+        "questionText": "Shape: Oval",
         "questionImageName": "Artboard_15.png",
         "questionAudioName": "que.mp3",
         "shouldPlayQuestionAudio": true,
@@ -55,7 +55,7 @@
         "correctAnswerNum": "13"
       },
       {
-        "questionText": "oval",
+        "questionText": "Shape: Oval",
         "questionImageName": "Artboard_15.png",
         "questionAudioName": "que.mp3",
         "shouldPlayQuestionAudio": true,
@@ -75,7 +75,7 @@
         "correctAnswerNum": "34"
       },
       {
-        "questionText": "oval",
+        "questionText": "Shape: Oval",
         "questionImageName": "Artboard_15.png",
         "questionAudioName": "que.mp3",
         "shouldPlayQuestionAudio": true,
@@ -95,7 +95,7 @@
         "correctAnswerNum": "23"
       },
       {
-        "questionText": "oval",
+        "questionText": "Shape: Oval",
         "questionImageName": "Artboard_15.png",
         "questionAudioName": "que.mp3",
         "shouldPlayQuestionAudio": true,
