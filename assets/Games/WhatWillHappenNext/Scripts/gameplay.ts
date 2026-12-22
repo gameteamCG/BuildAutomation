@@ -97,7 +97,7 @@ export default class NewClass extends cc.Component {
     private isFirstClick: boolean = false;
     private canTouch: boolean = false;
     private answerArray: string[] = [];
-    private maxLevel: number = 7;
+    private maxLevel: number = 5;
     wrongAnswerCount: number = 0;
     star1Log: boolean = false;
     star2Log: boolean = false;
@@ -141,19 +141,6 @@ export default class NewClass extends cc.Component {
         this.TotalOptions = startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].numberOfOptions;
 
 
-        //if (startGame.Instance.optionLayout == "horizontal") {
-        //let optionsLayoutNode = cc.instantiate(this.HorizntalOptionNode);
-        // optionsLayoutNode.setParent(this.node);
-        // optionsLayoutNode.name = "Option"
-        // optionsLayoutNode.setSiblingIndex(5);
-        // optionsLayoutNode.setPosition(cc.v2(0, 0));
-        //}
-        // else if (startGame.Instance.optionLayout == "vertical") {
-        //     let optionsLayoutNode = cc.instantiate(this.VerticalOptionNode);
-        //     optionsLayoutNode.setParent(this.node);
-        //     optionsLayoutNode.name = "Option"
-        //     optionsLayoutNode.setSiblingIndex(5);
-        // }
         this.optionsNode = this.node.getChildByName("Option");
         //console.log("optionsNode--" + this.optionsNode);
         this.node.getChildByName("QuestionBox").zIndex = 1;
@@ -258,13 +245,6 @@ export default class NewClass extends cc.Component {
                     this.node.getChildByName("QuestionBox").getChildByName("ThirdObject").getComponent(cc.Sprite).spriteFrame = spriteFrame;
                 });
             }
-            // for (let i = 0; i < startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].numberOfOptions; i++) {
-            //     if (!startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].isOptionText) {
-            //         this.loadSpriteFrame(startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].options[i], (spriteFrame) => {
-            //             this.node.getChildByName("Option").getChildByName((i + 1).toString()).getChildByName("img").getComponent(cc.Sprite).spriteFrame = spriteFrame;
-            //         });
-            //     }
-            // }
 
             if (startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].commonOptionImageName != "") {
                 this.loadSpriteFrame(startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].commonOptionImageName, (spriteFrame) => {
@@ -376,7 +356,10 @@ export default class NewClass extends cc.Component {
         this.questionBoxPosY = this.node.getChildByName("questionPanel").y;
         this.node.getChildByName("questionPanel").setPosition(cc.v2(0, 1500));
         cc.tween(this.node.getChildByName("questionPanel")).to(1, { y: this.questionBoxPosY }, { easing: 'sineInOut' }).start();
-        this.node.getChildByName("questionPanel").getChildByName("text").getComponent(cc.Label).string = startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].questionText;
+
+        let qLabel = this.node.getChildByName("questionPanel").getChildByName("text").getComponent(cc.Label);
+        qLabel.string = startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].questionText;
+        qLabel.fontSize = 55; // <-- Apni zaroorat ke hisaab se 50, 55, ya 60 set karein
     }
 
     setOptionsLayout(type: string) {
@@ -443,7 +426,7 @@ export default class NewClass extends cc.Component {
                 let objScale: number = 0;
                 cc.audioEngine.playEffect(this.popSound[0], false);
                 if (startGame.Instance.templateType == "SimpleTap") {
-                    objScale = 1;
+                    objScale = 1.9;
                 }
                 else if (startGame.Instance.templateType == "TapToCollect") {
                     objScale = 0.5;
@@ -523,7 +506,7 @@ export default class NewClass extends cc.Component {
                 //console.log("answerArray : ", this.answerArray[0])
                 let hand = this.node.getChildByName("hand");
                 hand.setParent(this.node.getChildByName("Option").getChildByName(this.answerArray[0]));
-                hand.setPosition(0, -70);
+                hand.setPosition(0, -50);
                 hand.setParentWithSamePos(this.node);
                 hand.getComponent(cc.Animation).play();
             }
@@ -1077,7 +1060,7 @@ export default class NewClass extends cc.Component {
         let optionNodes = optionsLayout.children;
         // console.log("optionNodes--" + optionNodes.length, optionsLayout.width);
 
-        const paddingBetweenOptions = 10;
+        const paddingBetweenOptions = 25;
 
         let totalWidth = 0;
         let maxHeight = 0;
@@ -1107,25 +1090,24 @@ export default class NewClass extends cc.Component {
                 optionScaleFactor = optionScaleFactor * 0.7;
             }
 
-            // Scale the option
             option.width *= optionScaleFactor;
             option.height *= optionScaleFactor;
 
-
-
-
-            // Calculate position based on anchor and scaled size
             let posX = accumulatedWidth + (option.width * option.anchorX);
             if (!this.isLastTween) {
                 option.x = posX - (optionsLayout.width * optionsLayout.anchorX);
+
+                let lvl = globalVariables.Instance.currentLevel;
+                if (lvl == 2 || lvl == 4 || lvl == 5) {
+                    option.y = 30;
+                } else {
+                    option.y = 50;
+                }
             }
             else {
                 let optionX = posX - (optionsLayout.width * optionsLayout.anchorX);
                 cc.tween(option).to(0.5, { x: optionX }, { easing: "sineInOut" }).start();
             }
-
-
-
 
             accumulatedWidth += option.width + paddingBetweenOptions;
             this.positionArray.push(option.getPosition());
@@ -1176,7 +1158,6 @@ export default class NewClass extends cc.Component {
 
         // console.log("positionArray--", this.positionArray);
     }
-
     OptionsLayoutVertical() {
         let optionsLayout = this.optionsNode;
         let optionNodes = optionsLayout.children;

@@ -65,7 +65,7 @@ var NewClass = /** @class */ (function (_super) {
         _this.isFirstClick = false;
         _this.canTouch = false;
         _this.answerArray = [];
-        _this.maxLevel = 7;
+        _this.maxLevel = 5;
         _this.wrongAnswerCount = 0;
         _this.star1Log = false;
         _this.star2Log = false;
@@ -102,19 +102,6 @@ var NewClass = /** @class */ (function (_super) {
             this.node.getChildByName("questionPanel").getChildByName("text").getComponent(cc.Label).font = this.jaipuria_font;
         }
         this.TotalOptions = StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1].numberOfOptions;
-        //if (startGame.Instance.optionLayout == "horizontal") {
-        //let optionsLayoutNode = cc.instantiate(this.HorizntalOptionNode);
-        // optionsLayoutNode.setParent(this.node);
-        // optionsLayoutNode.name = "Option"
-        // optionsLayoutNode.setSiblingIndex(5);
-        // optionsLayoutNode.setPosition(cc.v2(0, 0));
-        //}
-        // else if (startGame.Instance.optionLayout == "vertical") {
-        //     let optionsLayoutNode = cc.instantiate(this.VerticalOptionNode);
-        //     optionsLayoutNode.setParent(this.node);
-        //     optionsLayoutNode.name = "Option"
-        //     optionsLayoutNode.setSiblingIndex(5);
-        // }
         this.optionsNode = this.node.getChildByName("Option");
         //console.log("optionsNode--" + this.optionsNode);
         this.node.getChildByName("QuestionBox").zIndex = 1;
@@ -217,13 +204,6 @@ var NewClass = /** @class */ (function (_super) {
                     _this.node.getChildByName("QuestionBox").getChildByName("ThirdObject").getComponent(cc.Sprite).spriteFrame = spriteFrame;
                 });
             }
-            // for (let i = 0; i < startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].numberOfOptions; i++) {
-            //     if (!startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].isOptionText) {
-            //         this.loadSpriteFrame(startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].options[i], (spriteFrame) => {
-            //             this.node.getChildByName("Option").getChildByName((i + 1).toString()).getChildByName("img").getComponent(cc.Sprite).spriteFrame = spriteFrame;
-            //         });
-            //     }
-            // }
             if (StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1].commonOptionImageName != "") {
                 this.loadSpriteFrame(StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1].commonOptionImageName, function (spriteFrame) {
                     //this.node.getChildByName("QuestionBox").getComponent(cc.Sprite).spriteFrame = spriteFrame;
@@ -329,7 +309,9 @@ var NewClass = /** @class */ (function (_super) {
         this.questionBoxPosY = this.node.getChildByName("questionPanel").y;
         this.node.getChildByName("questionPanel").setPosition(cc.v2(0, 1500));
         cc.tween(this.node.getChildByName("questionPanel")).to(1, { y: this.questionBoxPosY }, { easing: 'sineInOut' }).start();
-        this.node.getChildByName("questionPanel").getChildByName("text").getComponent(cc.Label).string = StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1].questionText;
+        var qLabel = this.node.getChildByName("questionPanel").getChildByName("text").getComponent(cc.Label);
+        qLabel.string = StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1].questionText;
+        qLabel.fontSize = 55; // <-- Apni zaroorat ke hisaab se 50, 55, ya 60 set karein
     };
     NewClass.prototype.setOptionsLayout = function (type) {
         if (type == "horizontal") {
@@ -392,7 +374,7 @@ var NewClass = /** @class */ (function (_super) {
                 var objScale = 0;
                 cc.audioEngine.playEffect(_this.popSound[0], false);
                 if (StartGame_1.default.Instance.templateType == "SimpleTap") {
-                    objScale = 1;
+                    objScale = 1.9;
                 }
                 else if (StartGame_1.default.Instance.templateType == "TapToCollect") {
                     objScale = 0.5;
@@ -476,7 +458,7 @@ var NewClass = /** @class */ (function (_super) {
                 //console.log("answerArray : ", this.answerArray[0])
                 var hand = this.node.getChildByName("hand");
                 hand.setParent(this.node.getChildByName("Option").getChildByName(this.answerArray[0]));
-                hand.setPosition(0, -70);
+                hand.setPosition(0, -50);
                 hand.setParentWithSamePos(this.node);
                 hand.getComponent(cc.Animation).play();
             }
@@ -1013,7 +995,7 @@ var NewClass = /** @class */ (function (_super) {
         var optionsLayout = this.optionsNode;
         var optionNodes = optionsLayout.children;
         // console.log("optionNodes--" + optionNodes.length, optionsLayout.width);
-        var paddingBetweenOptions = 10;
+        var paddingBetweenOptions = 25;
         var totalWidth = 0;
         var maxHeight = 0;
         for (var i = 0; i < optionNodes.length; i++) {
@@ -1036,13 +1018,18 @@ var NewClass = /** @class */ (function (_super) {
             if (optionNodes.length == 2 && StartGame_1.default.Instance.templateType == "ObjectsTweenIn" && !this.isLastTween) {
                 optionScaleFactor = optionScaleFactor * 0.7;
             }
-            // Scale the option
             option.width *= optionScaleFactor;
             option.height *= optionScaleFactor;
-            // Calculate position based on anchor and scaled size
             var posX = accumulatedWidth + (option.width * option.anchorX);
             if (!this.isLastTween) {
                 option.x = posX - (optionsLayout.width * optionsLayout.anchorX);
+                var lvl = globalVariables_1.default.Instance.currentLevel;
+                if (lvl == 2 || lvl == 4 || lvl == 5) {
+                    option.y = 30;
+                }
+                else {
+                    option.y = 50;
+                }
             }
             else {
                 var optionX = posX - (optionsLayout.width * optionsLayout.anchorX);
