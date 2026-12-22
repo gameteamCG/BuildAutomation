@@ -55,7 +55,7 @@ export default class NewClass extends cc.Component {
     correctAudio: cc.AudioClip = null;
 
     private optionsNode: cc.Node = null;
-
+    answerText = ["barbeque", "rescue", "argue", "queue", "clue"]
 
     private questionBoxPosY: number = 0;
 
@@ -207,11 +207,12 @@ export default class NewClass extends cc.Component {
     }
 
     GenerateOptions() {
+        let posY = [-183, 8, 200]
         for (let i = 0; i < startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].numberOfOptions; i++) {
             let option = cc.instantiate(this.node.getChildByName("template"));
             option.name = (i + 1).toString();
             option.setParent(this.node.getChildByName("Option"));
-            option.setPosition(cc.v2(0, 0));
+            option.setPosition(0, posY[i]);
             option.opacity = 0;
         }
         this.node.getChildByName("template").destroy();
@@ -220,11 +221,8 @@ export default class NewClass extends cc.Component {
     callThirdObjectIn() {
         this.questionBoxPosY = this.node.getChildByName("questionPanel").y;
         this.node.getChildByName("questionPanel").setPosition(cc.v2(0, 1500));
-        // this.node.getChildByName("questionPanel").opacity = 255;
         cc.tween(this.node.getChildByName("questionPanel")).to(1, { y: this.questionBoxPosY }, { easing: 'sineInOut' }).start();
         this.node.getChildByName("questionPanel").getChildByName("text").getComponent(cc.Label).string = startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].questionText;
-
-        this.OptionsLayoutVertical();
         this.reverseOptionsLayout();
         let posX = -237;
         if (startGame.Instance.jockeyName == "tlc" || startGame.Instance.jockeyName == "supercub") {
@@ -260,6 +258,7 @@ export default class NewClass extends cc.Component {
             this.node.getChildByName("Option").children[i - 1].scale = 0;
             this.node.getChildByName("Option").children[i - 1].opacity = 255;
             this.scheduleOnce(() => {
+                this.node.getChildByName("Option").active = true;
                 cc.audioEngine.playEffect(this.popSound[0], false);
                 cc.tween(this.node.getChildByName("Option").getChildByName(i.toString()))
                     .to(0.5, { scale: 1 }, { easing: "sineInOut" }).start();
@@ -436,13 +435,9 @@ export default class NewClass extends cc.Component {
     }
 
     callPositiveRection(_node: cc.Node) {
-        // _node.getComponent(cc.Sprite).spriteFrame = this.extraImg;
+        this.node.getChildByName("QuestionBox").getChildByName("text").getComponent(cc.Label).string = this.answerText[globalVariables.Instance.currentLevel - 1];
         cc.audioEngine.playEffect(this.correctAudio, false);
-        // cc.tween(_node).to(0.5, { scale: 1.5, x: 0, y: 0 }, { easing: "sineInOut" }).start();
-        // cc.tween(_node).to(0.5, { width: 400, height: 400 }, { easing: "sineInOut" }).start();
-        // cc.tween(_node.children[0]).to(0.5, { width: 320, height: 320 }, { easing: "sineInOut" }).start();
-        // cc.tween(_node.children[0]).to(0.5, { scale: 1 }, { easing: "sineInOut" }).start();
-        cc.tween(_node).to(0.5, { y: -70, scale: 1.2 }, { easing: "sineInOut" }).start();
+        cc.tween(_node).to(0.5, { y: 5, scale: 1.2 }, { easing: "sineInOut" }).start();
         this.scheduleOnce(() => {
             this.node.getChildByName("confetti").setPosition(_node.x, _node.y);
             this.node.getChildByName("confetti").getComponent(cc.Animation).play();
