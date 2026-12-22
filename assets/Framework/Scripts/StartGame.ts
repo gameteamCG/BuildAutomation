@@ -405,8 +405,7 @@ export default class startGame extends cc.Component {
     OnPlayBtn(_event: cc.Event) {
         _event.target.getComponent(cc.Button).interactable = false;
         cc.audioEngine.playEffect(this.playBtn_audio, false);
-        this.old.active = false;
-        this.new.active = true;
+        cc.director.loadScene(this.NextSceneName)
     }
 
     OnBack() {
