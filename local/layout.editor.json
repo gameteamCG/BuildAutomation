@@ -13,13 +13,13 @@
         "type": "dock-h",
         "children": [
           {
-            "width": 253.72500610351562,
+            "width": 253.90000915527344,
             "height": 700.2000122070312,
             "type": "dock-v",
             "children": [
               {
-                "width": 253.72500610351562,
-                "height": 413.2250061035156,
+                "width": 253.90000915527344,
+                "height": 413.5249938964844,
                 "type": "panel",
                 "active": 0,
                 "children": [
@@ -27,8 +27,8 @@
                 ]
               },
               {
-                "width": 253.72500610351562,
-                "height": 283.9624938964844,
+                "width": 253.90000915527344,
+                "height": 283.6750183105469,
                 "type": "panel",
                 "active": 0,
                 "children": [
@@ -38,13 +38,13 @@
             ]
           },
           {
-            "width": 837.4874877929688,
+            "width": 837.6625366210938,
             "height": 700.2000122070312,
             "type": "dock-v",
             "children": [
               {
-                "width": 837.4874877929688,
-                "height": 350.5625,
+                "width": 837.6625366210938,
+                "height": 350.6000061035156,
                 "type": "panel",
                 "active": 0,
                 "children": [
@@ -52,8 +52,8 @@
                 ]
               },
               {
-                "width": 837.4874877929688,
-                "height": 346.63751220703125,
+                "width": 837.6625366210938,
+                "height": 346.5874938964844,
                 "type": "panel",
                 "active": 2,
                 "children": [
@@ -65,7 +65,7 @@
             ]
           },
           {
-            "width": 425.1875,
+            "width": 424.8374938964844,
             "height": 700.2000122070312,
             "type": "panel",
             "active": 0,
@@ -90,7 +90,7 @@
       ]
     },
     " common-asset-worker-worker": {},
-    "window-1796890438827": {}
+    "window-1798049769384": {}
   },
   "panels": {
     "project-settings": {
