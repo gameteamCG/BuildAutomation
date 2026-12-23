@@ -1,6 +1,6 @@
 {
   "ver": "2.3.7",
-  "uuid": "7a000ec6-6289-428e-8eb3-92c5c66cedbb",
+  "uuid": "e7fbc98c-2d71-4fd3-8a93-bd05300d5fd1",
   "importer": "texture",
   "type": "sprite",
   "wrapMode": "clamp",
@@ -14,9 +14,9 @@
   "subMetas": {
     "car": {
       "ver": "1.0.6",
-      "uuid": "015223df-1c2a-4c64-af7e-863b6c805bae",
+      "uuid": "75715eca-bd8b-4a8f-8b08-7e36b652af72",
       "importer": "sprite-frame",
-      "rawTextureUuid": "7a000ec6-6289-428e-8eb3-92c5c66cedbb",
+      "rawTextureUuid": "e7fbc98c-2d71-4fd3-8a93-bd05300d5fd1",
       "trimType": "auto",
       "trimThreshold": 1,
       "rotated": false,

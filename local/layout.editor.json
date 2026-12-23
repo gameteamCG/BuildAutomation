@@ -19,7 +19,7 @@
             "children": [
               {
                 "width": 253.90000915527344,
-                "height": 413.5249938964844,
+                "height": 414.125,
                 "type": "panel",
                 "active": 0,
                 "children": [
@@ -28,7 +28,7 @@
               },
               {
                 "width": 253.90000915527344,
-                "height": 283.6750183105469,
+                "height": 283.07501220703125,
                 "type": "panel",
                 "active": 0,
                 "children": [
@@ -89,8 +89,7 @@
         "node-library"
       ]
     },
-    " common-asset-worker-worker": {},
-    "window-1798049769384": {}
+    "window-1798050752042": {}
   },
   "panels": {
     "project-settings": {
