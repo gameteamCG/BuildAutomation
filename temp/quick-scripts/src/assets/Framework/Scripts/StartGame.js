@@ -30,7 +30,6 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 var globalVariables_1 = require("../../Games/WhatWillHappenNext/Scripts/globalVariables");
-var TVInputManager_1 = require("../../Games/WhatWillHappenNext/Scripts/TVInputManager");
 var _a = cc._decorator, ccclass = _a.ccclass, property = _a.property;
 var startGame = /** @class */ (function (_super) {
     __extends(startGame, _super);
@@ -72,20 +71,6 @@ var startGame = /** @class */ (function (_super) {
         _this.optionLayout = "horizontal";
         _this.questions = [];
         return _this;
-        // blobToDataURL(blobUrl, callback) {
-        //     var xhr = new XMLHttpRequest();
-        //     xhr.onload = function () {
-        //         var reader = new FileReader();
-        //         reader.onloadend = function () {
-        //             callback(reader.result);
-        //         };
-        //         reader.readAsDataURL(xhr.response);
-        //     };
-        //     xhr.open('GET', blobUrl);
-        //     xhr.responseType = 'blob';
-        //     xhr.send();
-        // }
-        // update (dt) {}
     }
     startGame_1 = startGame;
     Object.defineProperty(startGame, "Instance", {
@@ -102,7 +87,6 @@ var startGame = /** @class */ (function (_super) {
         var musicBtn = this.node.getChildByName("music");
         var nodes = [backBtn, musicBtn,];
         this.scheduleOnce(function () {
-            TVInputManager_1.default.Instance.init(nodes);
         }, 0.5);
         cc.game.addPersistRootNode(this.node);
         startGame_1.instance = this;
@@ -161,7 +145,6 @@ var startGame = /** @class */ (function (_super) {
             this.jockeyName = jsonData.additionalData.JockeyName;
             this.optionLayout = jsonData.additionalData.optionLayout;
             this.templateType = jsonData.additionalData.templateType;
-            //console.log("optionLayout @@@@@@@@@@@@@@@@ = ", this.optionLayout);
             // Assign question data to the variable
             this.questions = jsonData.questionData;
             console.log("BGM music name = ", jsonData.additionalData.bgmMusicName);
@@ -171,7 +154,17 @@ var startGame = /** @class */ (function (_super) {
                     return;
                 }
                 var spriteFrame = new cc.SpriteFrame(texture);
-                cc.find("Canvas").getChildByName("bg").getChildByName("Title").getComponent(cc.Sprite).spriteFrame = spriteFrame;
+                var titleNode = cc.find("Canvas").getChildByName("bg").getChildByName("Title");
+                var titleSprite = titleNode.getComponent(cc.Sprite);
+                titleSprite.sizeMode = cc.Sprite.SizeMode.CUSTOM;
+                titleSprite.spriteFrame = spriteFrame;
+                // Title image ko screen ke andar auto-fit karne ke liye:
+                var maxW = 900;
+                var maxH = 400;
+                var rect = spriteFrame.getRect();
+                var scale = Math.min(maxW / rect.width, maxH / rect.height, 1);
+                titleNode.width = rect.width * scale;
+                titleNode.height = rect.height * scale;
             });
             cc.loader.load(jsonData.additionalData.bgmMusicName, function (err, audioClip) {
                 if (err) {
@@ -202,12 +195,8 @@ var startGame = /** @class */ (function (_super) {
             if (this.templateType != "SimpleTap") {
                 this.questions.forEach(function (question) {
                     question.questionImageName = question.questionImageName;
-                    // question.option1ImageName = question.option1ImageName
-                    // question.option2ImageName = question.option2ImageName
                 });
             }
-            // Now you can use these variables within this script
-            // this.logData();
         }
         else {
             cc.loader.loadRes('game_data', cc.JsonAsset, function (err, jsonAsset) {
@@ -226,9 +215,18 @@ var startGame = /** @class */ (function (_super) {
                 _this.templateType = jsonData.additionalData.templateType;
                 // Assign question data to the variable
                 _this.questions = jsonData.questionData;
-                // this.titleImageName = this.removeExtension(this.titleImageName);
                 _this.loadSpriteFrame(_this.removeExtension(jsonData.additionalData.TitleImageName), function (spriteFrame) {
-                    cc.find("Canvas").getChildByName("bg").getChildByName("Title").getComponent(cc.Sprite).spriteFrame = spriteFrame;
+                    var titleNode = cc.find("Canvas").getChildByName("bg").getChildByName("Title");
+                    var titleSprite = titleNode.getComponent(cc.Sprite);
+                    titleSprite.sizeMode = cc.Sprite.SizeMode.CUSTOM;
+                    titleSprite.spriteFrame = spriteFrame;
+                    // Title image ko screen ke andar auto-fit karne ke liye:
+                    var maxW = 900;
+                    var maxH = 400;
+                    var rect = spriteFrame.getRect();
+                    var scale = Math.min(maxW / rect.width, maxH / rect.height, 1);
+                    titleNode.width = rect.width * scale;
+                    titleNode.height = rect.height * scale;
                 });
                 _this.loadSpriteFrame(_this.removeExtension(jsonData.additionalData.introBgName), function (spriteFrame) {
                     cc.find("Canvas").getChildByName("bg").getComponent(cc.Sprite).spriteFrame = spriteFrame;
@@ -248,11 +246,7 @@ var startGame = /** @class */ (function (_super) {
                     }
                     question.commonOptionImageName = _this.removeExtension(question.commonOptionImageName);
                     question.options = question.options.map(function (option) { return _this.removeExtension(option); });
-                    // question.option1ImageName = this.removeExtension(question.option1ImageName);
-                    // question.option2ImageName = this.removeExtension(question.option2ImageName);
                 });
-                // Now you can use these variables within this script
-                // this.logData(); // You can call a function to log the data or use it in other functions
             });
         }
     };
@@ -274,17 +268,6 @@ var startGame = /** @class */ (function (_super) {
         this.updateJSONdata();
         this.NextSceneName = "1";
         globalVariables_1.default.Instance.currentLevel = 1;
-        // if (premium != null) {
-        //     this.premiumLevel = parseInt(premium);
-        // }
-        // if (level != null) {
-        //     this.NextSceneName = level;
-        //     globalVariables.Instance.currentLevel = parseInt(this.NextSceneName);
-        //     if (parseInt(this.NextSceneName) >= 7) {
-        //         this.NextSceneName = "7";
-        //         globalVariables.Instance.currentLevel = 7;
-        //     }
-        // }
         if (mobile == "1") {
             this.hasMobile = true;
         }
@@ -390,17 +373,6 @@ var startGame = /** @class */ (function (_super) {
     startGame.prototype.OnBack = function () {
         console.log("gameExit--true");
     };
-    // OnTimer() {
-    //     let delay = 1;
-    //     for (let i = 0; i < 9999; i++) {
-    //         this.scheduleOnce(() => {
-    //             if (cc.director.getScene().name != "gameEnd") {
-    //                 this.timer++;
-    //             }
-    //         }, delay);
-    //         delay += 1;
-    //     }
-    // }
     startGame.prototype.loadSpriteFrame = function (imageName, callback) {
         cc.loader.loadRes("images/" + imageName, cc.SpriteFrame, function (err, spriteFrame) {
             if (err) {

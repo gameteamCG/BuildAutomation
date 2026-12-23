@@ -6,7 +6,6 @@
 //  - https://docs.cocos.com/creator/manual/en/scripting/life-cycle-callbacks.html
 
 import globalVariables from "../../Games/WhatWillHappenNext/Scripts/globalVariables";
-import TVInputManager from "../../Games/WhatWillHappenNext/Scripts/TVInputManager";
 interface AdditionalData {
     GameID: string;
     totalLevel: string;
@@ -118,7 +117,6 @@ export default class startGame extends cc.Component {
         let musicBtn = this.node.getChildByName("music");
         let nodes = [backBtn, musicBtn,];
         this.scheduleOnce(() => {
-            TVInputManager.Instance.init(nodes);
         }, 0.5);
         cc.game.addPersistRootNode(this.node);
         startGame.instance = this;
@@ -163,6 +161,7 @@ export default class startGame extends cc.Component {
         return audioName.replace(/\.mp3$/g, '');
     }
 
+
     updateJSONdata() {
         if (this.isDemoGame) {
             const urlParams = new URLSearchParams(window.location.search);
@@ -184,8 +183,6 @@ export default class startGame extends cc.Component {
             this.optionLayout = jsonData.additionalData.optionLayout;
             this.templateType = jsonData.additionalData.templateType;
 
-            //console.log("optionLayout @@@@@@@@@@@@@@@@ = ", this.optionLayout);
-
             // Assign question data to the variable
             this.questions = jsonData.questionData;
 
@@ -197,7 +194,18 @@ export default class startGame extends cc.Component {
                     return;
                 }
                 const spriteFrame = new cc.SpriteFrame(texture);
-                cc.find("Canvas").getChildByName("bg").getChildByName("Title").getComponent(cc.Sprite).spriteFrame = spriteFrame;
+                let titleNode = cc.find("Canvas").getChildByName("bg").getChildByName("Title");
+                let titleSprite = titleNode.getComponent(cc.Sprite);
+                titleSprite.sizeMode = cc.Sprite.SizeMode.CUSTOM;
+                titleSprite.spriteFrame = spriteFrame;
+
+                // Title image ko screen ke andar auto-fit karne ke liye:
+                let maxW = 900;
+                let maxH = 400;
+                let rect = spriteFrame.getRect();
+                let scale = Math.min(maxW / rect.width, maxH / rect.height, 1);
+                titleNode.width = rect.width * scale;
+                titleNode.height = rect.height * scale;
             });
             cc.loader.load(jsonData.additionalData.bgmMusicName, (err, audioClip) => {
                 if (err) {
@@ -229,12 +237,8 @@ export default class startGame extends cc.Component {
             if (this.templateType != "SimpleTap") {
                 this.questions.forEach(question => {
                     question.questionImageName = question.questionImageName
-                    // question.option1ImageName = question.option1ImageName
-                    // question.option2ImageName = question.option2ImageName
                 });
             }
-            // Now you can use these variables within this script
-            // this.logData();
         }
         else {
             cc.loader.loadRes('game_data', cc.JsonAsset, (err, jsonAsset) => {
@@ -256,9 +260,20 @@ export default class startGame extends cc.Component {
 
                 // Assign question data to the variable
                 this.questions = jsonData.questionData;
-                // this.titleImageName = this.removeExtension(this.titleImageName);
+
                 this.loadSpriteFrame(this.removeExtension(jsonData.additionalData.TitleImageName), (spriteFrame) => {
-                    cc.find("Canvas").getChildByName("bg").getChildByName("Title").getComponent(cc.Sprite).spriteFrame = spriteFrame;
+                    let titleNode = cc.find("Canvas").getChildByName("bg").getChildByName("Title");
+                    let titleSprite = titleNode.getComponent(cc.Sprite);
+                    titleSprite.sizeMode = cc.Sprite.SizeMode.CUSTOM;
+                    titleSprite.spriteFrame = spriteFrame;
+
+                    // Title image ko screen ke andar auto-fit karne ke liye:
+                    let maxW = 900;
+                    let maxH = 400;
+                    let rect = spriteFrame.getRect();
+                    let scale = Math.min(maxW / rect.width, maxH / rect.height, 1);
+                    titleNode.width = rect.width * scale;
+                    titleNode.height = rect.height * scale;
                 });
                 this.loadSpriteFrame(this.removeExtension(jsonData.additionalData.introBgName), (spriteFrame) => {
                     cc.find("Canvas").getChildByName("bg").getComponent(cc.Sprite).spriteFrame = spriteFrame;
@@ -278,13 +293,8 @@ export default class startGame extends cc.Component {
                     }
                     question.commonOptionImageName = this.removeExtension(question.commonOptionImageName);
                     question.options = question.options.map(option => this.removeExtension(option));
-                    // question.option1ImageName = this.removeExtension(question.option1ImageName);
-                    // question.option2ImageName = this.removeExtension(question.option2ImageName);
                 });
-                // Now you can use these variables within this script
-                // this.logData(); // You can call a function to log the data or use it in other functions
             });
-
         }
     }
 
@@ -306,17 +316,6 @@ export default class startGame extends cc.Component {
         this.updateJSONdata();
         this.NextSceneName = "1";
         globalVariables.Instance.currentLevel = 1;
-        // if (premium != null) {
-        //     this.premiumLevel = parseInt(premium);
-        // }
-        // if (level != null) {
-        //     this.NextSceneName = level;
-        //     globalVariables.Instance.currentLevel = parseInt(this.NextSceneName);
-        //     if (parseInt(this.NextSceneName) >= 7) {
-        //         this.NextSceneName = "7";
-        //         globalVariables.Instance.currentLevel = 7;
-        //     }
-        // }
 
         if (mobile == "1") {
             this.hasMobile = true;
@@ -438,18 +437,6 @@ export default class startGame extends cc.Component {
         console.log("gameExit--true");
     }
 
-    // OnTimer() {
-    //     let delay = 1;
-    //     for (let i = 0; i < 9999; i++) {
-    //         this.scheduleOnce(() => {
-    //             if (cc.director.getScene().name != "gameEnd") {
-    //                 this.timer++;
-    //             }
-    //         }, delay);
-    //         delay += 1;
-    //     }
-
-    // }
 
     loadSpriteFrame(imageName: string, callback: (spriteFrame: cc.SpriteFrame) => void) {
         cc.loader.loadRes("images/" + imageName, cc.SpriteFrame, (err, spriteFrame) => {
@@ -471,20 +458,4 @@ export default class startGame extends cc.Component {
     }
 
 
-
-    // blobToDataURL(blobUrl, callback) {
-    //     var xhr = new XMLHttpRequest();
-    //     xhr.onload = function () {
-    //         var reader = new FileReader();
-    //         reader.onloadend = function () {
-    //             callback(reader.result);
-    //         };
-    //         reader.readAsDataURL(xhr.response);
-    //     };
-    //     xhr.open('GET', blobUrl);
-    //     xhr.responseType = 'blob';
-    //     xhr.send();
-    // }
-
-    // update (dt) {}
 }
