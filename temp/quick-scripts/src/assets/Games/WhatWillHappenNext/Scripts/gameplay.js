@@ -74,7 +74,7 @@ var NewClass = /** @class */ (function (_super) {
         _this.currentJcokey = null;
         _this.correctAudio = [];
         _this.optionsNode = null;
-        _this.ans = ["Carrot", "Beetroot", "Egg Plant", "Tomato"];
+        _this.ans = ["carrot", "beetroot", "eggplant", "tomato"];
         _this.questionBoxPosY = 0;
         _this.totalAnswers = 0;
         _this.correctAnswerCount = 0;
@@ -105,8 +105,21 @@ var NewClass = /** @class */ (function (_super) {
         }
         this.TotalOptions = StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1].numberOfOptions;
         this.optionsNode = this.node.getChildByName("Option");
+        this.optionsNode.zIndex = 1; // black line aur options canopy ke peeche rahenge
         this.node.getChildByName("QuestionBox").zIndex = 1;
-        this.node.getChildByName("questionPanel").zIndex = 2;
+        var canopyNode = this.node.getChildByName("canopy"); // apna exact canopy node name daalein
+        if (canopyNode) {
+            canopyNode.zIndex = 2; // canopy black line ke upar dikhegi
+        }
+        this.node.getChildByName("questionPanel").zIndex = 3; // questionPanel canopy ke upar rahega
+        var eggPlantNode = this.node.getChildByName("EggPlantChar");
+        if (eggPlantNode) {
+            eggPlantNode.zIndex = 4; // baingan character boxes ke aage dikhega
+        }
+        var handNode = this.node.getChildByName("hand");
+        if (handNode) {
+            handNode.zIndex = 5; // hand sabse aage (upar) dikhega
+        }
         if (StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1].isOptionBG) {
             this.isOptionBG = true;
         }
@@ -366,18 +379,17 @@ var NewClass = /** @class */ (function (_super) {
                 var objScale = 0;
                 cc.audioEngine.playEffect(_this.popSound[0], false);
                 if (StartGame_1.default.Instance.templateType == "SimpleTap") {
-                    objScale = 1;
+                    objScale = 1.25;
                 }
                 else if (StartGame_1.default.Instance.templateType == "TapToCollect") {
-                    objScale = 0.5;
+                    objScale = 0.65; // pehle 0.5 tha
                 }
                 else {
-                    objScale = 0.7;
+                    objScale = 0.85; // pehle 0.7 tha
                 }
-                //console.log("isOptionBg");
                 if (!_this.isOptionBG) {
                     _this.node.getChildByName("Option").children.forEach(function (element) {
-                        element.getChildByName("img").scale = 1.4;
+                        element.getChildByName("img").scale = 1.6; // pehle 1.4 tha
                     });
                 }
                 cc.tween(_this.node.getChildByName("Option").getChildByName(i.toString()))
@@ -389,15 +401,6 @@ var NewClass = /** @class */ (function (_super) {
                 }
             }, delay);
             delay += 0.5;
-            var optionNodes = this_4.node.getChildByName("Option").children;
-            optionNodes.forEach(function (element, idx) {
-                var t = cc.tween(element).to(0.5, { scale: 1 }, { easing: "sineInOut" });
-                if (idx === optionNodes.length - 1) {
-                    t = t.call(function () {
-                    });
-                }
-                t.start();
-            });
         };
         var this_4 = this;
         for (var i = 1; i <= this.optionsNode.children.length; i++) {

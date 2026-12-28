@@ -108,7 +108,7 @@ export default class NewClass extends cc.Component {
     correctAudio: cc.AudioClip[] = [];
 
     private optionsNode: cc.Node = null;
-    private ans = ["Carrot", "Beetroot", "Egg Plant", "Tomato"];
+    private ans = ["carrot", "beetroot", "eggplant", "tomato"];
     private questionBoxPosY: number = 0;
 
     totalAnswers: number = 0;
@@ -142,8 +142,25 @@ export default class NewClass extends cc.Component {
         this.TotalOptions = startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].numberOfOptions;
 
         this.optionsNode = this.node.getChildByName("Option");
+        this.optionsNode.zIndex = 1; // black line aur options canopy ke peeche rahenge
         this.node.getChildByName("QuestionBox").zIndex = 1;
-        this.node.getChildByName("questionPanel").zIndex = 2;
+
+        let canopyNode = this.node.getChildByName("canopy"); // apna exact canopy node name daalein
+        if (canopyNode) {
+            canopyNode.zIndex = 2; // canopy black line ke upar dikhegi
+        }
+
+        this.node.getChildByName("questionPanel").zIndex = 3; // questionPanel canopy ke upar rahega
+
+        let eggPlantNode = this.node.getChildByName("EggPlantChar");
+        if (eggPlantNode) {
+            eggPlantNode.zIndex = 4; // baingan character boxes ke aage dikhega
+        }
+
+        let handNode = this.node.getChildByName("hand");
+        if (handNode) {
+            handNode.zIndex = 5; // hand sabse aage (upar) dikhega
+        }
 
         if (startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].isOptionBG) {
             this.isOptionBG = true;
@@ -400,6 +417,7 @@ export default class NewClass extends cc.Component {
         }, this.questionSound[0].duration)
     }
 
+
     callOptionIn() {
         let delay: number = 0.5;
         if (startGame.Instance.jockeyName == "supercub" || startGame.Instance.jockeyName == "tlc") {
@@ -412,19 +430,19 @@ export default class NewClass extends cc.Component {
                 let objScale: number = 0;
                 cc.audioEngine.playEffect(this.popSound[0], false);
                 if (startGame.Instance.templateType == "SimpleTap") {
-                    objScale = 1;
+                    objScale = 1.25;
                 }
                 else if (startGame.Instance.templateType == "TapToCollect") {
-                    objScale = 0.5;
+                    objScale = 0.65; // pehle 0.5 tha
                 }
                 else {
-                    objScale = 0.7;
+                    objScale = 0.85; // pehle 0.7 tha
                 }
-                //console.log("isOptionBg");
+
                 if (!this.isOptionBG) {
                     this.node.getChildByName("Option").children.forEach((element) => {
-                        element.getChildByName("img").scale = 1.4;
-                    })
+                        element.getChildByName("img").scale = 1.6; // pehle 1.4 tha
+                    });
                 }
                 cc.tween(this.node.getChildByName("Option").getChildByName(i.toString()))
                     .to(0.5, { scale: objScale }, { easing: "sineInOut" }).start();
@@ -435,20 +453,8 @@ export default class NewClass extends cc.Component {
                 }
             }, delay);
             delay += 0.5;
-            let optionNodes = this.node.getChildByName("Option").children;
-            optionNodes.forEach((element, idx) => {
-                let t = cc.tween(element).to(0.5, { scale: 1 }, { easing: "sineInOut" });
-                if (idx === optionNodes.length - 1) {
-                    t = t.call(() => {
-                    });
-                }
-                t.start();
-            });
         }
-
-
     }
-
     callOptionOutFromObject() {
         let delay: number = 0.5;
         for (let i = 1; i <= this.node.getChildByName("Option").children.length; i++) {
