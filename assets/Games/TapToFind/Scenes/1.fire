@@ -2785,7 +2785,7 @@
     "_srcBlendFactor": 770,
     "_dstBlendFactor": 771,
     "_spriteFrame": {
-      "__uuid__": "308a0845-ce88-4166-bcf9-6156b03cccc9"
+      "__uuid__": "4c34bf9c-c016-4b15-81ca-aea14970c234"
     },
     "_type": 0,
     "_sizeMode": 0,
@@ -2910,7 +2910,7 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 270.22,
+      "width": 269.61,
       "height": 100.8
     },
     "_anchorPoint": {
@@ -2962,8 +2962,8 @@
     ],
     "_srcBlendFactor": 770,
     "_dstBlendFactor": 771,
-    "_string": " Letter Pp",
-    "_N$string": " Letter Pp",
+    "_string": " Letter Yy",
+    "_N$string": " Letter Yy",
     "_fontSize": 70,
     "_lineHeight": 80,
     "_enableWrapText": true,

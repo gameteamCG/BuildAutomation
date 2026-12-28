@@ -1,4 +1,5 @@
-import ProgressBar from "../../../Framework/Prefabs/ProgressBar/Scripts/ProgressBar";
+
+import ProgressBar from "../../../Framework/Prefabs/Progressbar/Scripts/ProgressBar";
 import startGame from "../../../Framework/Scripts/StartGame";
 import TVInputManager from "./TVInputManager";
 
@@ -251,7 +252,7 @@ export default class Gameplay extends cc.Component {
         });
         let nodes = [...optionButtons, backBtn, soundBtn, musicBtn].filter(n => !!n);
         if (startGame.Instance.currentLevel == 1) {
-            TVInputManager.Instance.init(nodes, 1);
+            TVInputManager.Instance.init(nodes, 0);
         }
         else {
             TVInputManager.Instance.init(nodes, -1);
@@ -277,8 +278,9 @@ export default class Gameplay extends cc.Component {
             for (let i = 0; i < _optionParent.children.length; i++) {
                 _optionParent.children[i].setPosition(_laypout1posX[i], _laypout1posY[i]);
             }
-            if (startGame.Instance.currentLevel == 5) {
-                let _laypout1posY: number[] = [-150, 100, -100, 150];
+            if (startGame.Instance.currentLevel == 2 || startGame.Instance.currentLevel == 3) {
+                let _laypout1posX: number[] = [-450, 24, 480];
+                let _laypout1posY: number[] = [-210, 106, -20];
                 for (let i = 0; i < _optionParent.children.length; i++) {
                     _optionParent.children[i].setPosition(_laypout1posX[i], _laypout1posY[i]);
                 }
@@ -313,30 +315,60 @@ export default class Gameplay extends cc.Component {
             }
         }
         if (correct) {
+
             this.canTouch = false;
             TVInputManager.Instance.setCanSelect(false);
+
             this.correctCounter++;
+
             console.log("correctAnswer--" + startGame.Instance.currentLevel);
+
             cc.audioEngine.playEffect(this.positive_audio, false);
+
             cc.tween(node)
                 .to(0.8, { y: 1200 }, { easing: "sineInOut" })
                 .call(() => {
+
                     node.active = false;
-                    if (this.correctCounter < this.correctAnswer.length) {
-                        let clip = this.reiterationAudio[audioNum] || this.reiterationAudio[0];
+
+                    // Get corresponding reiteration VO
+                    const audioIndex = this.correctCounter - 1;
+
+                    const clip = this.reiterationAudio[audioIndex]
+                        || this.reiterationAudio[0];
+
+                    // Play VO every time a correct answer is selected
+                    if (clip) {
                         cc.audioEngine.playEffect(clip, false);
-                        this.scheduleOnce(() => {
+                    }
+
+                    // Wait for VO to finish
+                    const voDuration = clip ? clip.duration : 0;
+
+                    this.scheduleOnce(() => {
+
+                        if (this.correctCounter < this.correctAnswer.length) {
+
                             this.canTouch = true;
                             TVInputManager.Instance.setCanSelect(true);
-                        }, 0.5);
-                    }
-                    else {
-                        cc.tween(this.options).bezierTo(1, cc.v2(-100, 300), cc.v2(0, 0), cc.v2(100, -1200))
-                            .call(() => {
-                                this.LoadNextQuestion();
-                            })
-                            .start();
-                    }
+
+                        } else {
+
+                            cc.tween(this.options)
+                                .bezierTo(
+                                    1,
+                                    cc.v2(-100, 300),
+                                    cc.v2(0, 0),
+                                    cc.v2(100, -1200)
+                                )
+                                .call(() => {
+                                    this.LoadNextQuestion();
+                                })
+                                .start();
+                        }
+
+                    }, voDuration + 0.1);
+
                 })
                 .start();
         }

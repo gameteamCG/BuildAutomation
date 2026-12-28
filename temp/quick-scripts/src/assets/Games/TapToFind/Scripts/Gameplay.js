@@ -30,7 +30,7 @@ var __spreadArrays = (this && this.__spreadArrays) || function () {
     return r;
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-var ProgressBar_1 = require("../../../Framework/Prefabs/ProgressBar/Scripts/ProgressBar");
+var ProgressBar_1 = require("../../../Framework/Prefabs/Progressbar/Scripts/ProgressBar");
 var StartGame_1 = require("../../../Framework/Scripts/StartGame");
 var TVInputManager_1 = require("./TVInputManager");
 var _a = cc._decorator, ccclass = _a.ccclass, property = _a.property;
@@ -297,7 +297,7 @@ var Gameplay = /** @class */ (function (_super) {
         });
         var nodes = __spreadArrays(optionButtons, [backBtn, soundBtn, musicBtn]).filter(function (n) { return !!n; });
         if (StartGame_1.default.Instance.currentLevel == 1) {
-            TVInputManager_1.default.Instance.init(nodes, 1);
+            TVInputManager_1.default.Instance.init(nodes, 0);
         }
         else {
             TVInputManager_1.default.Instance.init(nodes, -1);
@@ -323,10 +323,11 @@ var Gameplay = /** @class */ (function (_super) {
             for (var i = 0; i < _optionParent.children.length; i++) {
                 _optionParent.children[i].setPosition(_laypout1posX[i], _laypout1posY[i]);
             }
-            if (StartGame_1.default.Instance.currentLevel == 5) {
-                var _laypout1posY_1 = [-150, 100, -100, 150];
+            if (StartGame_1.default.Instance.currentLevel == 2 || StartGame_1.default.Instance.currentLevel == 3) {
+                var _laypout1posX_1 = [-450, 24, 480];
+                var _laypout1posY_1 = [-210, 106, -20];
                 for (var i = 0; i < _optionParent.children.length; i++) {
-                    _optionParent.children[i].setPosition(_laypout1posX[i], _laypout1posY_1[i]);
+                    _optionParent.children[i].setPosition(_laypout1posX_1[i], _laypout1posY_1[i]);
                 }
             }
         }
@@ -368,21 +369,30 @@ var Gameplay = /** @class */ (function (_super) {
                 .to(0.8, { y: 1200 }, { easing: "sineInOut" })
                 .call(function () {
                 node.active = false;
-                if (_this.correctCounter < _this.correctAnswer.length) {
-                    var clip = _this.reiterationAudio[audioNum] || _this.reiterationAudio[0];
+                // Get corresponding reiteration VO
+                var audioIndex = _this.correctCounter - 1;
+                var clip = _this.reiterationAudio[audioIndex]
+                    || _this.reiterationAudio[0];
+                // Play VO every time a correct answer is selected
+                if (clip) {
                     cc.audioEngine.playEffect(clip, false);
-                    _this.scheduleOnce(function () {
+                }
+                // Wait for VO to finish
+                var voDuration = clip ? clip.duration : 0;
+                _this.scheduleOnce(function () {
+                    if (_this.correctCounter < _this.correctAnswer.length) {
                         _this.canTouch = true;
                         TVInputManager_1.default.Instance.setCanSelect(true);
-                    }, 0.5);
-                }
-                else {
-                    cc.tween(_this.options).bezierTo(1, cc.v2(-100, 300), cc.v2(0, 0), cc.v2(100, -1200))
-                        .call(function () {
-                        _this.LoadNextQuestion();
-                    })
-                        .start();
-                }
+                    }
+                    else {
+                        cc.tween(_this.options)
+                            .bezierTo(1, cc.v2(-100, 300), cc.v2(0, 0), cc.v2(100, -1200))
+                            .call(function () {
+                            _this.LoadNextQuestion();
+                        })
+                            .start();
+                    }
+                }, voDuration + 0.1);
             })
                 .start();
         }
