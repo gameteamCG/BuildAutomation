@@ -1,7 +1,7 @@
 {
   "additionalData": {
     "GameID": "Uses of air_Term 2 - Grade 1 (EVS)_R7_T2",
-    "totalLevel": "5",
+    "totalLevel": "6",
     "TitleImageName": "title.png",
     "introBgName": "Bg.png",
     "bgmMusicName": "BGM.mp3",
@@ -88,6 +88,22 @@
       ],
       "correctAudioName": "R5.mp3",
       "correctAnswerNum": "3"
+    },
+    {
+      "questionText": "Sound 'ue'",
+      "questionImageName": "1.png",
+      "questionAudioName": "L1.mp3",
+      "shouldPlayQuestionAudio": true,
+      "commonOptionImageName": "panel.png",
+      "isOptionText": false,
+      "numberOfOptions": 3,
+      "options": [
+        "6.png",
+        "w6.png",
+        "w3.png"
+      ],
+      "correctAudioName": "R6.mp3",
+      "correctAnswerNum": "1"
     }
   ]
 }

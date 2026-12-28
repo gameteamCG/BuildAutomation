@@ -3083,7 +3083,7 @@
       "__uuid__": "c5492fd5-ca57-4057-8ad3-32cbfecb06ab"
     },
     "volume": 0.08,
-    "NextSceneName": "Intro",
+    "NextSceneName": "1",
     "isAgeParameterNeeded": false,
     "LevelAgeParameters": [],
     "playBtn_audio": {

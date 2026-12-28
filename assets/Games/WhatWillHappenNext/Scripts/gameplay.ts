@@ -1,6 +1,7 @@
 
 import Jockey from "../../../Framework/Jockeys/Scripts/Jockey";
-import ProgressBar from "../../../Framework/Prefabs/ProgressBar/Scripts/ProgressBar";
+import ProgressBar from "../../../Framework/Prefabs/Progressbar/Scripts/ProgressBar";
+
 import startGame from "../../../Framework/Scripts/StartGame";
 import globalVariables from "./globalVariables";
 
@@ -55,7 +56,7 @@ export default class NewClass extends cc.Component {
     correctAudio: cc.AudioClip = null;
 
     private optionsNode: cc.Node = null;
-    answerText = ["barbeque", "rescue", "argue", "queue", "clue"]
+    answerText = ["queue", "glue", "blue", "statue", "tissue", "clue"]
 
     private questionBoxPosY: number = 0;
 
