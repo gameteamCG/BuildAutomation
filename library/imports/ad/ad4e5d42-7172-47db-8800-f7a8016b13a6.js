@@ -595,6 +595,7 @@ var NewClass = /** @class */ (function (_super) {
         cc.tween(_node).to(0.5, { y: 0 }, { easing: "sineInOut" }).start();
         this.scheduleOnce(function () {
             cc.audioEngine.playEffect(_this.positiveSound[0], false);
+            _this.playConfetti(_node);
             _this.scheduleOnce(function () {
                 ProgressBar_1.default.Instance.createStarTrails(6, _this.node);
                 _this.scheduleOnce(function () {
@@ -605,6 +606,14 @@ var NewClass = /** @class */ (function (_super) {
                 }, 1.5);
             }, 0.7);
         }, 0.5);
+    };
+    NewClass.prototype.playConfetti = function (_node) {
+        var confetti = this.node.getChildByName("confetti");
+        var world = _node.parent.convertToWorldSpaceAR(_node.getPosition());
+        confetti.setPosition(confetti.parent.convertToNodeSpaceAR(world));
+        confetti.zIndex = 100;
+        confetti.active = true;
+        confetti.getComponent(cc.Animation).play();
     };
     NewClass.prototype.callJockey = function () {
         var _this = this;

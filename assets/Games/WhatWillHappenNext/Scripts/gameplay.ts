@@ -686,6 +686,7 @@ export default class NewClass extends cc.Component {
     cc.tween(_node).to(0.5, { y: 0 }, { easing: "sineInOut" }).start();
     this.scheduleOnce(() => {
       cc.audioEngine.playEffect(this.positiveSound[0], false);
+      this.playConfetti(_node);
       this.scheduleOnce(() => {
         ProgressBar.Instance.createStarTrails(6, this.node);
         this.scheduleOnce(() => {
@@ -698,6 +699,15 @@ export default class NewClass extends cc.Component {
         }, 1.5);
       }, 0.7);
     }, 0.5);
+  }
+
+  playConfetti(_node: cc.Node) {
+    const confetti = this.node.getChildByName("confetti");
+    const world = _node.parent.convertToWorldSpaceAR(_node.getPosition());
+    confetti.setPosition(confetti.parent.convertToNodeSpaceAR(world));
+    confetti.zIndex = 100;
+    confetti.active = true;
+    confetti.getComponent(cc.Animation).play();
   }
 
   callJockey() {
