@@ -351,8 +351,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 1920,
-      "height": 1080
+      "width": 1921,
+      "height": 1081
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -429,10 +429,10 @@
     "alignMode": 1,
     "_target": null,
     "_alignFlags": 45,
-    "_left": -960,
-    "_right": -960,
-    "_top": -540,
-    "_bottom": -540,
+    "_left": -960.5,
+    "_right": -960.5,
+    "_top": -540.5,
+    "_bottom": -540.5,
     "_verticalCenter": 0,
     "_horizontalCenter": 0,
     "_isAbsLeft": true,
@@ -496,14 +496,14 @@
       "ctor": "Float64Array",
       "array": [
         0,
-        -100,
+        -256.544,
         0,
         0,
         0,
         0,
         1,
-        1,
-        1,
+        0.8,
+        0.8,
         0
       ]
     },
@@ -639,8 +639,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 350,
-      "height": 350
+      "width": 205,
+      "height": 299
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -652,7 +652,7 @@
       "ctor": "Float64Array",
       "array": [
         0,
-        0,
+        -84.344,
         0,
         0,
         0,
@@ -693,7 +693,7 @@
     "_dstBlendFactor": 771,
     "_spriteFrame": null,
     "_type": 0,
-    "_sizeMode": 0,
+    "_sizeMode": 2,
     "_fillType": 0,
     "_fillCenter": {
       "__type__": "cc.Vec2",

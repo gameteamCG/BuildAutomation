@@ -5,8 +5,8 @@
     "texture": "cb800be9-e5f5-46dd-adde-be788cffd02e",
     "atlas": "",
     "rect": [
-      143,
-      123,
+      0,
+      0,
       215,
       255
     ],
@@ -15,8 +15,8 @@
       0
     ],
     "originalSize": [
-      501,
-      501
+      215,
+      255
     ],
     "capInsets": [
       0,
