@@ -1,6 +1,8 @@
-import ProgressBar from "../../../Framework/Prefabs/ProgressBar/Scripts/ProgressBar";
+
+import ProgressBar from "../../../Framework/Prefabs/Progressbar/Scripts/ProgressBar";
 import startGame from "../../../Framework/Scripts/StartGame";
 import globalVariables from "./globalVariables";
+import TVInputManager from "./TVInputManager";
 
 const { ccclass, property } = cc._decorator;
 
@@ -80,6 +82,7 @@ export default class NewClass extends cc.Component {
     private canTouch: boolean = false;
     private answerArray: string[] = [];
     private maxLevel: number = 7;
+    isVisied: boolean = false;
     wrongAnswerCount: number = 0;
     star1Log: boolean = false;
     star2Log: boolean = false;
@@ -312,7 +315,7 @@ export default class NewClass extends cc.Component {
         //this.callThirdObjectIn();
 
         this.canTouch = false;
-
+        TVInputManager.Instance.setCanSelect(this.canTouch)
 
         this.callOptionIn();
 
@@ -373,63 +376,76 @@ export default class NewClass extends cc.Component {
 
 
 
+
     GenerateOptions() {
         let parentNode: cc.Node = this.node.getChildByName("Option");
+
         let rows = 2;
-        let columns: number = startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].options.length;
-        let offsetX: number = 50;
-        let offsetY: number = 50;
+        let columns: number = startGame.Instance.questions[
+            globalVariables.Instance.currentLevel - 1
+        ].options.length;
+
+        // Reduce spacing between cards
+        let offsetX: number = 20;
+        let offsetY: number = 15;
+
         let objWidth: number = 195;
         let objHeight: number = 295;
-        let totalWidth: number = columns * (objHeight + offsetX);
-        let totalHeight: number = rows * (objWidth + offsetX);
+
         let scaleFactor: number = 1;
 
-        let spacing: number = 0;
-        if (columns == 3) {
-            spacing = 50;
-        }
-        else if (columns == 4) {
-            spacing = 150;
-        }
-        else if (columns == 5) {
-            spacing = 200;
+        let totalWidth = columns * objWidth + (columns - 1) * offsetX;
+        let totalHeight = rows * objHeight + (rows - 1) * offsetY;
+
+        // Scale down if grid exceeds parent size
+        if (totalWidth > parentNode.width || totalHeight > parentNode.height) {
+            let scaleX = parentNode.width / totalWidth;
+            let scaleY = parentNode.height / totalHeight;
+
+            scaleFactor = Math.min(scaleX, scaleY, 1);
         }
 
+        objWidth *= scaleFactor;
+        objHeight *= scaleFactor;
+        offsetX *= scaleFactor;
+        offsetY *= scaleFactor;
 
-        if (totalHeight > parentNode.height || totalWidth > parentNode.width) {
-            if (totalWidth > parentNode.width) {
-                scaleFactor = parentNode.width / totalWidth;
-            }
-            if (totalHeight > parentNode.height) {
-                scaleFactor = parentNode.height / totalHeight;
-            }
-            offsetX = offsetX * scaleFactor;
-            offsetY = offsetY * scaleFactor;
-            objWidth = objWidth * scaleFactor;
-            objHeight = objHeight * scaleFactor;
-        }
-        let startX: number = -(columns * ((objWidth) + offsetX) / 4) - spacing;
-        let startY: number = (rows * ((objHeight) + offsetY) / 4);
-        let counter: number = 0;
+        // Calculate centered starting positions
+        let scaledTotalWidth = columns * objWidth + (columns - 1) * offsetX;
+        let scaledTotalHeight = rows * objHeight + (rows - 1) * offsetY;
+
+        let startX = -scaledTotalWidth / 2 + objWidth / 2;
+        let startY = scaledTotalHeight / 2 - objHeight / 2;
+
+        let counter = 0;
+
         for (let i = 0; i < rows; i++) {
             for (let j = 0; j < columns; j++) {
-                let option = cc.instantiate(this.node.getChildByName("template"));
+
+                let option = cc.instantiate(
+                    this.node.getChildByName("template")
+                );
+
                 option.setParent(parentNode);
                 option.setPosition(cc.v2(startX, startY));
                 option.scale = scaleFactor;
                 option.opacity = 255;
                 option.active = true;
+
                 counter++;
                 option.name = counter.toString();
-                startX += (objWidth) + offsetX;
+
+                startX += objWidth + offsetX;
                 option.opacity = 0;
             }
-            startY -= (objHeight) + offsetY;
-            startX = -(columns * ((objWidth) + offsetX) / 4) - spacing;
+
+            startY -= objHeight + offsetY;
+            startX = -scaledTotalWidth / 2 + objWidth / 2;
         }
+
         this.node.getChildByName("template").destroy();
     }
+
 
     callThirdObjectIn() {
         this.questionBoxPosY = this.node.getChildByName("questionPanel").y;
@@ -459,6 +475,9 @@ export default class NewClass extends cc.Component {
         this.scheduleOnce(() => {
             // this.moveCards();
             this.PlayQuestionAudio();
+            this.scheduleOnce(() => {
+                this.setupTVFocus("Option");
+            }, this.questionSound[0].duration + 0.5)
         }, 0.5);
     }
 
@@ -477,6 +496,7 @@ export default class NewClass extends cc.Component {
 
     PlayQuestionAudio() {
         this.canTouch = true;
+        TVInputManager.Instance.setCanSelect(this.canTouch)
         this.node.getChildByName("Option").children.forEach(element => {
             element.getComponent(cc.Button).interactable = false;
         });
@@ -555,6 +575,8 @@ export default class NewClass extends cc.Component {
         if (!this.canTouch) {
             return;
         }
+        // this.canTouch = false;
+        // TVInputManager.Instance.setCanSelect(this.canTouch)
         if (!this.isFirstClick) {
             this.isFirstClick = true;
             console.log("firstClick--" + globalVariables.Instance.currentLevel);
@@ -562,6 +584,7 @@ export default class NewClass extends cc.Component {
         if (globalVariables.Instance.currentLevel == 1) {
             this.node.getChildByName("hand").active = false;
         }
+        console.log("========", this.canTouch);
         cc.audioEngine.playEffect(this.SFXs[0], false);
         let _node = _event.target;
         if (this.cardTapped) {
@@ -571,6 +594,7 @@ export default class NewClass extends cc.Component {
             if (this.card1.children[3].name == this.card2.children[3].name && this.card1 != this.card2) {
                 cc.audioEngine.playEffect(this.SFXs[2], false);
                 this.canTouch = false;
+                TVInputManager.Instance.setCanSelect(this.canTouch)
                 this.node.getChildByName("Option").children.forEach(elem => {
                     elem.getComponent(cc.Button).interactable = false;
                 });
@@ -599,11 +623,13 @@ export default class NewClass extends cc.Component {
                             this.node.getChildByName("Panel").getChildByName(card1Name).destroy();
                             this.node.getChildByName("Panel").getChildByName(card2Name).destroy();
                             this.canTouch = true;
+                            TVInputManager.Instance.setCanSelect(this.canTouch)
                             this.node.getChildByName("Option").children.forEach(elem => {
                                 elem.getComponent(cc.Button).interactable = true;
                             });
                             if (this.correctAnswerCount == this.TotalOptions / 2) {
                                 this.canTouch = false;
+                                TVInputManager.Instance.setCanSelect(this.canTouch)
                                 this.node.getChildByName("Option").children.forEach(elem => {
                                     elem.getComponent(cc.Button).interactable = false;
                                 });
@@ -622,6 +648,7 @@ export default class NewClass extends cc.Component {
                     delay = 0;
                 }
                 this.canTouch = false;
+                TVInputManager.Instance.setCanSelect(this.canTouch)
                 this.node.getChildByName("Option").children.forEach(elem => {
                     elem.getComponent(cc.Button).interactable = false;
                 });
@@ -633,6 +660,7 @@ export default class NewClass extends cc.Component {
                     this.card2 = null;
                     cc.audioEngine.playEffect(this.SFXs[1], false);
                     this.canTouch = true;
+                    TVInputManager.Instance.setCanSelect(this.canTouch)
                     this.node.getChildByName("Option").children.forEach(elem => {
                         elem.getComponent(cc.Button).interactable = true;
                     });
@@ -1077,5 +1105,46 @@ export default class NewClass extends cc.Component {
     }
 
 
+    private setupTVFocus(activeContainerName: string) {
+        let backBtn = startGame.Instance.node.getChildByName("back");
+        let musicBtn = startGame.Instance.node.getChildByName("music");
+        let soundBtn = this.node.getChildByName("questionPanel").getChildByName("sound");
+        backBtn.scale = 1;
+        musicBtn.scale = 1;
+        let optionButtons = this.node.getChildByName(activeContainerName).children.filter(node => {
+            let btn = node.getComponent(cc.Button);
+            return node.active && node.opacity > 0 && (!btn || btn.interactable !== false);
+        });
+        let nodes = [...optionButtons, backBtn, soundBtn, musicBtn].filter(n => !!n);
+        if (globalVariables.Instance.currentLevel == 1 && !this.isVisied) {
+            this.isVisied = true;
+            TVInputManager.Instance.init(nodes, 0);
+        }
+        else {
+            TVInputManager.Instance.init(nodes, -1);
+        }
+        TVInputManager.Instance.setCanSelect(this.canTouch);
+    }
 
+    private setupTVFocus2() {
+        TVInputManager.Instance.callEnd();
+        let backBtn = startGame.Instance.node.getChildByName("back");
+        let musicBtn = startGame.Instance.node.getChildByName("music");
+        backBtn.scale = 1;
+        musicBtn.scale = 1;
+        let nodes = [backBtn, musicBtn].filter(n => !!n);
+        TVInputManager.Instance.init(nodes, -1);
+        TVInputManager.Instance.setCanSelect(this.canTouch);
+    }
+
+    playQues(_event: cc.Button) {
+        cc.audioEngine.stopAllEffects();
+        cc.audioEngine.playEffect(this.questionSound[0], false);
+        _event.target.getComponent(cc.Button).interactable = false;
+        this.scheduleOnce(() => {
+            _event.target.getComponent(cc.Button).interactable = true;
+            _event.target.scale = 1;
+            this.setupTVFocus("Option");
+        }, this.questionSound[0].duration)
+    }
 }

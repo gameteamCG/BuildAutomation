@@ -1201,7 +1201,7 @@
       "ctor": "Float64Array",
       "array": [
         0,
-        0,
+        -66.53,
         0,
         0,
         0,
@@ -1240,7 +1240,7 @@
         "__id__": 28
       }
     ],
-    "_active": false,
+    "_active": true,
     "_components": [
       {
         "__id__": 32
@@ -1273,14 +1273,14 @@
       "ctor": "Float64Array",
       "array": [
         0,
-        388.449,
+        356.878,
         0,
         0,
         0,
         0,
         1,
-        1,
-        1,
+        0.7,
+        0.7,
         1
       ]
     },
@@ -1335,7 +1335,7 @@
       "ctor": "Float64Array",
       "array": [
         0,
-        -90,
+        -81.231,
         0,
         0,
         0,
@@ -1374,10 +1374,10 @@
     ],
     "_srcBlendFactor": 770,
     "_dstBlendFactor": 771,
-    "_string": "",
-    "_N$string": "",
-    "_fontSize": 80,
-    "_lineHeight": 130,
+    "_string": "स्वर",
+    "_N$string": "स्वर",
+    "_fontSize": 100,
+    "_lineHeight": 120,
     "_enableWrapText": true,
     "_N$file": {
       "__uuid__": "bb7960c3-dbee-4b89-96c2-b87b44b80bfa"
@@ -1422,8 +1422,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 70,
-      "height": 70
+      "width": 80,
+      "height": 80
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -1475,7 +1475,7 @@
     "_srcBlendFactor": 770,
     "_dstBlendFactor": 771,
     "_spriteFrame": {
-      "__uuid__": "084840f0-dea1-4c20-9009-fc623ae3be8c"
+      "__uuid__": "78273d93-bf44-41ed-bd3b-2185da2bc93e"
     },
     "_type": 0,
     "_sizeMode": 0,
@@ -1510,8 +1510,8 @@
     ],
     "_N$interactable": true,
     "_N$enableAutoGrayEffect": false,
-    "_N$transition": 3,
-    "transition": 3,
+    "_N$transition": 1,
+    "transition": 1,
     "_N$normalColor": {
       "__type__": "cc.Color",
       "r": 255,
@@ -1594,7 +1594,7 @@
       "__uuid__": "5b029168-d7fb-46ee-bb27-2327bfaa25f7"
     },
     "_type": 0,
-    "_sizeMode": 1,
+    "_sizeMode": 2,
     "_fillType": 0,
     "_fillCenter": {
       "__type__": "cc.Vec2",
@@ -1603,7 +1603,7 @@
     },
     "_fillStart": 0,
     "_fillRange": 0,
-    "_isTrimmedMode": true,
+    "_isTrimmedMode": false,
     "_atlas": null,
     "_id": "77ZJF5LlZAGYMGGkFuEUTn"
   },
@@ -1618,7 +1618,7 @@
     "leftOffset": 0,
     "rightOffset": 0,
     "bottomOffset": 0,
-    "topOffset": -220,
+    "topOffset": -120,
     "_id": "d58iKDo8tHjLq7MMU353ki"
   },
   {
