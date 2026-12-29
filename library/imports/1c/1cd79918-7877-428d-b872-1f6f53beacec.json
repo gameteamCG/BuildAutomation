@@ -1,0 +1,28 @@
+{
+  "__type__": "cc.SpriteFrame",
+  "content": {
+    "name": "SoundButton",
+    "texture": "c7a391a2-0546-4d41-8706-0bdab601794d",
+    "atlas": "",
+    "rect": [
+      59,
+      80,
+      382,
+      358
+    ],
+    "offset": [
+      0,
+      -9
+    ],
+    "originalSize": [
+      500,
+      500
+    ],
+    "capInsets": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

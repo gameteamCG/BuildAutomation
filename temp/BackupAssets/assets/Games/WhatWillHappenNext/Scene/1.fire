@@ -837,8 +837,8 @@
       "__type__": "TypedArray",
       "ctor": "Float64Array",
       "array": [
-        -185,
-        -185,
+        -147.185,
+        -128.278,
         0,
         0,
         0,
@@ -1553,8 +1553,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 70,
-      "height": 70
+      "width": 90,
+      "height": 90
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -1606,7 +1606,7 @@
     "_srcBlendFactor": 770,
     "_dstBlendFactor": 771,
     "_spriteFrame": {
-      "__uuid__": "084840f0-dea1-4c20-9009-fc623ae3be8c"
+      "__uuid__": "1cd79918-7877-428d-b872-1f6f53beacec"
     },
     "_type": 0,
     "_sizeMode": 0,
