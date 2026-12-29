@@ -26,7 +26,7 @@
           "1_oval_leaf.png",
           "1_oval_mirror.png",
           "hat.png",
-          "wrongoption2.png"
+          "wrongoption3.png"
         ],
         "correctAudios": [
           "1_leaf.mp3",
@@ -83,7 +83,7 @@
         "isOptionText": false,
         "numberOfOptions": 4,
         "options": [
-          "wrongoption2.png",
+          "wrongoption4.png",
           "4_plate.png",
           "4_tub.png",
           "wrongoption3.png"

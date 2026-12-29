@@ -1,5 +1,6 @@
 import Jockey from "../../../Framework/Jockeys/Scripts/Jockey";
-import ProgressBar from "../../../Framework/Prefabs/ProgressBar/Scripts/ProgressBar";
+import ProgressBar from "../../../Framework/Prefabs/Progressbar/Scripts/ProgressBar";
+
 import startGame from "../../../Framework/Scripts/StartGame";
 import globalVariables from "./globalVariables";
 
@@ -713,7 +714,7 @@ export default class NewClass extends cc.Component {
     }
   }
 
-  OnButtonClick(_event: cc.Event) {}
+  OnButtonClick(_event: cc.Event) { }
 
   TouchStart(_node: cc.Node) {
     console.log("touchStart");
@@ -879,7 +880,7 @@ export default class NewClass extends cc.Component {
     this.node.getChildByName("QuestionBox").getChildByName(imgName).scale =
       this.node.getChildByName("QuestionBox").getChildByName(imgName).scale -
       this.node.getChildByName("QuestionBox").getChildByName(imgName).scale *
-        0.2;
+      0.2;
     cc.tween(this.node.getChildByName("QuestionBox").getChildByName(imgName))
       .bezierTo(
         1,
