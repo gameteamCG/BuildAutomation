@@ -1939,7 +1939,7 @@
     "_srcBlendFactor": 770,
     "_dstBlendFactor": 771,
     "_spriteFrame": {
-      "__uuid__": "084840f0-dea1-4c20-9009-fc623ae3be8c"
+      "__uuid__": "90a68c79-96be-44cf-95a5-b1a01132e02d"
     },
     "_type": 0,
     "_sizeMode": 0,
@@ -2376,7 +2376,7 @@
         "__uuid__": "d7a77a6a-0796-41f2-8393-3e7736aeb611"
       },
       {
-        "__uuid__": "139ef1ca-93db-4392-a7c9-951543d0fc35"
+        "__uuid__": "0c368f71-ff36-47d9-9545-a3dede6d8fb9"
       }
     ],
     "negativeAudio": [
@@ -2399,7 +2399,7 @@
         "__uuid__": "9582c055-d4ac-4ffe-81f8-66a3447ce8bd"
       },
       {
-        "__uuid__": "6508ac3d-d101-47e5-8840-ab13b2369c9a"
+        "__uuid__": "22bef917-e5ff-4be2-a45e-4a42196091a5"
       }
     ],
     "defaultMat": {

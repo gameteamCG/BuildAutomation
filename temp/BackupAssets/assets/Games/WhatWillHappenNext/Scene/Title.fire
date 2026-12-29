@@ -1193,7 +1193,7 @@
       "__uuid__": "50730560-5cdf-443e-a2d1-976d6dc2898e"
     },
     "_type": 0,
-    "_sizeMode": 2,
+    "_sizeMode": 0,
     "_fillType": 0,
     "_fillCenter": {
       "__type__": "cc.Vec2",
@@ -1392,7 +1392,7 @@
       "__uuid__": "1334eaf7-d59b-4e6d-a251-1c4b3625a4c2"
     },
     "_type": 0,
-    "_sizeMode": 2,
+    "_sizeMode": 0,
     "_fillType": 0,
     "_fillCenter": {
       "__type__": "cc.Vec2",
