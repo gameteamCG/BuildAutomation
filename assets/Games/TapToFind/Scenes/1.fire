@@ -2732,8 +2732,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 80,
-      "height": 80
+      "width": 90,
+      "height": 90
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -2785,7 +2785,7 @@
     "_srcBlendFactor": 770,
     "_dstBlendFactor": 771,
     "_spriteFrame": {
-      "__uuid__": "308a0845-ce88-4166-bcf9-6156b03cccc9"
+      "__uuid__": "34f0f27f-5fb8-4c94-9407-3a8df617b370"
     },
     "_type": 0,
     "_sizeMode": 0,
@@ -3085,6 +3085,9 @@
     },
     "negative_audio": {
       "__uuid__": "f85ba194-a1c6-4989-8407-5a0b353d8529"
+    },
+    "fall_audio": {
+      "__uuid__": "6ff1e77e-356c-496b-9490-de43babdc50e"
     },
     "_id": "1eLb3fv5xBood9rsHUrTmd"
   },
