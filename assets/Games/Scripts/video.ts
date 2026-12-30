@@ -703,7 +703,7 @@ export default class video extends cc.Component {
 
         if (this.currentQuestion == 1 && !this.isVisited) {
             this.isVisited = true;
-            TVInputManager.Instance.init(nodes, 0);
+            TVInputManager.Instance.init(nodes, 1);
         } else {
             TVInputManager.Instance.init(nodes, -1);
         }
@@ -850,6 +850,7 @@ export default class video extends cc.Component {
                 if (i <= (this.questions[this.currentQuestion].optionImgs.length - 1)) {
                     element.active = true;
                     element.getChildByName("img").getComponent(cc.Sprite).spriteFrame = this.questions[this.currentQuestion].optionImgs[i];
+                    element.getChildByName("img").scale = 0.9
                     element.getChildByName("text").active = false;
                     element.getChildByName("img").active = true;
                 }

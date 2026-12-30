@@ -666,7 +666,7 @@ var video = /** @class */ (function (_super) {
         //console.log("setupTVFocus3:", nodes.map(n => n.name));
         if (this.currentQuestion == 1 && !this.isVisited) {
             this.isVisited = true;
-            TVInputManager_1.default.Instance.init(nodes, 0);
+            TVInputManager_1.default.Instance.init(nodes, 1);
         }
         else {
             TVInputManager_1.default.Instance.init(nodes, -1);
@@ -816,6 +816,7 @@ var video = /** @class */ (function (_super) {
                 if (i_2 <= (_this.questions[_this.currentQuestion].optionImgs.length - 1)) {
                     element.active = true;
                     element.getChildByName("img").getComponent(cc.Sprite).spriteFrame = _this.questions[_this.currentQuestion].optionImgs[i_2];
+                    element.getChildByName("img").scale = 0.9;
                     element.getChildByName("text").active = false;
                     element.getChildByName("img").active = true;
                 }
