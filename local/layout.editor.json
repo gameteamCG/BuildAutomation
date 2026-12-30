@@ -5,21 +5,21 @@
       "main": true,
       "url": "app://editor/index.html",
       "windowType": "dockable",
-      "x": 0,
-      "y": 0,
-      "width": 1366,
-      "height": 720,
+      "x": -8,
+      "y": -8,
+      "width": 1552,
+      "height": 832,
       "layout": {
         "type": "dock-h",
         "children": [
           {
-            "width": 316,
-            "height": 602,
+            "width": 359.7375183105469,
+            "height": 714.6000366210938,
             "type": "dock-v",
             "children": [
               {
-                "width": 316,
-                "height": 301,
+                "width": 359.7375183105469,
+                "height": 357.5874938964844,
                 "type": "panel",
                 "active": 0,
                 "children": [
@@ -27,8 +27,8 @@
                 ]
               },
               {
-                "width": 316,
-                "height": 298,
+                "width": 359.7375183105469,
+                "height": 354.01251220703125,
                 "type": "panel",
                 "active": 0,
                 "children": [
@@ -38,13 +38,13 @@
             ]
           },
           {
-            "width": 644,
-            "height": 602,
+            "width": 733.125,
+            "height": 714.6000366210938,
             "type": "dock-v",
             "children": [
               {
-                "width": 644,
-                "height": 301,
+                "width": 733.125,
+                "height": 357.5874938964844,
                 "type": "panel",
                 "active": 0,
                 "children": [
@@ -52,8 +52,8 @@
                 ]
               },
               {
-                "width": 644,
-                "height": 298,
+                "width": 733.125,
+                "height": 354.01251220703125,
                 "type": "panel",
                 "active": 2,
                 "children": [
@@ -65,8 +65,8 @@
             ]
           },
           {
-            "width": 384,
-            "height": 602,
+            "width": 437.13751220703125,
+            "height": 714.6000366210938,
             "type": "panel",
             "active": 0,
             "children": [
@@ -89,7 +89,8 @@
         "node-library"
       ]
     },
-    " common-asset-worker-worker": {}
+    " common-asset-worker-worker": {},
+    "window-1798609405415": {}
   },
   "panels": {
     "project-settings": {
@@ -107,8 +108,8 @@
     "builder": {
       "x": -8,
       "y": -8,
-      "width": 1382,
-      "height": 736
+      "width": 1552,
+      "height": 832
     }
   },
   "panelLabelWidth": {}
