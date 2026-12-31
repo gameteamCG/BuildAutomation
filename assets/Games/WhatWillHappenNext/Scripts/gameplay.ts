@@ -142,24 +142,24 @@ export default class NewClass extends cc.Component {
         this.TotalOptions = startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].numberOfOptions;
 
         this.optionsNode = this.node.getChildByName("Option");
-        this.optionsNode.zIndex = 1; // black line aur options canopy ke peeche rahenge
+        this.optionsNode.zIndex = 1;
         this.node.getChildByName("QuestionBox").zIndex = 1;
 
-        let canopyNode = this.node.getChildByName("canopy"); // apna exact canopy node name daalein
+        let canopyNode = this.node.getChildByName("canopy");
         if (canopyNode) {
-            canopyNode.zIndex = 2; // canopy black line ke upar dikhegi
+            canopyNode.zIndex = 2;
         }
 
-        this.node.getChildByName("questionPanel").zIndex = 3; // questionPanel canopy ke upar rahega
+        this.node.getChildByName("questionPanel").zIndex = 3;
 
         let eggPlantNode = this.node.getChildByName("EggPlantChar");
         if (eggPlantNode) {
-            eggPlantNode.zIndex = 4; // baingan character boxes ke aage dikhega
+            eggPlantNode.zIndex = 4;
         }
 
         let handNode = this.node.getChildByName("hand");
         if (handNode) {
-            handNode.zIndex = 5; // hand sabse aage (upar) dikhega
+            handNode.zIndex = 5;
         }
 
         if (startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].isOptionBG) {
@@ -433,15 +433,15 @@ export default class NewClass extends cc.Component {
                     objScale = 1.25;
                 }
                 else if (startGame.Instance.templateType == "TapToCollect") {
-                    objScale = 0.65; // pehle 0.5 tha
+                    objScale = 0.65;
                 }
                 else {
-                    objScale = 0.85; // pehle 0.7 tha
+                    objScale = 0.85;
                 }
 
                 if (!this.isOptionBG) {
                     this.node.getChildByName("Option").children.forEach((element) => {
-                        element.getChildByName("img").scale = 1.6; // pehle 1.4 tha
+                        element.getChildByName("img").scale = 1.6;
                     });
                 }
                 cc.tween(this.node.getChildByName("Option").getChildByName(i.toString()))
@@ -458,7 +458,6 @@ export default class NewClass extends cc.Component {
     callOptionOutFromObject() {
         let delay: number = 0.5;
         for (let i = 1; i <= this.node.getChildByName("Option").children.length; i++) {
-            // console.log("New i", i, this.positionArray.length);
             this.node.getChildByName("Option").children[i - 1].scale = 0;
             this.node.getChildByName("Option").children[i - 1].opacity = 255;
             this.node.getChildByName("Option").children[i - 1].setPosition(0 - 100, this.node.getChildByName("QuestionBox").getPosition().y - 100);
@@ -489,8 +488,6 @@ export default class NewClass extends cc.Component {
 
     PlayQuestionAudio() {
         this.canTouch = false;
-
-        //console.log("Jockey coming");
         this.currentJcokey.active = true;
         if (startGame.Instance.jockeyName != "tlc" && startGame.Instance.jockeyName != "supercub") {
             if (startGame.Instance.questions[globalVariables.Instance.currentLevel - 1].shouldPlayQuestionAudio) {
@@ -498,7 +495,6 @@ export default class NewClass extends cc.Component {
             }
             this.canTouch = true;
             if (globalVariables.Instance.currentLevel == 1) {
-                //console.log("answerArray : ", this.answerArray[0])
                 let hand = this.node.getChildByName("hand");
                 hand.setParent(this.node.getChildByName("Option").getChildByName(this.answerArray[0]));
                 hand.setPosition(0, -70);
@@ -569,11 +565,9 @@ export default class NewClass extends cc.Component {
         let _node = _event.target;
         let iscorrect: boolean = false;
         for (let i = 0; i < this.answerArray.length; i++) {
-            //console.log("this.answerArray[i]--" + this.answerArray[0], _node.name);
             if (_node.name == this.answerArray[i]) {
                 iscorrect = true;
                 this.isDone[parseInt(_node.name) - 1] = true;
-                //console.log("iscorrect--");
                 break;
             }
         }
@@ -581,7 +575,6 @@ export default class NewClass extends cc.Component {
             this.canTouch = false;
             cc.audioEngine.stopAllEffects();
             console.log("correctAnswer--" + globalVariables.Instance.currentLevel);
-            //this.destroyOption();
             cc.audioEngine.playEffect(this.popSound[0], false);
             this.callPositiveFeedback(_node);
         }
@@ -602,7 +595,6 @@ export default class NewClass extends cc.Component {
         else {
             this.scheduleOnce(() => {
                 globalVariables.Instance.currentLevel++;
-                // cc.director.loadScene(globalVariables.Instance.currentLevel.toString());
                 cc.director.loadScene("1");
             }, this.positiveAudio[0].duration - 0.5)
         }
@@ -625,11 +617,9 @@ export default class NewClass extends cc.Component {
 
     callPositiveRection(_node: cc.Node) {
         _node.getChildByName("bg").getComponent(cc.Sprite).spriteFrame = this.extraImg;
-        //console.log("correctAudio--" + this.correctAudio.name);
         cc.audioEngine.playEffect(this.correctAudio[parseInt(_node.name) - 1], false);
         console.log("---------------")
 
-        // cc.tween(_node).to(0.5, { scale: 1.5, x: 0, y: 0 }, { easing: "sineInOut" }).start();
         cc.tween(_node).to(0.5, { width: 400, height: 400 }, { easing: "sineInOut" }).start();
         cc.tween(_node.children[0]).to(0.5, { width: 320, height: 320 }, { easing: "sineInOut" }).start();
         cc.tween(_node.children[0]).to(0.5, { scale: 1 }, { easing: "sineInOut" }).start();
@@ -813,12 +803,9 @@ export default class NewClass extends cc.Component {
         else if (startGame.Instance.jockeyName == "stallion") {
             anim = ["positive_1", "positive_2", "positive_3", "positive_4"];
         }
-        // console.log("anim length = ", anim.length);
         let currentClipNum: number = this.getRandomNumber(0, anim.length - 1);
-        // console.log("currentClipNum = ", currentClipNum);
         let pos: number[] = [-1200, 1200];
         let jockeytween: number[] = [-350, 350];
-        //console.log("characterAppear--Podar_Jumbo");
         if (globalVariables.Instance.currentLevel % 2 == 0 && startGame.Instance.jockeyName == "stallion") {
             this.currentJcokey.scaleX = -0.65;
         }
@@ -850,7 +837,6 @@ export default class NewClass extends cc.Component {
                             this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, "idle", true);
                         }
                     }
-                    //console.log("characterDisappear--Podar_Jumbo");
                     this.callNextLevel();
                 }, this.positiveAudio[currentClipNum].duration);
             }, 0.5);
@@ -859,7 +845,6 @@ export default class NewClass extends cc.Component {
             this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, anim[currentClipNum], false);
             cc.audioEngine.playEffect(this.positiveAudio[currentClipNum], false);
             this.scheduleOnce(() => {
-                //bird flying out sound
                 this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, "intro_out", false);
                 cc.audioEngine.playEffect(this.tlc_birdFlying, false);
                 this.scheduleOnce(() => {
@@ -885,7 +870,6 @@ export default class NewClass extends cc.Component {
                         this.scheduleOnce(() => {
                             this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, "run", false);
                             cc.tween(this.currentJcokey).to(2, { x: -1000 }).start();
-                            //console.log("characterDisappear--Podar_Jumbo");
                             this.callNextLevel();
                         }, this.currentJcokey.getComponent(sp.Skeleton).findAnimation(anim[currentClipNum] + "_end").duration)
                     }, this.positiveAudio[currentClipNum].duration);
@@ -898,7 +882,6 @@ export default class NewClass extends cc.Component {
                 this.scheduleOnce(() => {
                     this.currentJcokey.getComponent(sp.Skeleton).setAnimation(0, "run", false);
                     cc.tween(this.currentJcokey).to(2, { x: -1000 }).start();
-                    //console.log("characterDisappear--Podar_Jumbo");
                     this.callNextLevel();
                 }, this.positiveAudio[currentClipNum].duration);
             }
@@ -1087,17 +1070,14 @@ export default class NewClass extends cc.Component {
         for (let i = 0; i < optionNodes.length; i++) {
             let option = optionNodes[i];
 
-            // Calculate the scale factor for the option
             let optionScaleFactor = scaleFactor;
             if (optionNodes.length == 2 && startGame.Instance.templateType == "ObjectsTweenIn" && !this.isLastTween) {
                 optionScaleFactor = optionScaleFactor * 0.7;
             }
 
-            // Scale the option
             option.width *= optionScaleFactor;
             option.height *= optionScaleFactor;
 
-            // Calculate position based on anchor and scaled size
             let posX = accumulatedWidth + (option.width * option.anchorX);
             if (!this.isLastTween) {
                 option.x = posX - (optionsLayout.width * optionsLayout.anchorX);
@@ -1110,7 +1090,6 @@ export default class NewClass extends cc.Component {
             accumulatedWidth += option.width + paddingBetweenOptions;
             this.positionArray.push(option.getPosition());
 
-            // Scale and position children nodes proportionally
             for (let subChild of option.children) {
                 subChild.x *= optionScaleFactor;
                 subChild.y *= optionScaleFactor;
@@ -1152,7 +1131,6 @@ export default class NewClass extends cc.Component {
             }
         }
 
-        // console.log("positionArray--", this.positionArray);
     }
     OptionsLayoutVertical() {
         let optionsLayout = this.optionsNode;
@@ -1163,7 +1141,6 @@ export default class NewClass extends cc.Component {
         let totalHeight = 0;
         let maxWidth = 0;
 
-        // Calculate the total height and the maximum width of the options
         for (let i = 0; i < optionNodes.length; i++) {
             let option = optionNodes[i];
             let optionWidth = option.width;
