@@ -1,0 +1,28 @@
+{
+  "__type__": "cc.SpriteFrame",
+  "content": {
+    "name": "new_honey1",
+    "texture": "5c477fb5-fb13-4ea8-b40f-6c297d5a9fee",
+    "atlas": "",
+    "rect": [
+      64,
+      8,
+      291,
+      384
+    ],
+    "offset": [
+      8.5,
+      1.5
+    ],
+    "originalSize": [
+      402,
+      403
+    ],
+    "capInsets": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

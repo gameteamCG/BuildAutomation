@@ -1,0 +1,28 @@
+{
+  "__type__": "cc.SpriteFrame",
+  "content": {
+    "name": "new_bug1",
+    "texture": "0c925b1e-fe16-47e7-9e30-e57fe5ebfbad",
+    "atlas": "",
+    "rect": [
+      3,
+      17,
+      285,
+      233
+    ],
+    "offset": [
+      -1,
+      -3.5
+    ],
+    "originalSize": [
+      293,
+      260
+    ],
+    "capInsets": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

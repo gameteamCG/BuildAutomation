@@ -1,0 +1,28 @@
+{
+  "__type__": "cc.SpriteFrame",
+  "content": {
+    "name": "new_housefly2",
+    "texture": "b756b582-dcef-4e28-8f43-2692ff196e16",
+    "atlas": "",
+    "rect": [
+      0,
+      1,
+      102,
+      73
+    ],
+    "offset": [
+      -1,
+      0
+    ],
+    "originalSize": [
+      104,
+      75
+    ],
+    "capInsets": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

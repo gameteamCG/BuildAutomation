@@ -22,10 +22,18 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
     else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
     return c > 3 && r && Object.defineProperty(target, key, r), r;
 };
+var __spreadArrays = (this && this.__spreadArrays) || function () {
+    for (var s = 0, i = 0, il = arguments.length; i < il; i++) s += arguments[i].length;
+    for (var r = Array(s), k = 0, i = 0; i < il; i++)
+        for (var a = arguments[i], j = 0, jl = a.length; j < jl; j++, k++)
+            r[k] = a[j];
+    return r;
+};
 Object.defineProperty(exports, "__esModule", { value: true });
-var ProgressBar_1 = require("../../../Framework/Prefabs/ProgressBar/Scripts/ProgressBar");
+var ProgressBar_1 = require("../../../Framework/Prefabs/Progressbar/Scripts/ProgressBar");
 var StartGame_1 = require("../../../Framework/Scripts/StartGame");
 var globalVariables_1 = require("./globalVariables");
+var TVInputManager_1 = require("./TVInputManager");
 var _a = cc._decorator, ccclass = _a.ccclass, property = _a.property;
 var NewClass = /** @class */ (function (_super) {
     __extends(NewClass, _super);
@@ -63,6 +71,7 @@ var NewClass = /** @class */ (function (_super) {
         _this.greyMat = null;
         _this.isFirstClick = false;
         _this.canTouch = false;
+        _this.canPlay = false;
         _this.answerArray = [];
         _this.maxLevel = 7;
         _this.wrongAnswerCount = 0;
@@ -74,6 +83,16 @@ var NewClass = /** @class */ (function (_super) {
         _this.reiterationAudio = null;
         _this.optionsNode = null;
         _this.questionBoxPosY = 0;
+        // Brown board centre/size as a fraction of the visible screen
+        // (0,0 = bottom-left, 1,1 = top-right).
+        _this.BOARD_X = 0.852; // + moves right
+        _this.BOARD_Y = 0.457; // + moves up
+        _this.BOARD_WIDTH = 0.23;
+        _this.BOARD_HEIGHT = 0.62;
+        // How much of the box the option image may fill
+        _this.IMG_FILL_WIDTH = 0.62;
+        _this.IMG_FILL_HEIGHT = 0.6;
+        _this.boardCenter = cc.v2(0, 0);
         return _this;
     }
     // LIFE-CYCLE CALLBACKS:
@@ -122,6 +141,8 @@ var NewClass = /** @class */ (function (_super) {
         }
         this.optionsNode = this.node.getChildByName("Option");
         this.GenerateOptions();
+        if (TVInputManager_1.default.Instance)
+            TVInputManager_1.default.Instance.setCanSelect(false);
         this.maxLevel = StartGame_1.default.Instance.totalLevels;
         if (globalVariables_1.default.Instance.currentLevel == this.maxLevel) {
             cc.director.preloadScene("endScreen");
@@ -204,6 +225,7 @@ var NewClass = /** @class */ (function (_super) {
                             .getChildByName((i + 1).toString())
                             .getChildByName("img")
                             .getComponent(cc.Sprite).spriteFrame = spriteFrame;
+                        _this.fitOptionImage(_this.optionsNode.getChildByName((i + 1).toString()));
                     });
                 }
                 else {
@@ -262,6 +284,7 @@ var NewClass = /** @class */ (function (_super) {
                             .getChildByName((i + 1).toString())
                             .getChildByName("img")
                             .getComponent(cc.Sprite).spriteFrame = spriteFrame;
+                        _this.fitOptionImage(_this.optionsNode.getChildByName((i + 1).toString()));
                     });
                 }
                 else {
@@ -317,14 +340,21 @@ var NewClass = /** @class */ (function (_super) {
         return _number;
     };
     NewClass.prototype.GenerateOptions = function () {
+        var _this = this;
+        var _loop_3 = function (i) {
+            var option = cc.instantiate(this_3.node.getChildByName("template"));
+            option.name = (i + 1).toString();
+            option.setParent(this_3.node.getChildByName("Option"));
+            option.setPosition(cc.v2(0, 0));
+            option.opacity = 0;
+            // Smart TV remote "OK" press
+            option.on("tv-select", function () { return _this.handleOptionSelected(option); }, this_3);
+        };
+        var this_3 = this;
         for (var i = 0; i <
             StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1]
                 .numberOfOptions; i++) {
-            var option = cc.instantiate(this.node.getChildByName("template"));
-            option.name = (i + 1).toString();
-            option.setParent(this.node.getChildByName("Option"));
-            option.setPosition(cc.v2(0, 0));
-            option.opacity = 0;
+            _loop_3(i);
         }
         this.node.getChildByName("template").destroy();
     };
@@ -338,8 +368,6 @@ var NewClass = /** @class */ (function (_super) {
             .start();
         panel.getChildByName("text").getComponent(cc.Label).string =
             StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1].questionText;
-        this.OptionsLayoutVertical();
-        this.reverseOptionsLayout();
         var posX = -200;
         if (StartGame_1.default.Instance.jockeyName == "tlc" ||
             StartGame_1.default.Instance.jockeyName == "supercub") {
@@ -356,7 +384,6 @@ var NewClass = /** @class */ (function (_super) {
                 cc.tween(_this.node.getChildByName("QuestionBox"))
                     .to(0.5, { x: posX }, { easing: "sineInOut" })
                     .start();
-                _this.canTouch = true;
                 _this.callOptionIn();
             }, 1);
         }, 1);
@@ -369,14 +396,11 @@ var NewClass = /** @class */ (function (_super) {
     NewClass.prototype.callOptionIn = function () {
         var _this = this;
         var delay = 0.5;
-        if (StartGame_1.default.Instance.jockeyName == "tlc" ||
-            StartGame_1.default.Instance.jockeyName == "supercub") {
-            this.node.getChildByName("Option").setPosition(200, -70);
-        }
-        var _loop_3 = function (i) {
-            this_3.node.getChildByName("Option").children[i - 1].scale = 0;
-            this_3.node.getChildByName("Option").children[i - 1].opacity = 255;
-            this_3.scheduleOnce(function () {
+        this.layoutOptionsOnBoard();
+        var _loop_4 = function (i) {
+            this_4.node.getChildByName("Option").children[i - 1].scale = 0;
+            this_4.node.getChildByName("Option").children[i - 1].opacity = 255;
+            this_4.scheduleOnce(function () {
                 cc.audioEngine.playEffect(_this.popSound[0], false);
                 cc.tween(_this.node.getChildByName("Option").getChildByName(i.toString()))
                     .to(0.5, { scale: 1 }, { easing: "sineInOut" })
@@ -389,16 +413,14 @@ var NewClass = /** @class */ (function (_super) {
             }, delay);
             delay += 0.5;
         };
-        var this_3 = this;
+        var this_4 = this;
         for (var i = 1; i <= this.node.getChildByName("Option").children.length; i++) {
-            _loop_3(i);
+            _loop_4(i);
         }
     };
     NewClass.prototype.PlayQuestionAudio = function () {
         var _this = this;
-        this.node.getChildByName("Option").children.forEach(function (element) {
-            element.getComponent(cc.Button).interactable = false;
-        });
+        this.disableOptions();
         this.currentJcokey.active = true;
         if (StartGame_1.default.Instance.jockeyName != "tlc" &&
             StartGame_1.default.Instance.jockeyName != "supercub") {
@@ -406,18 +428,8 @@ var NewClass = /** @class */ (function (_super) {
                 .shouldPlayQuestionAudio) {
                 cc.audioEngine.playEffect(this.questionSound[0], false);
             }
-            this.node.getChildByName("Option").children.forEach(function (element) {
-                element.getComponent(cc.Button).interactable = true;
-            });
-            if (globalVariables_1.default.Instance.currentLevel == 1) {
-                var hand = this.node.getChildByName("hand");
-                console.log("answer array num = ", this.answerArray[0]);
-                hand.setParent(this.node.getChildByName("Option").getChildByName(this.answerArray[0]));
-                hand.setPosition(50, -50);
-                hand.angle = 30;
-                hand.setParentWithSamePos(this.node);
-                hand.getComponent(cc.Animation).play();
-            }
+            this.enableOptions();
+            this.showHand();
         }
         else if (StartGame_1.default.Instance.jockeyName == "tlc" ||
             StartGame_1.default.Instance.jockeyName == "supercub") {
@@ -435,20 +447,8 @@ var NewClass = /** @class */ (function (_super) {
                 .setAnimation(0, intoAnim, false);
             this.scheduleOnce(function () {
                 if (!StartGame_1.default.Instance.questions[globalVariables_1.default.Instance.currentLevel - 1].shouldPlayQuestionAudio) {
-                    _this.node.getChildByName("Option").children.forEach(function (element) {
-                        element.getComponent(cc.Button).interactable = true;
-                    });
-                    if (globalVariables_1.default.Instance.currentLevel == 1) {
-                        var hand = _this.node.getChildByName("hand");
-                        console.log("answer array num = ", _this.answerArray[0]);
-                        hand.setParent(_this.node
-                            .getChildByName("Option")
-                            .getChildByName(_this.answerArray[0]));
-                        hand.setPosition(50, -50);
-                        hand.angle = 30;
-                        hand.setParentWithSamePos(_this.node);
-                        hand.getComponent(cc.Animation).play();
-                    }
+                    _this.enableOptions();
+                    _this.showHand();
                 }
                 else {
                     cc.audioEngine.playEffect(_this.questionSound[0], false);
@@ -463,34 +463,51 @@ var NewClass = /** @class */ (function (_super) {
                             _this.currentJcokey
                                 .getComponent(sp.Skeleton)
                                 .setAnimation(0, "idle", true);
-                            _this.node.getChildByName("Option").children.forEach(function (element) {
-                                element.getComponent(cc.Button).interactable = true;
-                            });
-                            if (globalVariables_1.default.Instance.currentLevel == 1) {
-                                var hand = _this.node.getChildByName("hand");
-                                console.log("answer array num = ", _this.answerArray[0]);
-                                hand.setParent(_this.node
-                                    .getChildByName("Option")
-                                    .getChildByName(_this.answerArray[0]));
-                                hand.setPosition(50, -50);
-                                hand.angle = 30;
-                                hand.setParentWithSamePos(_this.node);
-                                hand.getComponent(cc.Animation).play();
-                            }
+                            _this.enableOptions();
+                            _this.showHand();
                         }, _this.currentJcokey.getComponent(sp.Skeleton).findAnimation("intro_end").duration);
                     }, _this.questionSound[0].duration);
                 }
             }, this.currentJcokey.getComponent(sp.Skeleton).findAnimation(intoAnim).duration);
         }
     };
-    NewClass.prototype.OnButtonClick = function (_event) {
-        var _this = this;
-        this.node.getChildByName("Option").children.forEach(function (elem) {
-            elem.getComponent(cc.Button).interactable = false;
+    NewClass.prototype.enableOptions = function () {
+        this.optionsNode.children.forEach(function (element) {
+            element.getComponent(cc.Button).interactable = true;
         });
-        if (!this.canTouch) {
+        this.canTouch = true;
+        this.canPlay = true;
+        this.setupTVFocus("Option");
+    };
+    NewClass.prototype.disableOptions = function () {
+        this.optionsNode.children.forEach(function (element) {
+            element.getComponent(cc.Button).interactable = false;
+        });
+        this.canPlay = false;
+        if (TVInputManager_1.default.Instance)
+            TVInputManager_1.default.Instance.setCanSelect(false);
+    };
+    NewClass.prototype.showHand = function () {
+        if (globalVariables_1.default.Instance.currentLevel != 1)
+            return;
+        var hand = this.node.getChildByName("hand");
+        hand.setParent(this.optionsNode.getChildByName(this.answerArray[0]));
+        hand.setPosition(50, -50);
+        hand.angle = 30;
+        hand.setParentWithSamePos(this.node);
+        hand.getComponent(cc.Animation).play();
+    };
+    // Touch / mouse click (Button click event)
+    NewClass.prototype.OnButtonClick = function (_event) {
+        this.handleOptionSelected(_event.target);
+    };
+    NewClass.prototype.handleOptionSelected = function (_node) {
+        var _this = this;
+        // also blocks a double call if touch and TV select both fire
+        if (!this.canTouch || !this.canPlay) {
             return;
         }
+        this.disableOptions();
         if (!this.isFirstClick) {
             this.isFirstClick = true;
             console.log("firstClick--" + globalVariables_1.default.Instance.currentLevel);
@@ -498,7 +515,6 @@ var NewClass = /** @class */ (function (_super) {
         if (globalVariables_1.default.Instance.currentLevel == 1) {
             this.node.getChildByName("hand").active = false;
         }
-        var _node = _event.target;
         if (_node.name == this.answerArray[0]) {
             cc.audioEngine.stopAllEffects();
             cc.audioEngine.playEffect(this.positiveSound[0], false);
@@ -519,7 +535,7 @@ var NewClass = /** @class */ (function (_super) {
         else {
             this.wrongAnswerCount++;
             console.log("wrongAnswer--" + globalVariables_1.default.Instance.currentLevel);
-            this.callNegativeRection(_node, _event);
+            this.callNegativeRection(_node);
         }
     };
     NewClass.prototype.callNextLevel = function () {
@@ -578,7 +594,9 @@ var NewClass = /** @class */ (function (_super) {
     };
     NewClass.prototype.callPositiveRection = function (_node) {
         var _this = this;
-        cc.tween(_node).to(0.5, { y: 0 }, { easing: "sineInOut" }).start();
+        cc.tween(_node)
+            .to(0.5, { y: this.boardCenter.y, scale: 1 }, { easing: "sineInOut" })
+            .start();
         this.scheduleOnce(function () {
             var wait = 0;
             if (_this.reiterationAudio) {
@@ -590,6 +608,7 @@ var NewClass = /** @class */ (function (_super) {
                 _this.node.getChildByName("Option").active = false;
                 _this.setNextScreen();
                 _this.node.getChildByName("nextScreen").active = true;
+                _this.node.getChildByName("new_panel").active = false;
                 cc.audioEngine.playEffect(_this.correctAudio, false);
                 _this.scheduleOnce(function () {
                     _this.node.getChildByName("confetti").setPosition(0, 0);
@@ -824,7 +843,7 @@ var NewClass = /** @class */ (function (_super) {
                 .getComponent(cc.Label).string = this.nextTexts[idx];
         }
     };
-    NewClass.prototype.callNegativeRection = function (_node, _event) {
+    NewClass.prototype.callNegativeRection = function (_node) {
         var _this = this;
         _node.children[0].getComponent(cc.Sprite).setMaterial(0, this.greyMat);
         cc.audioEngine.playEffect(this.negativeSound[0], false);
@@ -924,9 +943,7 @@ var NewClass = /** @class */ (function (_super) {
                             }
                         }
                         //console.log("characterDisappear--Podar_Jumbo");
-                        _this.node.getChildByName("Option").children.forEach(function (elem) {
-                            elem.getComponent(cc.Button).interactable = true;
-                        });
+                        _this.enableOptions();
                     }, _this.negativeAudio[currentClipNum].duration);
                 }, 0.5);
             }
@@ -939,9 +956,7 @@ var NewClass = /** @class */ (function (_super) {
                     _this.currentJcokey
                         .getComponent(sp.Skeleton)
                         .setAnimation(0, "idle", true);
-                    _this.node.getChildByName("Option").children.forEach(function (elem) {
-                        elem.getComponent(cc.Button).interactable = true;
-                    });
+                    _this.enableOptions();
                 }, _this.negativeAudio[currentClipNum].duration);
             }
             else if (StartGame_1.default.Instance.jockeyName == "supercub") {
@@ -965,9 +980,7 @@ var NewClass = /** @class */ (function (_super) {
                             _this.currentJcokey
                                 .getComponent(sp.Skeleton)
                                 .setAnimation(0, anim[currentClipNum] + "_end", false);
-                            _this.node.getChildByName("Option").children.forEach(function (elem) {
-                                elem.getComponent(cc.Button).interactable = true;
-                            });
+                            _this.enableOptions();
                             _this.scheduleOnce(function () {
                                 _this.currentJcokey
                                     .getComponent(sp.Skeleton)
@@ -985,9 +998,7 @@ var NewClass = /** @class */ (function (_super) {
                         _this.currentJcokey
                             .getComponent(sp.Skeleton)
                             .setAnimation(0, "idle", true);
-                        _this.node.getChildByName("Option").children.forEach(function (elem) {
-                            elem.getComponent(cc.Button).interactable = true;
-                        });
+                        _this.enableOptions();
                     }, _this.negativeAudio[currentClipNum].duration);
                 }
             }
@@ -1031,53 +1042,80 @@ var NewClass = /** @class */ (function (_super) {
             callback(spriteFrame);
         });
     };
-    NewClass.prototype.OptionsLayoutVertical = function () {
-        var optionsLayout = this.optionsNode;
-        var optionNodes = optionsLayout.children;
-        var paddingBetweenOptions = 10;
-        var totalHeight = 0;
-        var maxWidth = 0;
-        for (var i = 0; i < optionNodes.length; i++) {
-            var option = optionNodes[i];
-            var optionWidth = option.width;
-            var optionHeight = option.height;
-            totalHeight += optionHeight + paddingBetweenOptions;
-            if (optionWidth > maxWidth) {
-                maxWidth = optionWidth;
-            }
-        }
-        var availableHeight = optionsLayout.height;
-        var totalHeightWithPadding = totalHeight + (optionNodes.length - 1) * paddingBetweenOptions;
-        var scaleFactor = Math.min(1, availableHeight / totalHeightWithPadding);
-        var accumulatedHeight = 0;
-        for (var i = 0; i < optionNodes.length; i++) {
-            var option = optionNodes[i];
-            var optionScaleFactor = scaleFactor;
-            option.width *= optionScaleFactor;
-            option.height *= optionScaleFactor;
-            var posY = accumulatedHeight + option.height * option.anchorY;
-            option.y = posY - optionsLayout.height * optionsLayout.anchorY;
-            accumulatedHeight += option.height + paddingBetweenOptions;
-            for (var _i = 0, _a = option.children; _i < _a.length; _i++) {
-                var subChild = _a[_i];
-                subChild.x *= optionScaleFactor;
-                subChild.y *= optionScaleFactor;
-                subChild.width *= optionScaleFactor;
-                subChild.height *= optionScaleFactor;
-            }
-        }
-        optionsLayout.width = maxWidth * scaleFactor;
+    // Stacks the option boxes in the middle of the brown board
+    NewClass.prototype.layoutOptionsOnBoard = function () {
+        var _this = this;
+        var screen = cc.winSize;
+        var options = this.optionsNode.children;
+        var count = options.length;
+        if (!count)
+            return;
+        // stop any Layout / Widget on "Option" from moving the boxes again
+        var layout = this.optionsNode.getComponent(cc.Layout);
+        if (layout)
+            layout.enabled = false;
+        var widget = this.optionsNode.getComponent(cc.Widget);
+        if (widget)
+            widget.enabled = false;
+        var worldCenter = cc.v2(screen.width * this.BOARD_X, screen.height * this.BOARD_Y);
+        this.boardCenter = this.optionsNode.convertToNodeSpaceAR(worldCenter);
+        var boardWidth = screen.width * this.BOARD_WIDTH;
+        var boardHeight = screen.height * this.BOARD_HEIGHT;
+        var gap = boardHeight * 0.07;
+        var boxWidth = options[0].width;
+        var boxHeight = options[0].height;
+        // only shrink boxes, never enlarge them
+        var ratio = Math.min(1, (boardWidth * 0.85) / boxWidth, (boardHeight - gap * (count - 1)) / (boxHeight * count));
+        var width = boxWidth * ratio;
+        var height = boxHeight * ratio;
+        options.forEach(function (option, i) {
+            var sprite = option.getComponent(cc.Sprite);
+            if (sprite)
+                sprite.sizeMode = cc.Sprite.SizeMode.CUSTOM;
+            option.setContentSize(width, height);
+            option.setPosition(_this.boardCenter.x, _this.boardCenter.y + ((count - 1) / 2 - i) * (height + gap));
+            var text = option.getChildByName("text");
+            if (text)
+                text.scale = ratio;
+            _this.fitOptionImage(option);
+        });
     };
-    NewClass.prototype.reverseOptionsLayout = function () {
-        var optionsLayout = this.optionsNode;
-        var optionNodes = optionsLayout.children;
-        var newPositions = [];
-        for (var i = optionNodes.length - 1; i >= 0; i--) {
-            newPositions.push(optionNodes[i].y);
+    // Keeps the picture inside its box without stretching it
+    NewClass.prototype.fitOptionImage = function (option) {
+        var img = option && option.getChildByName("img");
+        if (!img)
+            return;
+        var sprite = img.getComponent(cc.Sprite);
+        if (!sprite || !sprite.spriteFrame)
+            return;
+        // trim + TRIMMED must go together, otherwise the picture gets squeezed
+        sprite.trim = true;
+        sprite.sizeMode = cc.Sprite.SizeMode.TRIMMED;
+        img.setPosition(0, 0);
+        img.scale = Math.min((option.width * this.IMG_FILL_WIDTH) / img.width, (option.height * this.IMG_FILL_HEIGHT) / img.height);
+    };
+    NewClass.prototype.setupTVFocus = function (activeContainerName) {
+        if (!TVInputManager_1.default.Instance)
+            return;
+        var backBtn = StartGame_1.default.Instance.node.getChildByName("back");
+        var musicBtn = StartGame_1.default.Instance.node.getChildByName("music");
+        var soundBtn = this.node.getChildByName("questionPanel").getChildByName("sound");
+        backBtn.scale = 1;
+        musicBtn.scale = 1;
+        var optionButtons = this.node.getChildByName(activeContainerName).children.filter(function (node) {
+            var btn = node.getComponent(cc.Button);
+            return node.active && node.opacity > 0 && (!btn || btn.interactable !== false);
+        });
+        var nodes = __spreadArrays(optionButtons, [backBtn, soundBtn, musicBtn]).filter(function (n) { return !!n; });
+        // level 1: focus starts on the correct answer, same as the hand hint
+        var defaultIndex = -1;
+        if (globalVariables_1.default.Instance.currentLevel == 1) {
+            defaultIndex = optionButtons
+                .map(function (n) { return n.name; })
+                .indexOf(String(this.answerArray[0]));
         }
-        for (var i = 0; i < optionNodes.length; i++) {
-            optionNodes[i].y = newPositions[i];
-        }
+        TVInputManager_1.default.Instance.init(nodes, defaultIndex);
+        TVInputManager_1.default.Instance.setCanSelect(this.canPlay);
     };
     __decorate([
         property(cc.SpriteFrame)

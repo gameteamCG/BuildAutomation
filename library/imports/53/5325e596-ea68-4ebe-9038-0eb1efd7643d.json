@@ -1,0 +1,28 @@
+{
+  "__type__": "cc.SpriteFrame",
+  "content": {
+    "name": "new_panel",
+    "texture": "7669112d-57e4-4763-b23d-95be27d3c524",
+    "atlas": "",
+    "rect": [
+      9,
+      0,
+      401,
+      632
+    ],
+    "offset": [
+      -1,
+      0
+    ],
+    "originalSize": [
+      421,
+      632
+    ],
+    "capInsets": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

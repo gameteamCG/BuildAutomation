@@ -1,7 +1,8 @@
 import Jockey from "../../../Framework/Jockeys/Scripts/Jockey";
-import ProgressBar from "../../../Framework/Prefabs/ProgressBar/Scripts/ProgressBar";
+import ProgressBar from "../../../Framework/Prefabs/Progressbar/Scripts/ProgressBar";
 import startGame from "../../../Framework/Scripts/StartGame";
 import globalVariables from "./globalVariables";
+import TVInputManager from "./TVInputManager";
 
 const { ccclass, property } = cc._decorator;
 
@@ -91,6 +92,7 @@ export default class NewClass extends cc.Component {
 
   private isFirstClick: boolean = false;
   private canTouch: boolean = false;
+  canPlay: boolean = false;
   private answerArray: string[] = [];
   private maxLevel: number = 7;
   wrongAnswerCount: number = 0;
@@ -105,6 +107,18 @@ export default class NewClass extends cc.Component {
   private optionsNode: cc.Node = null;
 
   private questionBoxPosY: number = 0;
+
+  // Brown board centre/size as a fraction of the visible screen
+  // (0,0 = bottom-left, 1,1 = top-right).
+  private readonly BOARD_X: number = 0.852; // + moves right
+  private readonly BOARD_Y: number = 0.457; // + moves up
+  private readonly BOARD_WIDTH: number = 0.23;
+  private readonly BOARD_HEIGHT: number = 0.62;
+  // How much of the box the option image may fill
+  private readonly IMG_FILL_WIDTH: number = 0.62;
+  private readonly IMG_FILL_HEIGHT: number = 0.6;
+
+  private boardCenter: cc.Vec2 = cc.v2(0, 0);
 
   // LIFE-CYCLE CALLBACKS:
 
@@ -151,6 +165,7 @@ export default class NewClass extends cc.Component {
     }
     this.optionsNode = this.node.getChildByName("Option");
     this.GenerateOptions();
+    if (TVInputManager.Instance) TVInputManager.Instance.setCanSelect(false);
     this.maxLevel = startGame.Instance.totalLevels;
     if (globalVariables.Instance.currentLevel == this.maxLevel) {
       cc.director.preloadScene("endScreen");
@@ -242,6 +257,9 @@ export default class NewClass extends cc.Component {
               .getChildByName((i + 1).toString())
               .getChildByName("img")
               .getComponent(cc.Sprite).spriteFrame = spriteFrame;
+            this.fitOptionImage(
+              this.optionsNode.getChildByName((i + 1).toString())
+            );
           });
         } else {
           this.node
@@ -299,6 +317,9 @@ export default class NewClass extends cc.Component {
               .getChildByName((i + 1).toString())
               .getChildByName("img")
               .getComponent(cc.Sprite).spriteFrame = spriteFrame;
+            this.fitOptionImage(
+              this.optionsNode.getChildByName((i + 1).toString())
+            );
           });
         } else {
           this.node
@@ -365,6 +386,8 @@ export default class NewClass extends cc.Component {
       option.setParent(this.node.getChildByName("Option"));
       option.setPosition(cc.v2(0, 0));
       option.opacity = 0;
+      // Smart TV remote "OK" press
+      option.on("tv-select", () => this.handleOptionSelected(option), this);
     }
     this.node.getChildByName("template").destroy();
   }
@@ -381,8 +404,6 @@ export default class NewClass extends cc.Component {
         globalVariables.Instance.currentLevel - 1
       ].questionText;
 
-    this.OptionsLayoutVertical();
-    this.reverseOptionsLayout();
     let posX = -200;
     if (
       startGame.Instance.jockeyName == "tlc" ||
@@ -401,7 +422,6 @@ export default class NewClass extends cc.Component {
         cc.tween(this.node.getChildByName("QuestionBox"))
           .to(0.5, { x: posX }, { easing: "sineInOut" })
           .start();
-        this.canTouch = true;
         this.callOptionIn();
       }, 1);
     }, 1);
@@ -415,12 +435,7 @@ export default class NewClass extends cc.Component {
 
   callOptionIn() {
     let delay: number = 0.5;
-    if (
-      startGame.Instance.jockeyName == "tlc" ||
-      startGame.Instance.jockeyName == "supercub"
-    ) {
-      this.node.getChildByName("Option").setPosition(200, -70);
-    }
+    this.layoutOptionsOnBoard();
     for (
       let i = 1;
       i <= this.node.getChildByName("Option").children.length;
@@ -446,9 +461,7 @@ export default class NewClass extends cc.Component {
   }
 
   PlayQuestionAudio() {
-    this.node.getChildByName("Option").children.forEach((element) => {
-      element.getComponent(cc.Button).interactable = false;
-    });
+    this.disableOptions();
     this.currentJcokey.active = true;
     if (
       startGame.Instance.jockeyName != "tlc" &&
@@ -460,20 +473,8 @@ export default class NewClass extends cc.Component {
       ) {
         cc.audioEngine.playEffect(this.questionSound[0], false);
       }
-      this.node.getChildByName("Option").children.forEach((element) => {
-        element.getComponent(cc.Button).interactable = true;
-      });
-      if (globalVariables.Instance.currentLevel == 1) {
-        let hand = this.node.getChildByName("hand");
-        console.log("answer array num = ", this.answerArray[0]);
-        hand.setParent(
-          this.node.getChildByName("Option").getChildByName(this.answerArray[0])
-        );
-        hand.setPosition(50, -50);
-        hand.angle = 30;
-        hand.setParentWithSamePos(this.node);
-        hand.getComponent(cc.Animation).play();
-      }
+      this.enableOptions();
+      this.showHand();
     } else if (
       startGame.Instance.jockeyName == "tlc" ||
       startGame.Instance.jockeyName == "supercub"
@@ -496,22 +497,8 @@ export default class NewClass extends cc.Component {
             globalVariables.Instance.currentLevel - 1
           ].shouldPlayQuestionAudio
         ) {
-          this.node.getChildByName("Option").children.forEach((element) => {
-            element.getComponent(cc.Button).interactable = true;
-          });
-          if (globalVariables.Instance.currentLevel == 1) {
-            let hand = this.node.getChildByName("hand");
-            console.log("answer array num = ", this.answerArray[0]);
-            hand.setParent(
-              this.node
-                .getChildByName("Option")
-                .getChildByName(this.answerArray[0])
-            );
-            hand.setPosition(50, -50);
-            hand.angle = 30;
-            hand.setParentWithSamePos(this.node);
-            hand.getComponent(cc.Animation).play();
-          }
+          this.enableOptions();
+          this.showHand();
         } else {
           cc.audioEngine.playEffect(this.questionSound[0], false);
           this.currentJcokey
@@ -525,22 +512,8 @@ export default class NewClass extends cc.Component {
               this.currentJcokey
                 .getComponent(sp.Skeleton)
                 .setAnimation(0, "idle", true);
-              this.node.getChildByName("Option").children.forEach((element) => {
-                element.getComponent(cc.Button).interactable = true;
-              });
-              if (globalVariables.Instance.currentLevel == 1) {
-                let hand = this.node.getChildByName("hand");
-                console.log("answer array num = ", this.answerArray[0]);
-                hand.setParent(
-                  this.node
-                    .getChildByName("Option")
-                    .getChildByName(this.answerArray[0])
-                );
-                hand.setPosition(50, -50);
-                hand.angle = 30;
-                hand.setParentWithSamePos(this.node);
-                hand.getComponent(cc.Animation).play();
-              }
+              this.enableOptions();
+              this.showHand();
             }, this.currentJcokey.getComponent(sp.Skeleton).findAnimation("intro_end").duration);
           }, this.questionSound[0].duration);
         }
@@ -548,13 +521,44 @@ export default class NewClass extends cc.Component {
     }
   }
 
-  OnButtonClick(_event: cc.Event) {
-    this.node.getChildByName("Option").children.forEach((elem) => {
-      elem.getComponent(cc.Button).interactable = false;
+  private enableOptions() {
+    this.optionsNode.children.forEach((element) => {
+      element.getComponent(cc.Button).interactable = true;
     });
-    if (!this.canTouch) {
+    this.canTouch = true;
+    this.canPlay = true;
+    this.setupTVFocus("Option");
+  }
+
+  private disableOptions() {
+    this.optionsNode.children.forEach((element) => {
+      element.getComponent(cc.Button).interactable = false;
+    });
+    this.canPlay = false;
+    if (TVInputManager.Instance) TVInputManager.Instance.setCanSelect(false);
+  }
+
+  private showHand() {
+    if (globalVariables.Instance.currentLevel != 1) return;
+    let hand = this.node.getChildByName("hand");
+    hand.setParent(this.optionsNode.getChildByName(this.answerArray[0]));
+    hand.setPosition(50, -50);
+    hand.angle = 30;
+    hand.setParentWithSamePos(this.node);
+    hand.getComponent(cc.Animation).play();
+  }
+
+  // Touch / mouse click (Button click event)
+  OnButtonClick(_event: cc.Event) {
+    this.handleOptionSelected(_event.target);
+  }
+
+  private handleOptionSelected(_node: cc.Node) {
+    // also blocks a double call if touch and TV select both fire
+    if (!this.canTouch || !this.canPlay) {
       return;
     }
+    this.disableOptions();
     if (!this.isFirstClick) {
       this.isFirstClick = true;
       console.log("firstClick--" + globalVariables.Instance.currentLevel);
@@ -562,7 +566,6 @@ export default class NewClass extends cc.Component {
     if (globalVariables.Instance.currentLevel == 1) {
       this.node.getChildByName("hand").active = false;
     }
-    let _node = _event.target;
     if (_node.name == this.answerArray[0]) {
       cc.audioEngine.stopAllEffects();
       cc.audioEngine.playEffect(this.positiveSound[0], false);
@@ -582,7 +585,7 @@ export default class NewClass extends cc.Component {
     } else {
       this.wrongAnswerCount++;
       console.log("wrongAnswer--" + globalVariables.Instance.currentLevel);
-      this.callNegativeRection(_node, _event);
+      this.callNegativeRection(_node);
     }
   }
 
@@ -639,7 +642,9 @@ export default class NewClass extends cc.Component {
   }
 
   callPositiveRection(_node: cc.Node) {
-    cc.tween(_node).to(0.5, { y: 0 }, { easing: "sineInOut" }).start();
+    cc.tween(_node)
+      .to(0.5, { y: this.boardCenter.y, scale: 1 }, { easing: "sineInOut" })
+      .start();
 
     this.scheduleOnce(() => {
       let wait = 0;
@@ -654,6 +659,7 @@ export default class NewClass extends cc.Component {
 
         this.setNextScreen();
         this.node.getChildByName("nextScreen").active = true;
+        this.node.getChildByName("new_panel").active = false;
         cc.audioEngine.playEffect(this.correctAudio, false);
 
         this.scheduleOnce(() => {
@@ -899,7 +905,7 @@ export default class NewClass extends cc.Component {
     }
   }
 
-  callNegativeRection(_node: cc.Node, _event) {
+  callNegativeRection(_node: cc.Node) {
     _node.children[0].getComponent(cc.Sprite).setMaterial(0, this.greyMat);
     cc.audioEngine.playEffect(this.negativeSound[0], false);
     if (this.wrongAnswerCount >= 6) {
@@ -992,9 +998,7 @@ export default class NewClass extends cc.Component {
               }
             }
             //console.log("characterDisappear--Podar_Jumbo");
-            this.node.getChildByName("Option").children.forEach((elem) => {
-              elem.getComponent(cc.Button).interactable = true;
-            });
+            this.enableOptions();
           }, this.negativeAudio[currentClipNum].duration);
         }, 0.5);
       } else if (startGame.Instance.jockeyName == "tlc") {
@@ -1006,9 +1010,7 @@ export default class NewClass extends cc.Component {
           this.currentJcokey
             .getComponent(sp.Skeleton)
             .setAnimation(0, "idle", true);
-          this.node.getChildByName("Option").children.forEach((elem) => {
-            elem.getComponent(cc.Button).interactable = true;
-          });
+          this.enableOptions();
         }, this.negativeAudio[currentClipNum].duration);
       } else if (startGame.Instance.jockeyName == "supercub") {
         if (
@@ -1035,9 +1037,7 @@ export default class NewClass extends cc.Component {
               this.currentJcokey
                 .getComponent(sp.Skeleton)
                 .setAnimation(0, anim[currentClipNum] + "_end", false);
-              this.node.getChildByName("Option").children.forEach((elem) => {
-                elem.getComponent(cc.Button).interactable = true;
-              });
+              this.enableOptions();
               this.scheduleOnce(() => {
                 this.currentJcokey
                   .getComponent(sp.Skeleton)
@@ -1054,9 +1054,7 @@ export default class NewClass extends cc.Component {
             this.currentJcokey
               .getComponent(sp.Skeleton)
               .setAnimation(0, "idle", true);
-            this.node.getChildByName("Option").children.forEach((elem) => {
-              elem.getComponent(cc.Button).interactable = true;
-            });
+            this.enableOptions();
           }, this.negativeAudio[currentClipNum].duration);
         }
       }
@@ -1124,69 +1122,96 @@ export default class NewClass extends cc.Component {
     );
   }
 
-  OptionsLayoutVertical() {
-    let optionsLayout = this.optionsNode;
-    let optionNodes = optionsLayout.children;
+  // Stacks the option boxes in the middle of the brown board
+  private layoutOptionsOnBoard() {
+    const screen = cc.winSize;
+    const options = this.optionsNode.children;
+    const count = options.length;
+    if (!count) return;
 
-    const paddingBetweenOptions = 10;
+    // stop any Layout / Widget on "Option" from moving the boxes again
+    const layout = this.optionsNode.getComponent(cc.Layout);
+    if (layout) layout.enabled = false;
+    const widget = this.optionsNode.getComponent(cc.Widget);
+    if (widget) widget.enabled = false;
 
-    let totalHeight = 0;
-    let maxWidth = 0;
+    const worldCenter = cc.v2(
+      screen.width * this.BOARD_X,
+      screen.height * this.BOARD_Y
+    );
+    this.boardCenter = this.optionsNode.convertToNodeSpaceAR(worldCenter);
 
-    for (let i = 0; i < optionNodes.length; i++) {
-      let option = optionNodes[i];
-      let optionWidth = option.width;
-      let optionHeight = option.height;
+    const boardWidth = screen.width * this.BOARD_WIDTH;
+    const boardHeight = screen.height * this.BOARD_HEIGHT;
+    const gap = boardHeight * 0.07;
+    const boxWidth = options[0].width;
+    const boxHeight = options[0].height;
+    // only shrink boxes, never enlarge them
+    const ratio = Math.min(
+      1,
+      (boardWidth * 0.85) / boxWidth,
+      (boardHeight - gap * (count - 1)) / (boxHeight * count)
+    );
+    const width = boxWidth * ratio;
+    const height = boxHeight * ratio;
 
-      totalHeight += optionHeight + paddingBetweenOptions;
-      if (optionWidth > maxWidth) {
-        maxWidth = optionWidth;
-      }
-    }
-
-    let availableHeight = optionsLayout.height;
-    let totalHeightWithPadding =
-      totalHeight + (optionNodes.length - 1) * paddingBetweenOptions;
-    let scaleFactor = Math.min(1, availableHeight / totalHeightWithPadding);
-
-    let accumulatedHeight = 0;
-
-    for (let i = 0; i < optionNodes.length; i++) {
-      let option = optionNodes[i];
-
-      let optionScaleFactor = scaleFactor;
-
-      option.width *= optionScaleFactor;
-      option.height *= optionScaleFactor;
-
-      let posY = accumulatedHeight + option.height * option.anchorY;
-      option.y = posY - optionsLayout.height * optionsLayout.anchorY;
-
-      accumulatedHeight += option.height + paddingBetweenOptions;
-
-      for (let subChild of option.children) {
-        subChild.x *= optionScaleFactor;
-        subChild.y *= optionScaleFactor;
-        subChild.width *= optionScaleFactor;
-        subChild.height *= optionScaleFactor;
-      }
-    }
-
-    optionsLayout.width = maxWidth * scaleFactor;
+    options.forEach((option, i) => {
+      const sprite = option.getComponent(cc.Sprite);
+      if (sprite) sprite.sizeMode = cc.Sprite.SizeMode.CUSTOM;
+      option.setContentSize(width, height);
+      option.setPosition(
+        this.boardCenter.x,
+        this.boardCenter.y + ((count - 1) / 2 - i) * (height + gap)
+      );
+      const text = option.getChildByName("text");
+      if (text) text.scale = ratio;
+      this.fitOptionImage(option);
+    });
   }
 
-  reverseOptionsLayout() {
-    let optionsLayout = this.optionsNode;
-    let optionNodes = optionsLayout.children;
+  // Keeps the picture inside its box without stretching it
+  private fitOptionImage(option: cc.Node) {
+    const img = option && option.getChildByName("img");
+    if (!img) return;
+    const sprite = img.getComponent(cc.Sprite);
+    if (!sprite || !sprite.spriteFrame) return;
 
-    let newPositions = [];
+    // trim + TRIMMED must go together, otherwise the picture gets squeezed
+    sprite.trim = true;
+    sprite.sizeMode = cc.Sprite.SizeMode.TRIMMED;
+    img.setPosition(0, 0);
+    img.scale = Math.min(
+      (option.width * this.IMG_FILL_WIDTH) / img.width,
+      (option.height * this.IMG_FILL_HEIGHT) / img.height
+    );
+  }
 
-    for (let i = optionNodes.length - 1; i >= 0; i--) {
-      newPositions.push(optionNodes[i].y);
+
+  private setupTVFocus(activeContainerName: string) {
+    if (!TVInputManager.Instance) return;
+
+    let backBtn = startGame.Instance.node.getChildByName("back");
+    let musicBtn = startGame.Instance.node.getChildByName("music");
+    let soundBtn = this.node.getChildByName("questionPanel").getChildByName("sound");
+    backBtn.scale = 1;
+    musicBtn.scale = 1;
+
+    let optionButtons = this.node.getChildByName(activeContainerName).children.filter(node => {
+      let btn = node.getComponent(cc.Button);
+      return node.active && node.opacity > 0 && (!btn || btn.interactable !== false);
+    });
+
+    let nodes = [...optionButtons, backBtn, soundBtn, musicBtn].filter(n => !!n);
+
+    // level 1: focus starts on the correct answer, same as the hand hint
+    let defaultIndex = -1;
+    if (globalVariables.Instance.currentLevel == 1) {
+      defaultIndex = optionButtons
+        .map((n) => n.name)
+        .indexOf(String(this.answerArray[0]));
     }
 
-    for (let i = 0; i < optionNodes.length; i++) {
-      optionNodes[i].y = newPositions[i];
-    }
+    TVInputManager.Instance.init(nodes, defaultIndex);
+    TVInputManager.Instance.setCanSelect(this.canPlay);
   }
 }

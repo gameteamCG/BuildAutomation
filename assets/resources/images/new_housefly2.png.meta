@@ -1,0 +1,38 @@
+{
+  "ver": "2.3.7",
+  "uuid": "b756b582-dcef-4e28-8f43-2692ff196e16",
+  "importer": "texture",
+  "type": "sprite",
+  "wrapMode": "clamp",
+  "filterMode": "bilinear",
+  "premultiplyAlpha": false,
+  "genMipmaps": false,
+  "packable": true,
+  "width": 104,
+  "height": 75,
+  "platformSettings": {},
+  "subMetas": {
+    "new_housefly2": {
+      "ver": "1.0.6",
+      "uuid": "68e5dc26-c213-4e25-a8bc-a6dbeee98461",
+      "importer": "sprite-frame",
+      "rawTextureUuid": "b756b582-dcef-4e28-8f43-2692ff196e16",
+      "trimType": "auto",
+      "trimThreshold": 1,
+      "rotated": false,
+      "offsetX": -1,
+      "offsetY": 0,
+      "trimX": 0,
+      "trimY": 1,
+      "width": 102,
+      "height": 73,
+      "rawWidth": 104,
+      "rawHeight": 75,
+      "borderTop": 0,
+      "borderBottom": 0,
+      "borderLeft": 0,
+      "borderRight": 0,
+      "subMetas": {}
+    }
+  }
+}
