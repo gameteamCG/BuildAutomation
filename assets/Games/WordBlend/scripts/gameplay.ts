@@ -1,6 +1,6 @@
-
-import ProgressBar from "../../../Framework/Prefabs/ProgressBar/ProgressBar/Scripts/ProgressBar";
+import ProgressBar from "../../../Framework/Prefabs/Progressbar/ProgressBar/Scripts/ProgressBar";
 import startGame from "../../../Framework/Scripts/StartGame";
+import TVInputManager from "./TVInputManager";
 
 const { ccclass, property } = cc._decorator;
 
@@ -22,6 +22,18 @@ export default class NewClass extends cc.Component {
     wordsNode: cc.Node = null;
     @property(cc.Node)
     myOptions: cc.Node = null;
+
+    // Smart TV: drag the replay-sound button here (optional)
+    @property(cc.Node)
+    repeatButton: cc.Node = null;
+
+    private canAnswer: boolean = false;
+    private lastChoice: string = "";
+    // the node holding the answer options for this level
+    private get answerParent(): cc.Node {
+        return this.interactionType == "1" ? this.myOptions : this.wordsNode;
+    }
+    private answerScale: number = 1;
 
     correctAnswer: string = "1";
 
@@ -129,11 +141,14 @@ export default class NewClass extends cc.Component {
             // }
             if (this.interactionType == "1") {
                 this.GenerateOptions(this.myOptions, "template1");
+                // hidden until the puzzle is solved and TV focus is ready
+                this.myOptions.active = false;
                 this.correctAnswer = startGame.Instance.questions[startGame.Instance.currentLevel - 1].correctAnswer;
             }
             else {
                 this.GenerateOptions(this.wordsNode, "template2");
-                this.correctWordSeq[0] = startGame.Instance.questions[startGame.Instance.currentLevel - 1].correctAnswer;
+                this.correctAnswer = startGame.Instance.questions[startGame.Instance.currentLevel - 1].correctAnswer;
+                this.wordsNode.active = false;
             }
 
         }
@@ -502,6 +517,7 @@ export default class NewClass extends cc.Component {
 
         let _randomNumber: number = 1;
         this.options.children.forEach(element => {
+            element.on("tv-select", () => { this.optionClicked({ target: element } as any); }, this);
             element.active = true;
             _randomNumber = this.getRandomNumber(_randomNumber);
             element.angle = -(90 * _randomNumber);
@@ -539,6 +555,12 @@ export default class NewClass extends cc.Component {
                                 this.interactable = true;
                                 this.scheduleOnce(this.sheduleQuestionClip, 10);
                                 this.resetInteraction();
+                                // must run before the auto-rotate, after all intro tweens
+                                this.scheduleOnce(() => {
+                                    this.setupTVFocus(this.options.children, this.currScene == 1 ? 0 : -1);
+
+                                }, 1);
+
                                 if (this.currScene < 4)
                                     this.rotatePuzzleImage(this.options.getChildByName("1"));
                             }, 0.2)
@@ -550,6 +572,7 @@ export default class NewClass extends cc.Component {
     }
 
     optionClicked(_event: cc.Event) {
+        if (!this.interactable) return;
         this.resetInteraction();
         let handNode = this.node.getChildByName("handClick");
         handNode.active = false;
@@ -579,6 +602,7 @@ export default class NewClass extends cc.Component {
     }
     rotatePuzzleImage(_node: cc.Node) {
         this.interactable = false;
+        this.setTVSelect(false);
         let child = _node;
         const angle = child.angle;
         cc.audioEngine.playEffect(this.rotateAction, false);
@@ -596,6 +620,19 @@ export default class NewClass extends cc.Component {
         })
         if (levelPassed) {
             //if the items have been aligned 
+            this.unschedule(this.sheduleQuestionClip);
+            // remove TV focus from the tiles so none stays enlarged
+            this.setupTVFocus([], -1);
+            this.options.children.forEach((_child) => {
+                // solved tiles are no longer navigable or selectable
+                _child.off("tv-select");
+                const btn = _child.getComponent(cc.Button);
+                if (btn) btn.enabled = false;
+                cc.Tween.stopAllByTarget(_child);
+                _child.scale = 1;
+                _child.opacity = 255;
+            });
+            this.setTVSelect(false);
             this.options.color = cc.Color.GREEN;
             cc.audioEngine.playEffect(this.correctAction, false);
             this.scheduleOnce(() => {
@@ -604,6 +641,7 @@ export default class NewClass extends cc.Component {
             this.node.getChildByName("hint").active = false;
             this.node.getChildByName("confetti").getComponent(cc.Animation).play();
             console.log("correctAnswer--" + this.currScene);
+
             cc.tween(this.options).to(0.3, { x: 0, y: 0, scaleX: 1, scaleY: 1 }).start();
 
             this.scheduleOnce(() => {
@@ -617,15 +655,16 @@ export default class NewClass extends cc.Component {
                         //check what interaction it is and call the respective function
                         //show question panel
                         cc.audioEngine.playEffect(this.wordVoQuestion, false);
-                        this.interactionType == "1" ? this.OptionsAppear() : this.wordAppear();
+                        this.OptionsAppear();
                     }
                     else {
                         this.CallJockey();
                     }
-                }, this.puzzleVoIteration.duration);
+                }, this.puzzleVoIteration ? this.puzzleVoIteration.duration : 0);
             }, 0.5);
         } else {
             this.interactable = true;
+            this.setTVSelect(true);
         }
     }
 
@@ -767,9 +806,14 @@ export default class NewClass extends cc.Component {
                         }
                     }
                     //console.log("characterDisappear--Podar_Jumbo");
-                    this.myOptions.children.forEach(elem => {
-                        elem.getComponent(cc.Button).interactable = true;
+                    this.answerParent.children.forEach(elem => {
+                        this.setInteractable(elem, true);
                     });
+                    this.canAnswer = true;
+                    const buttons = this.answerParent.children.slice()
+                        .sort((a, b) => Number(a.name) - Number(b.name));
+                    const index = buttons.map(n => n.name).indexOf(this.lastChoice);
+                    this.setupTVFocus(buttons, Math.max(index, 0));
                 }, this.negativeAudio[currentClipNum].duration);
             }, 0.5);
         }, 0.7);
@@ -777,36 +821,128 @@ export default class NewClass extends cc.Component {
 
 
     OptionsAppear() {
+        console.log("OptionsAppear");
+        const answer = this.node.getChildByName("answernew");
+        if (!answer) {
+            cc.error("answernew node not found under " + this.node.name);
+            this.showAnswerButtons();
+            return;
+        }
+        const canvas = cc.find("Canvas");
+        const W = canvas.width;
+        const H = canvas.height;
+        const center = canvas.convertToWorldSpaceAR(cc.v2(0, 0));
 
-        cc.tween(this.options).to(0.3, { x: this.options.x - 200, y: 0, scaleX: 1, scaleY: 1 }).start();
+        // proportions measured from the design screenshot
+        const size = Math.min(W * 0.34, H * 0.61);
+        const gap = W * 0.034;
+        const frameY = center.y + H * 0.133;
+        const offsetX = (size + gap) / 2;
+        for (let i = 0; i <= answer.children.length - 1; i++) {
+            answer.getChildByName("sideanswer").children[i].active = false;
+        }
+        answer.active = true;
+        answer.getChildByName("sideanswer").children[startGame.Instance.currentLevel - 1].active = true;
+        const left = this.getFitTransform(this.options, size, cc.v2(center.x - offsetX, frameY));
+        const right = this.getFitTransform(answer, size, cc.v2(center.x + offsetX, frameY));
 
-        cc.tween(this.myOptions).to(0.3, { y: 0 }).start();
+        cc.tween(this.options)
+            .to(0.4, { x: left.x, y: left.y, scale: left.scale }, { easing: "sineInOut" })
+            .start();
+
+        answer.setPosition(right.x, right.y);
+        answer.scale = right.scale;
+        answer.opacity = 0;
+        cc.tween(answer).delay(0.3).to(0.3, { opacity: 255 }).start();
+
         this.scheduleOnce(() => {
-
-            this.myOptions.active = true;
+            this.showAnswerButtons();
         }, 0.5);
+    }
 
+    // Returns the scale and position that make a node (with its children)
+    // fit in a size x size box centred on a world point.
+    private getFitTransform(node: cc.Node, size: number, worldCenter: cc.Vec2) {
+        const widget = node.getComponent(cc.Widget);
+        if (widget) widget.enabled = false;
 
-        this.wordsNode.children.forEach((_child, index) => {
-            _child.scale = 0;
-            this.scheduleOnce(() => {
-                cc.tween(_child).to(0.8, { scale: 1 }).start()
-            }, 0.5 * index);
+        const oldScale = node.scale;
+        const box = node.getBoundingBoxToWorld();
+        const biggest = Math.max(box.width, box.height);
+        const scale = biggest > 0 ? oldScale * size / biggest : oldScale;
+
+        node.scale = scale;
+        const newBox = node.getBoundingBoxToWorld();
+        node.scale = oldScale;
+
+        const delta = cc.v2(
+            worldCenter.x - (newBox.x + newBox.width / 2),
+            worldCenter.y - (newBox.y + newBox.height / 2));
+        const nodeWorld = node.parent.convertToWorldSpaceAR(node.getPosition());
+        const pos = node.parent.convertToNodeSpaceAR(nodeWorld.add(delta));
+        return { x: pos.x, y: pos.y, scale: scale };
+    }
+
+    // one horizontal row under the two pictures
+    private showAnswerButtons() {
+        const parent = this.answerParent;
+        const canvas = cc.find("Canvas");
+        const W = canvas.width;
+        const H = canvas.height;
+        const rowWorld = canvas.convertToWorldSpaceAR(cc.v2(0, -H * 0.335));
+
+        const layout = parent.getComponent(cc.Layout);
+        if (layout) layout.enabled = false;
+        const widget = parent.getComponent(cc.Widget);
+        if (widget) widget.enabled = false;
+
+        parent.setPosition(parent.parent.convertToNodeSpaceAR(rowWorld));
+        parent.scale = 1;
+        parent.active = true;
+
+        const buttons = parent.children.slice()
+            .sort((a, b) => Number(a.name) - Number(b.name));
+        const spacing = W * 0.252;
+
+        buttons.forEach((button, i) => {
+            this.answerScale = Math.min(W * 0.224 / button.width, H * 0.239 / button.height);
+            button.setPosition((i - (buttons.length - 1) / 2) * spacing, 0);
+            button.scale = 0;
+            cc.tween(button).to(0.3, { scale: this.answerScale }).start();
         });
 
+        // TV focus only after the pop-in tween has finished
+        this.scheduleOnce(() => {
+            this.canAnswer = true;
+            const correctIndex = buttons.map(n => n.name).indexOf(String(this.correctAnswer));
+            // focus always lands on an answer option (the correct one on level 1)
+            this.setupTVFocus(buttons, this.currScene == 1 && correctIndex >= 0 ? correctIndex : 0);
+        }, 0.35);
     }
+
     onButtonClick(_event: cc.Event) {
         let _node: cc.Node = _event.target;
+        if (!this.canAnswer) return;
+        this.canAnswer = false;
+        this.setTVSelect(false);
+        console.log("_node", _node.name, this.correctAnswer);
 
-        if (_node.name === this.correctAnswer) {
+        this.answerParent.children.forEach(element => {
+            cc.Tween.stopAllByTarget(element);
+            element.scale = this.answerScale;
+        });
 
-            this.myOptions.children.forEach(element => {
+        if (_node.name === String(this.correctAnswer)) {
+            this.stopTVNavigation();
+            _node.scale = this.answerScale;
+
+            this.answerParent.children.forEach(element => {
                 if (element.name != _node.name) {
                     element.active = false;
                 }
             });
 
-            cc.tween(_node).to(1, { y: 0 }, { easing: "sineInOut" }).start();
+            cc.tween(_node).to(1, { x: 0 }, { easing: "sineInOut" }).start();
 
             console.log("correctAnswer--" + this.currScene);
             // console.log("correctAnswer--" + this.currScene);
@@ -815,26 +951,26 @@ export default class NewClass extends cc.Component {
             _node.color = cc.Color.GREEN;
 
 
-            cc.tween(_node).to(0.1, { scaleX: 0.7, scaleY: 0.8, color: cc.Color.GREEN }).to(0.1, { scaleX: 1, scaleY: 1, color: this.colorValue }).start();
+            const s = this.answerScale;
+            cc.tween(_node).to(0.1, { scaleX: s * 0.7, scaleY: s * 0.8, color: cc.Color.GREEN })
+                .to(0.1, { scaleX: s, scaleY: s, color: this.colorValue }).start();
 
-            this.myOptions.children.forEach(element => {
-                element.getComponent(cc.Button).interactable = false;
+            this.answerParent.children.forEach(element => {
+                this.setInteractable(element, false);
             });
             cc.audioEngine.stopAllEffects();
             cc.audioEngine.playEffect(this.wordVoIteration, false);
             this.scheduleOnce(() => {
                 this.node.getChildByName("confetti").getComponent(cc.Animation).play();
                 this.CallJockey();
-            }, this.wordVoIteration.duration);
+            }, this.wordVoIteration ? this.wordVoIteration.duration : 0);
         }
 
         else {
             console.log("wrongAnswer--" + this.currScene);
             cc.audioEngine.playEffect(this.wrongAnswer, false);
+            this.lastChoice = _node.name;
             this.callNegativeRection();
-            this.myOptions.children.forEach(element => {
-                element.getComponent(cc.Button).interactable = false;
-            });
 
             cc.tween(_node).to(0.1, { angle: 10 }).to(0.1, { angle: 0 }).to(0.1, { angle: -10 })
                 .to(0.1, { angle: 0 }).to(0.1, { angle: 10 }).to(0.1, { angle: 0 }).start();
@@ -945,27 +1081,27 @@ export default class NewClass extends cc.Component {
     }
     wordTouchMove(_event) {
         //check if the same object is moving which started first
-        if (this.wordCurrentSeleced && _event.target.name == this.wordCurrentSeleced.name) {
-            this.wordCurrentSeleced.x += _event.touch.getDelta().x;
-            if (this.wordCurrentSeleced.x > 800 || this.wordCurrentSeleced.x < -800) {
-                // console.log("reset position");
-                cc.tween(this.wordCurrentSeleced)
-                    .to(0.1, { x: this.wordCurrentSelecedPos.x })
-                    .call(() => {
-                        this.EndDrag();
-                    })
-                    .start();
-            }
-            let collisionWith: cc.Node = null;
-            this.wordsNode.children.forEach((_child) => {
-                if (_child.name == _event.target.name) { return; }
-                if (_child.getBoundingBox().contains(_event.target.getPosition())) { collisionWith = _child; }
-            });
-            if (collisionWith) {
-                // console.log("collision with ", collisionWith.name);
-                this.wordSwap(collisionWith, this.wordCurrentSeleced, collisionWith.x, this.wordCurrentSelecedPos.x);
-            }
-        }
+        // if (this.wordCurrentSeleced && _event.target.name == this.wordCurrentSeleced.name) {
+        //     this.wordCurrentSeleced.x += _event.touch.getDelta().x;
+        //     if (this.wordCurrentSeleced.x > 800 || this.wordCurrentSeleced.x < -800) {
+        //         // console.log("reset position");
+        //         cc.tween(this.wordCurrentSeleced)
+        //             .to(0.1, { x: this.wordCurrentSelecedPos.x })
+        //             .call(() => {
+        //                 this.EndDrag();
+        //             })
+        //             .start();
+        //     }
+        //     let collisionWith: cc.Node = null;
+        //     this.wordsNode.children.forEach((_child) => {
+        //         if (_child.name == _event.target.name) { return; }
+        //         if (_child.getBoundingBox().contains(_event.target.getPosition())) { collisionWith = _child; }
+        //     });
+        //     if (collisionWith) {
+        //         // console.log("collision with ", collisionWith.name);
+        //         // this.wordSwap(collisionWith, this.wordCurrentSeleced, collisionWith.x, this.wordCurrentSelecedPos.x);
+        //     }
+        // }
     }
     wordTouchEnd(_event) {
         if (_event.target.name == this.wordCurrentSeleced?.name) {
@@ -1001,6 +1137,37 @@ export default class NewClass extends cc.Component {
 
 
 
+    }
+
+    // ---------- Smart TV ----------
+    private setupTVFocus(items: cc.Node[], defaultIndex: number) {
+        if (!TVInputManager.Instance) return;
+
+        const backBtn = startGame.Instance.node.getChildByName("back");
+        const musicBtn = startGame.Instance.node.getChildByName("music");
+        if (backBtn) backBtn.scale = 1;
+        if (musicBtn) musicBtn.scale = 1;
+
+        const nodes = [...items, backBtn, this.repeatButton, musicBtn]
+            .filter(n => !!n && n.isValid && n.activeInHierarchy);
+
+        TVInputManager.Instance.init(nodes, defaultIndex);
+        TVInputManager.Instance.setCanSelect(true);
+    }
+
+    private stopTVNavigation() {
+        if (!TVInputManager.Instance) return;
+        TVInputManager.Instance.init([], -1);
+        TVInputManager.Instance.setCanSelect(false);
+    }
+
+    private setInteractable(node: cc.Node, value: boolean) {
+        const btn = node.getComponent(cc.Button);
+        if (btn) btn.interactable = value;
+    }
+
+    private setTVSelect(value: boolean) {
+        if (TVInputManager.Instance) TVInputManager.Instance.setCanSelect(value);
     }
 
     private getRandomNumber(_number: number) {
@@ -1043,6 +1210,11 @@ export default class NewClass extends cc.Component {
             option.setPosition(cc.v2(0, 0));
             option.opacity = 255;
             option.active = true;
+            option.on("tv-select", () => { this.onButtonClick({ target: option } as any); }, this);
+            if (_template == "template2") {
+                // template2 is tapped to answer; canAnswer blocks double calls
+                option.on("touchend", () => { this.onButtonClick({ target: option } as any); }, this);
+            }
         }
         this.node.getChildByName(_template).destroy();
         if (_template == "template1") {
